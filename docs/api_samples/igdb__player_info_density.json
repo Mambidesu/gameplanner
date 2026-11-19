@@ -1,0 +1,1692 @@
+[
+  {
+    "id": 1020,
+    "external_games": [
+      {
+        "id": 1935351,
+        "created_at": 1598363595,
+        "game": 1020,
+        "uid": "B00NOP3QF4",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "8ea37ee1-9c27-e98c-564d-063be1614dae",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1935867,
+        "created_at": 1598369334,
+        "game": 1020,
+        "uid": "B0062KIC2A",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          826
+        ],
+        "checksum": "d83b3350-9372-1347-2edc-8cfeec965890",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932096,
+        "created_at": 1598356423,
+        "game": 1020,
+        "uid": "B00KL3W626",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          826,
+          840
+        ],
+        "checksum": "096c3846-afe2-01b4-f71d-8670bf03a947",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936544,
+        "created_at": 1598428207,
+        "game": 1020,
+        "uid": "B00KWBFV7O",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "ce4eb2be-3dac-d7ce-f381-a95b33ba58f9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936553,
+        "created_at": 1598428210,
+        "game": 1020,
+        "uid": "B006IS6VKQ",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          250
+        ],
+        "checksum": "444b1904-b5cf-0bab-7b4d-e1934cc8d7e7",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936631,
+        "created_at": 1598428231,
+        "game": 1020,
+        "uid": "B00KWBFXLI",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          250
+        ],
+        "checksum": "83014e36-b9a6-d9da-de62-9b8e4b541f17",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936881,
+        "created_at": 1598428573,
+        "game": 1020,
+        "uid": "B007SV41OA",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          380
+        ],
+        "checksum": "1d429656-f6eb-2396-22c7-65e6f7fe22a0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937182,
+        "created_at": 1598428679,
+        "game": 1020,
+        "uid": "B00KXX4UWI",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          380
+        ],
+        "checksum": "4407e898-9282-b026-9678-9b0c801c63d6",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937291,
+        "created_at": 1598428713,
+        "game": 1020,
+        "uid": "B00KXX4UYQ",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          380
+        ],
+        "checksum": "04eefc1f-9b96-881a-8c87-77757b79734b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937403,
+        "created_at": 1598444854,
+        "game": 1020,
+        "uid": "B01G2M29Z8",
+        "updated_at": 1757006754,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          826
+        ],
+        "checksum": "0bb91ba9-a2c8-bdf0-f42e-14ac389c566f",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1937473,
+        "created_at": 1598444870,
+        "game": 1020,
+        "uid": "B0062KICQ6",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          826
+        ],
+        "checksum": "e2c47ff7-dd15-e9c6-7c2f-83c8f9e1187c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937971,
+        "created_at": 1598448504,
+        "game": 1020,
+        "uid": "B00KW2FM5E",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          276
+        ],
+        "checksum": "7dded555-7eb0-a217-67d6-cc6d0346163f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1938297,
+        "created_at": 1598449649,
+        "game": 1020,
+        "uid": "B0071L2QD0",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "883f9e0d-052a-a33b-c028-7bc6ec172339",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933656,
+        "created_at": 1598362862,
+        "game": 1020,
+        "uid": "B07BH4BLRP",
+        "updated_at": 1757006754,
+        "url": "https://amazon.de/dp/B07BH4BLRP",
+        "media": 1,
+        "platform": 6,
+        "countries": [
+          276,
+          826
+        ],
+        "checksum": "ddbc8229-88d8-9605-26eb-6288d9fe753e",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1928851,
+        "created_at": 1598029775,
+        "game": 1020,
+        "uid": "B00KVXB5YQ",
+        "updated_at": 1757006754,
+        "url": "https://amazon.fr/dp/B00KVXB5YQ",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250,
+          840
+        ],
+        "checksum": "3ee5552f-40da-0f3d-c921-878719bfae17",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933180,
+        "created_at": 1598362823,
+        "game": 1020,
+        "uid": "B00B6ZBGVK",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          392
+        ],
+        "checksum": "343df343-7864-02d2-e139-922cd23c9b4d",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932997,
+        "created_at": 1598362803,
+        "game": 1020,
+        "uid": "B0151BRGPO",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          392
+        ],
+        "checksum": "c937829b-513f-3e6d-b122-214dee9a667c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932255,
+        "created_at": 1598356459,
+        "game": 1020,
+        "uid": "B00KL3W478",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          826,
+          840
+        ],
+        "checksum": "fbfecee2-058b-003b-b8cb-f596c34de13c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934115,
+        "created_at": 1598362951,
+        "game": 1020,
+        "uid": "B0071L2QHG",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          276,
+          380
+        ],
+        "checksum": "69fc1277-8240-5417-4c77-06cbb040c37b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934605,
+        "created_at": 1598363508,
+        "game": 1020,
+        "uid": "B07K6LZR6G",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "64b28e27-e438-0bd6-5884-4d10a4beea34",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865443,
+        "created_at": 1590757695,
+        "game": 1020,
+        "uid": "B00KW2FKAQ",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "8664ad4c-ade3-8c15-aaec-c19327ab07df",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936407,
+        "created_at": 1598428165,
+        "game": 1020,
+        "uid": "B00KW4UVSU",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          724
+        ],
+        "checksum": "1d6736d3-6fe3-0df3-8ded-074f150701db",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 123664,
+        "created_at": 1502465492,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "36765",
+        "updated_at": 1757006754,
+        "url": "https://www.giantbomb.com/games/3030-36765/",
+        "year": 2013,
+        "checksum": "2d5277c9-f9f0-6eff-5e1a-e82b030b11ff",
+        "external_game_source": 3
+      },
+      {
+        "id": 1928484,
+        "created_at": 1598029700,
+        "game": 1020,
+        "uid": "B078918FCH",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B078918FCH",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          840
+        ],
+        "checksum": "7a6067c0-7c6e-c544-ada6-5d679a4b67c4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1930050,
+        "created_at": 1598354838,
+        "game": 1020,
+        "uid": "B01NA6PWAW",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B01NA6PWAW",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "40c5bea2-0cb1-1cf6-2448-aad58da83bd9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1935747,
+        "created_at": 1598365171,
+        "game": 1020,
+        "uid": "B0151BRH0I",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "0946d656-61e1-9e4f-30ff-209bdfc7b0f1",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936890,
+        "created_at": 1598428576,
+        "game": 1020,
+        "uid": "B007SV43IO",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          380
+        ],
+        "checksum": "6ac89b9e-e44b-3a64-5ce7-aaf50efb6421",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865693,
+        "created_at": 1590757706,
+        "game": 1020,
+        "uid": "B00KXX4UV4",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          380
+        ],
+        "checksum": "a3276c2b-a5b6-15bb-9363-75e7ca336968",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865794,
+        "created_at": 1590757712,
+        "game": 1020,
+        "uid": "B00KW4UW4S",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          724
+        ],
+        "checksum": "2ba7b274-15e4-bf5d-15cc-245034e1cb12",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 213597,
+        "created_at": 1516797128,
+        "game": 1020,
+        "name": "GTA V",
+        "uid": "xbox36066acd000-77fe-1000-9115-d802545408a7",
+        "updated_at": 1757006754,
+        "url": "http://marketplace.xbox.com/en-US/Product/GTA-V/66acd000-77fe-1000-9115-d802545408a7",
+        "year": 2013,
+        "checksum": "f562e3a8-e02c-ad10-15e4-7d45f481ea04",
+        "external_game_source": 11
+      },
+      {
+        "id": 1936116,
+        "created_at": 1598428078,
+        "game": 1020,
+        "uid": "B00L0WZN8G",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          380,
+          724
+        ],
+        "checksum": "17b3dbc0-d9e4-6371-2255-d0dd0db0d26c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635398,
+        "created_at": 1672073476,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox Series X)",
+        "uid": "B09WZ6F8P5",
+        "updated_at": 1757006754,
+        "url": "https://amazon.fr/dp/B09WZ6F8P5",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          250
+        ],
+        "checksum": "37797a7c-d729-3eef-d7a6-ccedb0ce1bda",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635395,
+        "created_at": 1672073476,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox Series X)",
+        "uid": "B09WZ6F8P5",
+        "updated_at": 1757006754,
+        "url": "https://amazon.es/dp/B09WZ6F8P5",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          724
+        ],
+        "checksum": "644e7c91-a22a-9d5e-7ed6-88a3a6432013",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2416118,
+        "created_at": 1649779371,
+        "game": 1020,
+        "name": "Grand Theft Auto  V",
+        "uid": "B09X1WRYNG",
+        "updated_at": 1757006754,
+        "url": "https://amazon.it/dp/B09X1WRYNG",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          380
+        ],
+        "checksum": "8c1bcaed-300c-76c6-3e30-a0db27a53004",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2171945,
+        "created_at": 1638886531,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "201930",
+        "updated_at": 1757006754,
+        "url": "https://store.playstation.com/en-us/concept/201930",
+        "checksum": "6663dcde-9894-8f23-6513-a5524e60e93e",
+        "external_game_source": 36
+      },
+      {
+        "id": 1929423,
+        "created_at": 1598029892,
+        "game": 1020,
+        "uid": "B00KL4AROO",
+        "updated_at": 1782473112,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          724,
+          826,
+          840
+        ],
+        "checksum": "0096aaf4-eaf8-4421-b19f-ef68114ab9b5",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3222237,
+        "created_at": 1791373870,
+        "game": 1020,
+        "name": "Rockstar Games Grand Theft Auto 5 (PS3)",
+        "uid": "B073QW8QBG",
+        "updated_at": 1791391351,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "3c7cf467-b076-aebe-e0b3-de77fc451cb0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937066,
+        "created_at": 1598428638,
+        "game": 1020,
+        "uid": "B0071L2QNA",
+        "updated_at": 1757006754,
+        "url": "https://amazon.de/dp/B0071L2QNA",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          276,
+          380
+        ],
+        "checksum": "8495a0b5-022d-1920-7fc9-dda695b024d9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929848,
+        "created_at": 1598354797,
+        "game": 1020,
+        "uid": "B018TCAN7U",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B018TCAN7U",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "bdc9921d-c6ac-9eb0-7772-502dc1359044",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928312,
+        "created_at": 1598029664,
+        "game": 1020,
+        "uid": "B00WY2G178",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B00WY2G178",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "8c7d1fa9-f04f-375d-3808-538698545ac3",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 189925,
+        "created_at": 1469021498,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "UCT1tnevF8bn9Nwr6ZHA9Mag",
+        "updated_at": 1757006754,
+        "url": "https://gaming.youtube.com/game/UCT1tnevF8bn9Nwr6ZHA9Mag",
+        "checksum": "1e9fdbee-ed36-bceb-b4a9-2f7ef21c4bde",
+        "external_game_source": 10
+      },
+      {
+        "id": 2631631,
+        "created_at": 1669645327,
+        "game": 1020,
+        "name": "Grand Theft Auto V - [Xbox Series X]",
+        "uid": "B09WZLKY2J",
+        "updated_at": 1757006754,
+        "url": "https://amazon.es/dp/B09WZLKY2J",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          724
+        ],
+        "checksum": "b114cbc4-2d14-d72f-b836-674a05956ce2",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928645,
+        "created_at": 1598029734,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox 360)",
+        "uid": "B0050SYILE",
+        "updated_at": 1791012930,
+        "url": "https://amazon.com/dp/B0050SYILE",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          356,
+          840
+        ],
+        "checksum": "51525abf-e47c-4052-88ef-e83612f0e244",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3219918,
+        "created_at": 1791012930,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox One)",
+        "uid": "B00L8XUEBI",
+        "updated_at": 1791282419,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "d4bc4f18-b711-e1e7-3162-d5fb1a7e87b8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635401,
+        "created_at": 1672073476,
+        "game": 1020,
+        "name": "ROCKSTAR GAMES Grand Theft Auto V (Xbox Series X)",
+        "uid": "B09WZ6F8P5",
+        "updated_at": 1791012932,
+        "url": "https://amazon.it/dp/B09WZ6F8P5",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          356,
+          380
+        ],
+        "checksum": "a0ab4dcb-e96b-8efd-1e20-15035ad218c2",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3229833,
+        "created_at": 1791894592,
+        "game": 1020,
+        "name": "ROCKSTAR GAMES Grand Theft Auto V (PS4)",
+        "uid": "B00KWUZPNK",
+        "updated_at": 1792043975,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "3a56cc73-347a-9923-0049-2e3c4af6bd8e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 210553,
+        "created_at": 1516297553,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "BPJ686W6S0NH",
+        "updated_at": 1757006754,
+        "url": "https://www.xbox.com/en-us/games/store/grand-theft-auto-v-xbox-one/BPJ686W6S0NH",
+        "year": 2014,
+        "checksum": "b0f254f0-b4d9-2b72-9582-6e8e225f03ad",
+        "external_game_source": 11
+      },
+      {
+        "id": 2631633,
+        "created_at": 1669645328,
+        "game": 1020,
+        "name": "Grand Theft Auto V - [Xbox Series X]",
+        "uid": "B09WZLKY2J",
+        "updated_at": 1757006754,
+        "url": "https://amazon.it/dp/B09WZLKY2J",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          380
+        ],
+        "checksum": "34a6626d-9ed7-8666-ada3-88a63c47350b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2118073,
+        "created_at": 1631302000,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "bd136eaa-528f-4f54-af01-92124e014a94",
+        "updated_at": 1757006754,
+        "url": "https://www.epicgames.com/store/p/grand-theft-auto-v",
+        "year": 2013,
+        "checksum": "aa278189-1523-d737-59b8-ab0593f84bf3",
+        "external_game_source": 26
+      },
+      {
+        "id": 2161127,
+        "created_at": 1635272147,
+        "game": 1020,
+        "name": "GTA V",
+        "uid": "66acd000-77fe-1000-9115-d802545408a7",
+        "updated_at": 1757006754,
+        "url": "https://marketplace.xbox.com//en-US/Product/GTA-V/66acd000-77fe-1000-9115-d802545408a7",
+        "checksum": "42023a1b-f9ea-67ab-0b0c-cef13ac50cbc",
+        "external_game_source": 31
+      },
+      {
+        "id": 3225774,
+        "created_at": 1791561352,
+        "game": 1020,
+        "name": "Grand Theft Auto V Xbox One (XBOX STORE DOWNLOAD CODE (NO CD/DVD)",
+        "uid": "B0GXB4BXDG",
+        "updated_at": 1791895859,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "18317e5b-1ae6-672a-1e61-17750e2e03ec",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1932585,
+        "created_at": 1598362758,
+        "game": 1020,
+        "uid": "B00KWAVLBK",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "764b9b3a-b41d-3521-5efa-4d69073b2761",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936690,
+        "created_at": 1598428248,
+        "game": 1020,
+        "uid": "B00LAT8Z70",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "4b1ea2c9-56f3-c47c-ed63-6a4e59efc152",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936733,
+        "created_at": 1598428259,
+        "game": 1020,
+        "uid": "B00KWBG038",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250
+        ],
+        "checksum": "a40d7547-8833-d084-4f66-8d24146763ed",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928369,
+        "created_at": 1598029675,
+        "game": 1020,
+        "uid": "B00KVSQAGO",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B00KVSQAGO",
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "13785585-4591-2c68-851f-ba797ff01037",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929516,
+        "created_at": 1598029913,
+        "game": 1020,
+        "uid": "B00G7LO6OC",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B00G7LO6OC",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "5b67fc36-30c6-51d8-efe3-5c4e203c16aa",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929044,
+        "created_at": 1598029819,
+        "game": 1020,
+        "uid": "B0050SXKU4",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B0050SXKU4",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "f930ae5a-b3ca-14d9-0b9b-6d3825eac8e3",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936560,
+        "created_at": 1598428212,
+        "game": 1020,
+        "uid": "B006ISA47W",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          250
+        ],
+        "checksum": "0ca9e181-436e-a6af-3715-baeae4cbc212",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936210,
+        "created_at": 1598428109,
+        "game": 1020,
+        "uid": "B00A3OVMSW",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          724
+        ],
+        "checksum": "8dfefaf5-39e7-0f7c-e709-1c384dbe61bd",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 189339,
+        "created_at": 1473600786,
+        "game": 1020,
+        "name": "Grand Theft Auto Online",
+        "uid": "UChoveWrDASwMxB5_iNot07A",
+        "updated_at": 1757006754,
+        "url": "https://gaming.youtube.com/game/UChoveWrDASwMxB5_iNot07A",
+        "checksum": "d58ef1a5-454b-92bc-366d-3775f9c96e18",
+        "external_game_source": 10
+      },
+      {
+        "id": 2436454,
+        "created_at": 1651487528,
+        "game": 1020,
+        "name": "ROCKSTAR GAMES Grand Theft Auto V Xbox Series X",
+        "uid": "B09X5TQ66G",
+        "updated_at": 1790767328,
+        "url": "https://amazon.es/dp/B09X5TQ66G",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          356,
+          724
+        ],
+        "checksum": "f0cecdb7-c5eb-d3c8-43de-396f9d35f303",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3218948,
+        "created_at": 1790767326,
+        "game": 1020,
+        "name": "Grand Theft Auto V Xbox One (XBOX STORE DOWNLOAD CODE (NO CD/DVD)",
+        "uid": "B08C7Y24KL",
+        "updated_at": 1790976829,
+        "url": "https://www.amazon.in/dp/B08C7Y24KL",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "96dcbb27-6e2e-6534-a34f-9365abc6319d",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 2416128,
+        "created_at": 1649779374,
+        "game": 1020,
+        "name": "Grand Theft Auto  V",
+        "uid": "B09X1Y8NP6",
+        "updated_at": 1757006754,
+        "url": "https://amazon.it/dp/B09X1Y8NP6",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          380
+        ],
+        "checksum": "56d2996c-d489-47b1-461b-2e592447a4d4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928346,
+        "created_at": 1598029671,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Replen)",
+        "uid": "B00KVSQ848",
+        "updated_at": 1790767329,
+        "url": "https://amazon.co.jp/dp/B00KVSQ848",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          392,
+          826,
+          840
+        ],
+        "checksum": "ac4ededc-c181-ef2b-0ecb-bc1c2a686461",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3223097,
+        "created_at": 1791458378,
+        "game": 1020,
+        "name": "Grand Theft Auto V ( PS4) [video game]",
+        "uid": "B075VZBGDZ",
+        "updated_at": 1791503310,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "b56ce5ca-a683-ca4d-6289-467a2a01ea76",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3190405,
+        "created_at": 1782473112,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "B00B200UV6",
+        "updated_at": 1790979218,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "e9f485ae-2cb4-970a-f1ec-c6f42c880e78",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 11827,
+        "created_at": 1494630741,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "271590",
+        "updated_at": 1757006754,
+        "url": "https://store.steampowered.com/app/271590",
+        "checksum": "78f1c399-85fe-784a-399b-ada6e6754ef0",
+        "external_game_source": 1
+      },
+      {
+        "id": 245105,
+        "created_at": 1519314879,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "32982",
+        "updated_at": 1757006754,
+        "url": "https://www.twitch.tv/directory/game/Grand Theft Auto V",
+        "checksum": "865d3173-2806-6d34-d6fc-eefa5df5cdc0",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 10,
+        "name": "Racing"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 1045,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 1020,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 16,
+        "onlinemax": 0,
+        "platform": 9,
+        "splitscreen": false,
+        "checksum": "7dc5cff3-8b3d-61fe-b315-03fccc00632b"
+      },
+      {
+        "id": 12794,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 1020,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 0,
+        "onlinemax": 30,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "4b3583b4-75b7-2a95-0d36-e35cb142a057"
+      },
+      {
+        "id": 12795,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 1020,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "ec7d915e-7cdf-2f53-31cf-2348ccdf72b2"
+      }
+    ],
+    "name": "Grand Theft Auto V",
+    "total_rating_count": 6072
+  },
+  {
+    "id": 72,
+    "external_games": [
+      {
+        "id": 189642,
+        "created_at": 1483134014,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "UCnj3zKNoYGZLWzFAo-bB3BQ",
+        "updated_at": 1757093259,
+        "url": "https://gaming.youtube.com/game/UCnj3zKNoYGZLWzFAo-bB3BQ",
+        "checksum": "b763d8e7-bd2f-c586-f39b-2cc2e103d1a9",
+        "external_game_source": 10
+      },
+      {
+        "id": 1929756,
+        "created_at": 1598354780,
+        "game": 72,
+        "uid": "B004IEA4QE",
+        "updated_at": 1757093259,
+        "url": "https://amazon.com/dp/B004IEA4QE",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "d8d1ec61-a836-43d7-5a07-db1f171757f9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 137388,
+        "created_at": 1502465726,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "21662",
+        "updated_at": 1757093259,
+        "url": "https://www.giantbomb.com/games/3030-21662/",
+        "year": 2011,
+        "checksum": "c3f089d0-3984-f000-699d-0051facd8372",
+        "external_game_source": 3
+      },
+      {
+        "id": 214010,
+        "created_at": 1516797419,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "xbox36066acd000-77fe-1000-9115-d80245410912",
+        "updated_at": 1757093259,
+        "url": "http://marketplace.xbox.com/en-US/Product/Portal-2/66acd000-77fe-1000-9115-d80245410912",
+        "year": 2011,
+        "checksum": "deca808b-ac4c-7d69-56b6-71fa5436917a",
+        "external_game_source": 11
+      },
+      {
+        "id": 2082680,
+        "created_at": 1628776162,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "BT2B17V20D1P",
+        "updated_at": 1757093259,
+        "url": "https://www.xbox.com/en-us/games/store/portal-2/BT2B17V20D1P",
+        "year": 2011,
+        "checksum": "95976294-2a8f-9d6d-737d-8813acb446a4",
+        "external_game_source": 11
+      },
+      {
+        "id": 2161690,
+        "created_at": 1635272369,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "66acd000-77fe-1000-9115-d80245410912",
+        "updated_at": 1757093259,
+        "url": "https://marketplace.xbox.com//en-US/Product/Portal-2/66acd000-77fe-1000-9115-d80245410912",
+        "checksum": "a9b5ad5b-10a4-051a-2395-1b49bfc0d990",
+        "external_game_source": 31
+      },
+      {
+        "id": 1931953,
+        "created_at": 1598356387,
+        "game": 72,
+        "uid": "B003O6E3C8",
+        "updated_at": 1757093259,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "e9e209ba-3e24-4cd7-1fef-8a123f049297",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 245334,
+        "created_at": 1519314880,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "19731",
+        "updated_at": 1757093259,
+        "url": "https://www.twitch.tv/directory/game/Portal 2",
+        "checksum": "fca01e99-68eb-11e0-5a71-27aad8ae55bc",
+        "external_game_source": 14
+      },
+      {
+        "id": 15150,
+        "created_at": 1494750736,
+        "game": 72,
+        "name": "Portal 2",
+        "uid": "620",
+        "updated_at": 1757036456,
+        "url": "https://store.steampowered.com/app/620",
+        "checksum": "77cd4d1d-ccca-fff0-bcd5-4d7e5f5651e2",
+        "external_game_source": 1
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      },
+      {
+        "id": 4,
+        "name": "Split screen"
+      }
+    ],
+    "genres": [
+      {
+        "id": 8,
+        "name": "Platform"
+      },
+      {
+        "id": 9,
+        "name": "Puzzle"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 11591,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 72,
+        "lancoop": false,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 2,
+        "onlinemax": 0,
+        "platform": 12,
+        "splitscreen": true,
+        "checksum": "837b8dc6-eb10-85e7-031c-3e07332412f9"
+      },
+      {
+        "id": 11592,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 72,
+        "lancoop": false,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 2,
+        "onlinemax": 0,
+        "platform": 9,
+        "splitscreen": true,
+        "checksum": "34d996e1-4dfe-30f9-f2b3-d30285e75297"
+      },
+      {
+        "id": 11593,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 72,
+        "lancoop": true,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 2,
+        "onlinemax": 0,
+        "platform": 6,
+        "splitscreen": true,
+        "checksum": "b6e140b8-d335-19b9-4751-e51879f1b705"
+      },
+      {
+        "id": 11594,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 72,
+        "lancoop": true,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 2,
+        "onlinemax": 0,
+        "platform": 14,
+        "splitscreen": true,
+        "checksum": "83354fe3-31fb-e55a-e05e-a49802f412b6"
+      },
+      {
+        "id": 11595,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 72,
+        "lancoop": true,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 2,
+        "onlinemax": 0,
+        "platform": 3,
+        "splitscreen": true,
+        "checksum": "18b6df7b-8a36-086d-47e9-363acaf6e59b"
+      }
+    ],
+    "name": "Portal 2",
+    "total_rating_count": 4553
+  },
+  {
+    "id": 732,
+    "external_games": [
+      {
+        "id": 1933194,
+        "created_at": 1598362824,
+        "game": 732,
+        "uid": "B0183O87HM",
+        "updated_at": 1757358494,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          826
+        ],
+        "checksum": "77c505dd-bad5-0467-4aca-2476a767298a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 189779,
+        "created_at": 1469021503,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "UCQDNwMkrDh-6vWvD_4qDjSg",
+        "updated_at": 1757358494,
+        "url": "https://gaming.youtube.com/game/UCQDNwMkrDh-6vWvD_4qDjSg",
+        "checksum": "1850c9b3-2f44-ae66-e16f-04907e390bef",
+        "external_game_source": 10
+      },
+      {
+        "id": 1930015,
+        "created_at": 1598354831,
+        "game": 732,
+        "uid": "B00ZUS11ZA",
+        "updated_at": 1757358494,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          826,
+          840
+        ],
+        "checksum": "6a619138-3ccd-02ad-b2a7-230473fb5bb3",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 150549,
+        "created_at": 1502465937,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "7120",
+        "updated_at": 1757358495,
+        "url": "https://www.giantbomb.com/games/3030-7120/",
+        "year": 2004,
+        "checksum": "29f0bac9-313d-0a48-fb0d-7bec0bdd1ab9",
+        "external_game_source": 3
+      },
+      {
+        "id": 1859369,
+        "created_at": 1587400745,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "12250",
+        "updated_at": 1757358495,
+        "url": "https://store.steampowered.com/app/12250",
+        "year": 0,
+        "checksum": "fe728e10-b0f9-0c6f-a699-cfb0e1bb23ee",
+        "external_game_source": 1
+      },
+      {
+        "id": 224842,
+        "created_at": 1518534108,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "763692274",
+        "updated_at": 1757358495,
+        "url": "https://itunes.apple.com/us/app/grand-theft-auto-san-andreas/id763692274?mt=8&uo=4",
+        "year": 2013,
+        "checksum": "2e6b3e12-fbc6-9a1c-20c4-3931952bf202",
+        "external_game_source": 13
+      },
+      {
+        "id": 1937264,
+        "created_at": 1598428706,
+        "game": 732,
+        "uid": "B0001701BU",
+        "updated_at": 1757358495,
+        "media": 2,
+        "platform": 8,
+        "countries": [
+          380
+        ],
+        "checksum": "bc4e0031-f6ef-942a-31d6-0558860c63ea",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934769,
+        "created_at": 1598363526,
+        "game": 732,
+        "uid": "B01EX5QMWC",
+        "updated_at": 1757358495,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          380,
+          724,
+          840
+        ],
+        "checksum": "895f078e-6d5e-894c-386f-26919c38b896",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1185090,
+        "created_at": 1469021503,
+        "game": 732,
+        "name": "San Andreas Multiplayer",
+        "uid": "UCzNjmYZOOImyqGZmCKpHX_w",
+        "updated_at": 1757358495,
+        "url": "https://www.youtube.com/watch?v=UCzNjmYZOOImyqGZmCKpHX_w",
+        "checksum": "79422ba3-cfa1-f2fc-aad7-f58685bf23ac",
+        "external_game_source": 10
+      },
+      {
+        "id": 1931787,
+        "created_at": 1598356350,
+        "game": 732,
+        "uid": "B00Z0DOXEQ",
+        "updated_at": 1757358495,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "140dcf7e-9c5e-60fa-fcdd-a2302445c01d",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929382,
+        "created_at": 1598029885,
+        "game": 732,
+        "uid": "B016YU8X6M",
+        "updated_at": 1757358495,
+        "url": "https://amazon.com/dp/B016YU8X6M",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "0a782b3b-2439-410d-e01a-ed0d18c57ea4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933109,
+        "created_at": 1598362816,
+        "game": 732,
+        "uid": "B017NAEWDK",
+        "updated_at": 1757358496,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          392
+        ],
+        "checksum": "c01a4088-9dad-c367-c187-24feac71c1c1",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3225076,
+        "created_at": 1791536793,
+        "game": 732,
+        "name": "Grand Theft Auto San Andreas Greatest Hits - PlayStation 2",
+        "uid": "B000EHQDA0",
+        "updated_at": 1791623058,
+        "media": 2,
+        "platform": 8,
+        "countries": [
+          356
+        ],
+        "checksum": "be120018-0aac-f4e4-099c-904da5a5e6ec",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3225180,
+        "created_at": 1791536795,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas (PS3)",
+        "uid": "B018TOHJHA",
+        "updated_at": 1791623058,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "336439b7-4c76-beeb-36ab-1a0c78a52492",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2161125,
+        "created_at": 1635272147,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "66acd000-77fe-1000-9115-d802545408b8",
+        "updated_at": 1757358496,
+        "url": "https://marketplace.xbox.com//en-US/Product/Grand-Theft-Auto-San-Andreas/66acd000-77fe-1000-9115-d802545408b8",
+        "checksum": "3ba4db92-836c-3279-9705-69e37064daaf",
+        "external_game_source": 31
+      },
+      {
+        "id": 2082270,
+        "created_at": 1628775944,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "C3B11WF6SWCN",
+        "updated_at": 1757358496,
+        "url": "https://www.microsoft.com/en-us/p/-1-/C3B11WF6SWCN",
+        "year": 2014,
+        "checksum": "39c0e859-7e3a-5d18-0c48-e9e16d056d68",
+        "external_game_source": 11
+      },
+      {
+        "id": 352189,
+        "created_at": 1522076713,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "com.rockstargames.gtasa",
+        "updated_at": 1757358496,
+        "url": "https://play.google.com/store/apps/details?id=com.rockstargames.gtasa",
+        "checksum": "4e05687c-e372-e6a4-18db-86800d0a7f93",
+        "external_game_source": 15
+      },
+      {
+        "id": 213596,
+        "created_at": 1516797127,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "xbox36066acd000-77fe-1000-9115-d802545408b8",
+        "updated_at": 1757358496,
+        "url": "http://marketplace.xbox.com/en-US/Product/Grand-Theft-Auto-San-Andreas/66acd000-77fe-1000-9115-d802545408b8",
+        "year": 2014,
+        "checksum": "4acf83b0-1351-ffaa-cf55-1bf36605e72f",
+        "external_game_source": 11
+      },
+      {
+        "id": 223571,
+        "created_at": 1518531325,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "424725622",
+        "updated_at": 1757358496,
+        "url": "https://itunes.apple.com/us/app/grand-theft-auto-san-andreas/id424725622?mt=12&uo=4",
+        "year": 2011,
+        "checksum": "966e3503-465b-d7c0-b69e-289263e02f18",
+        "external_game_source": 13
+      },
+      {
+        "id": 2160950,
+        "created_at": 1635272146,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "66acd000-77fe-1000-9115-d80254540841",
+        "updated_at": 1757358496,
+        "url": "https://marketplace.xbox.com//en-US/Product/Grand-Theft-Auto-San-Andreas/66acd000-77fe-1000-9115-d80254540841",
+        "checksum": "aca6bf7d-267c-cff3-d5fa-8077e7156eed",
+        "external_game_source": 31
+      },
+      {
+        "id": 245148,
+        "created_at": 1519314879,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "6521",
+        "updated_at": 1757358494,
+        "url": "https://www.twitch.tv/directory/game/Grand Theft Auto: San Andreas",
+        "checksum": "0595a152-a33e-4a14-3863-94617547041b",
+        "external_game_source": 14
+      },
+      {
+        "id": 14740,
+        "created_at": 1494732807,
+        "game": 732,
+        "name": "Grand Theft Auto: San Andreas",
+        "uid": "12120",
+        "updated_at": 1757038266,
+        "url": "https://store.steampowered.com/app/12120",
+        "checksum": "0e731da1-553b-7ebf-ecf5-e1cebf1f81fc",
+        "external_game_source": 1
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 10,
+        "name": "Racing"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 1858,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 732,
+        "lancoop": false,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": false,
+        "onlinecoopmax": 0,
+        "onlinemax": 0,
+        "platform": 8,
+        "splitscreen": false,
+        "checksum": "b2572d9b-fe16-f867-de9f-9c93df25ad7d"
+      }
+    ],
+    "name": "Grand Theft Auto: San Andreas",
+    "total_rating_count": 4134
+  }
+]

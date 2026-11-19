@@ -1,0 +1,103 @@
+{
+  "name": "Deep Rock Galactic",
+  "steam_appid": 548430,
+  "is_free": false,
+  "required_age": 0,
+  "price_overview": {
+    "currency": "KRW",
+    "initial": 3200000,
+    "final": 3200000,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "₩ 32,000"
+  },
+  "genres": [
+    {
+      "id": "1",
+      "description": "액션"
+    }
+  ],
+  "categories": [
+    {
+      "id": 2,
+      "description": "싱글 플레이어"
+    },
+    {
+      "id": 1,
+      "description": "멀티플레이어"
+    },
+    {
+      "id": 9,
+      "description": "협동"
+    },
+    {
+      "id": 38,
+      "description": "온라인 협동"
+    },
+    {
+      "id": 22,
+      "description": "Steam 도전 과제"
+    },
+    {
+      "id": 28,
+      "description": "컨트롤러 완벽 지원"
+    },
+    {
+      "id": 29,
+      "description": "Steam 트레이딩 카드"
+    },
+    {
+      "id": 13,
+      "description": "캡션 이용 가능"
+    },
+    {
+      "id": 67,
+      "description": "카메라 움직임 조정"
+    },
+    {
+      "id": 66,
+      "description": "색상 대체"
+    },
+    {
+      "id": 68,
+      "description": "음량 개별 조절"
+    },
+    {
+      "id": 78,
+      "description": "난이도 조정"
+    },
+    {
+      "id": 74,
+      "description": "퀵타임 이벤트 없이 플레이 가능"
+    },
+    {
+      "id": 69,
+      "description": "스테레오 사운드"
+    },
+    {
+      "id": 65,
+      "description": "자막 옵션"
+    },
+    {
+      "id": 23,
+      "description": "Steam Cloud"
+    },
+    {
+      "id": 42,
+      "description": "Remote Play 태블릿"
+    },
+    {
+      "id": 43,
+      "description": "Remote Play TV"
+    },
+    {
+      "id": 62,
+      "description": "가족 공유"
+    }
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  }
+}
