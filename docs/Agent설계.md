@@ -126,6 +126,7 @@ flowchart LR
 | `genre_strict` | bool ("MOBA 게임만"처럼 다른 장르를 원하지 않음) | – | `genre_strict_text` (한정 표현 포함) |
 | `platform` | `pc` \| `console` \| `mobile` | `pc` | `platform_text`="PC로" |
 | `game_name` | str (공식 영어 제목으로 정규화) | – | `game_name_text` |
+| `exclude_previous` | bool ("다른 게임으로", "이거 말고") | – | `exclude_text` |
 | `selection_rank` | int (`plan_confirm`의 "2번") | – | `selection_text` |
 | `memo` | str | – | – |
 
@@ -152,6 +153,7 @@ flowchart LR
 |---|---|
 | 근거 확인 | `*_text`가 요청 원문에 없으면 그 조건을 버리고 `dropped_fields`에 기록한다 (요청에 없던 조건을 임의로 채우지 않음, 4.2 검증 항목) |
 | 인원 | 본인 포함 여부는 `party_text`에 규칙을 먼저 적용한다: "포함" → 그대로, "친구 N명이랑/과/하고" → +1, "친구 N명이서" → 되묻기, "N명이서/N명이" → 그대로. 규칙으로 정할 수 없을 때만 LLM의 `party_basis`를 쓴다 (기획 3.3절 인원 해석 규칙). 설계 시험에서 LLM이 "12명이서"를 모호로 판단한 것을 바로잡기 위함 |
+| 직전 추천 제외 | LLM이 `exclude_previous`를 근거 문구("다른", "말고", "빼고", "제외" 포함)와 함께 냈거나, 원문에 "다른 게임/거", "말고", "빼고"가 있으면 직전에 보여 준 게임의 igdb_id를 `exclude_igdb_ids`로 둔다. 직전 추천이 있을 때만 적용하고, 후속 요청으로 보고 직전 조건을 이어받는다. LLM이 "이거 말고 또 다른 거 있어?"를 제외 요청으로 표시하지 않은 사례가 있어 규칙을 함께 쓴다 |
 | 추천 순번 | `selection_rank`는 근거 문구 대신 원문에 "N번", "N위", "첫/두/세 번째"가 있는지 규칙으로 확인한다. 대표 시나리오 검증에서 LLM이 근거 문구를 옮기지 않아 순번이 버려진 사례를 바로잡기 위함 |
 | 고정 여부 | `mode_strict`, `genre_strict`는 LLM이 true라고 했고, 근거 문구가 원문에 있으며, 그 문구에 한정 표현('만'(금액 '만 원' 제외), 'only', '말고는', '외에는')이 있을 때만 true. 설계 시험에서 LLM이 "협동 게임 할 건데"를 고정으로 판단한 것을 바로잡기 위함 |
 | 예산 | `per_person` → `budget_krw × party_size`로 총예산 환산. 인원이 없으면 환산을 미루고 되묻기 |
@@ -176,6 +178,7 @@ flowchart LR
 
 - `is_followup = true`이면 `conditions = memory.conditions`에서 시작해, 이번에 추출된(근거가 확인된) 필드만 덮어쓴다.
 - 바뀐 필드는 `changed_fields`로 이벤트에 남긴다. 예: R7 "같은 조건에서 예산만 6만 원으로" → `changed_fields = ["budget_krw"]`.
+- 조건은 그대로 두고 후보만 다시 구성하는 요청(R9 "같은 조건에서 다른 게임으로")은 `exclude_igdb_ids`만 바뀐다. 검색·가격은 캐시를 쓰고, 판단 단계에서 직전 추천을 제외한다. 제외 목록은 이어받지 않으므로, 그다음 "예산만 바꿔" 같은 요청에서는 다시 모든 후보를 판단한다.
 - `is_followup = false`이면 직전 조건을 쓰지 않는다. 단, `plan_confirm`은 직전 추천과 조건(날짜·시각)을 참조한다.
 
 ---
@@ -257,6 +260,7 @@ flowchart LR
 
 | 순서 | 확인 | 계산식 | 근거 Tool | 제외 사유 코드 |
 |---|---|---|---|---|
+| 0 | 직전에 추천한 게임인가 (R9) | igdb_id가 `exclude_igdb_ids`에 없음 | 세션 Memory | `ALREADY_RECOMMENDED` |
 | 1 | 인원 정보가 있는가 | `max_players`가 null이 아님 | `search_games` | `NO_PLAYER_INFO` |
 | 2 | Steam 게임인가 | `steam_appid`가 있음 | `search_games` | `NO_STEAM_ID` |
 | 3 | 인원 적합 | `max_players ≥ party_size`. `max_players`는 `coop` → `onlinecoopmax`, `multiplayer` → `onlinemax`. PC(6) 항목 우선, 없으면 플랫폼 미지정 항목(추정 표시), 콘솔 값은 쓰지 않음 | `search_games` | `NOT_ENOUGH_PLAYERS` |
@@ -314,6 +318,8 @@ flowchart LR
 | `reverse_criteria[]` | 7.2절 역산 기준 |
 | `evidence[]` | 근거 Tool 결과: Tool 이름, 출처, 조회 시각, 호출 수 |
 | `notices[]` | 추정 표시, 재계획 이력, 가격 조회 시각, "USD는 참고용", Tool 실패 안내 |
+| `fact` | 사실 조회 결과: 게임명, 출시 연도, 게임 모드, 협동·온라인 최대 인원, 인원 값을 얻은 플랫폼, 가격(가격 질문일 때) |
+| `candidates[]` | 이름이 여러 게임과 맞을 때(`AMBIGUOUS`) 되묻기용 후보 이름 |
 | `saved_plan`, `overlaps[]` | `plan_confirm` 저장 결과와 시간이 겹치는 계획 |
 
 ### 9.2 문장 생성
@@ -331,6 +337,7 @@ flowchart LR
 |---|---|---|
 | 직전 조건 | 병합이 끝난 `conditions` | Tool 원본 응답 |
 | 직전 추천 요약 | 순위, 게임명, igdb_id, steam_appid, 최대 인원, 1인 가격, 총비용, 조회 시각 (최대 3개) | 제외 후보 전체 목록 |
+| 보여 준 게임 | 직전 추천과, "다른 게임으로"로 이미 제외한 게임의 igdb_id (`shown_igdb_ids`) | 게임 상세 정보 |
 | 최근 대화 | 최근 6개 발화, 발화마다 300자까지 | API 키, 오류 상세 |
 | 마지막 저장 계획 | `plan_id` | LLM 원문 응답 |
 

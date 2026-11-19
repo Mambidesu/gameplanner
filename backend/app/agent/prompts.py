@@ -14,6 +14,7 @@ ANALYZE_SYSTEM = """너는 PC 게임 플레이 플래너의 '의도 분석' 단�
 - 직전 대화 정보: {memory}
   "같은 조건에서", "그대로", "○○만 바꿔서"처럼 직전 조건을 이어받으면 is_followup=true로 하고, 이번에 바뀐 조건만 채운다.
   "1번으로 저장", "두 번째 게임으로 계획 잡아 줘"처럼 직전 추천 중 하나를 고르면 plan_confirm이고 selection_rank에 순번을 넣는다.
+  "다른 게임으로", "이거 말고 다른 거"처럼 직전 추천을 빼고 다시 찾아 달라면 plan_create, is_followup=true, exclude_previous=true로 하고 exclude_text에 근거 문구를 넣는다.
 의도: plan_create(게임 추천·계획), fact_query(특정 게임의 인원·가격 같은 사실 질문), plan_confirm(직전 추천 중 하나를 계획으로 저장),
 calendar_register(캘린더 등록), chitchat(인사·사용법·범위 밖 질문).
 intent_reason에는 그렇게 분류한 이유를 한 문장으로 쓴다."""

@@ -52,6 +52,8 @@ class AnalysisResult(BaseModel):
     platform_text: str | None = None
     game_name: str | None = Field(None, description="게임 공식 영어 제목")
     game_name_text: str | None = None
+    exclude_previous: bool | None = Field(None, description="'다른 게임으로', '○○ 말고'처럼 직전 추천을 빼고 다시 찾아 달라면 true")
+    exclude_text: str | None = Field(None, description="exclude_previous=true의 근거 문구(원문 그대로)")
     selection_rank: int | None = Field(None, description="plan_confirm에서 고른 추천 순번")
     selection_text: str | None = None
     memo: str | None = None
@@ -73,6 +75,9 @@ def rank_in_message(msg: str, rank: int | None) -> bool:
         return True
     return any(v == rank and re.search(rf"{k}(번째|번)", t) for k, v in ORDINALS.items())
 LIMIT_MARK = re.compile(r"(?<![0-9])만(?!\s*원)|only|말고는|외에는", re.I)
+EXCLUDE_MARK = re.compile(r"다른|말고|제외|빼고")
+# LLM이 표시하지 않아도 원문에 이런 표현이 있으면 직전 추천을 빼 달라는 요청으로 본다
+EXCLUDE_REQUEST = re.compile(r"다른\s*(게임|거|걸|것|추천|후보|작품)|말고|빼고|제외하고")
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
@@ -131,7 +136,11 @@ def apply_rules(msg: str, a: AnalysisResult, memory: dict[str, Any] | None) -> d
 
     intent = a.intent
     prev = memory.get("conditions") or {}
-    inherit = (a.is_followup or intent == "plan_confirm") and bool(prev)
+    shown = memory.get("shown_igdb_ids") or [r["igdb_id"] for r in memory.get("last_recommendations") or [] if r.get("igdb_id")]
+    llm_says = bool(a.exclude_previous and a.exclude_text and norm(a.exclude_text) in norm(msg)
+                    and EXCLUDE_MARK.search(a.exclude_text))
+    exclude_prev = intent == "plan_create" and bool(shown) and (llm_says or bool(EXCLUDE_REQUEST.search(msg)))
+    inherit = (a.is_followup or intent == "plan_confirm" or exclude_prev) and bool(prev)
     cond: dict[str, Any] = {k: prev[k] for k in CARRY_FIELDS if k in prev} if inherit else {}
     changed: list[str] = []
 
@@ -180,6 +189,9 @@ def apply_rules(msg: str, a: AnalysisResult, memory: dict[str, Any] | None) -> d
         cond["budget_krw"] = cond["budget_per_person_krw"] * cond["party_size"] if cond.get("party_size") else None
     if cond.get("start_time") and not cond.get("end_time") and cond.get("duration_minutes"):
         cond["end_time"] = _add_minutes(cond["start_time"], cond["duration_minutes"])
+    if exclude_prev:   # 직전에 추천한 게임을 빼고 후보만 다시 구성 (F3010)
+        cond["exclude_igdb_ids"] = list(dict.fromkeys(shown))
+        changed.append("exclude_igdb_ids")
 
     defaults: list[str] = []
     if intent == "plan_create":
