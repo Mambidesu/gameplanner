@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 게임 플레이 플래너</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+</head>
+<body>
+<div id="app" v-cloak>
+  <header class="topbar">
+    <div class="brand">AI 게임 플레이 플래너</div>
+    <nav class="tabs">
+      <button :class="{active: tab === 'chat'}" @click="tab = 'chat'">대화</button>
+      <button :class="{active: tab === 'plans'}" @click="openPlans">계획 관리</button>
+      <button :class="{active: tab === 'logs'}" @click="openLogs">실행 로그</button>
+    </nav>
+  </header>
+
+  <!-- 설정 상태 안내 (F3019: API 키 누락) -->
+  <div class="banner error" v-if="connectionError">{{ connectionError }}</div>
+  <div class="banner warn" v-for="w in healthWarnings" :key="w">{{ w }}</div>
+
+  <!-- ============================== 대화 화면 ============================== -->
+  <main v-show="tab === 'chat'" class="chat-layout">
+    <section class="chat-main">
+      <div class="chat-toolbar">
+        <span class="muted">세션 {{ sessionId || '새 대화' }}</span>
+        <button class="ghost" @click="newChat" :disabled="busy">새 대화</button>
+      </div>
+
+      <div class="messages" ref="messagesEl">
+        <div class="empty" v-if="!messages.length">
+          <p>함께 할 인원, 예산, 게임 유형을 알려 주세요.</p>
+          <p class="muted">아래 예시를 눌러 바로 시험해 볼 수 있어요.</p>
+        </div>
+
+        <div v-for="m in messages" :key="m.id" :class="['msg', m.role]">
+          <div v-if="m.role === 'user'" class="bubble user-bubble">{{ m.text }}</div>
+
+          <div v-else class="bubble bot-bubble" :class="{selected: selectedId === m.id}" @click="selectedId = m.id">
+            <div class="status-line">
+              <span :class="['status', m.data.status]">{{ statusLabel(m.data.status) }}</span>
+              <span class="muted">{{ (m.data.elapsed_ms / 1000).toFixed(1) }}초 · 재계획 {{ m.data.replans.length }}회</span>
+            </div>
+            <p class="reply-text">{{ m.data.reply.text }}</p>
+
+            <!-- 추천 카드 -->
+            <div class="rec-grid" v-if="m.data.reply.recommendations.length">
+              <article class="rec-card" v-for="r in m.data.reply.recommendations" :key="r.steam_appid">
+                <div class="rec-img" :style="r.header_image ? {backgroundImage: 'url(' + r.header_image + ')'} : {}">
+                  <span class="rank">{{ r.rank }}</span>
+                </div>
+                <div class="rec-body">
+                  <h3>{{ r.name }}</h3>
+                  <div class="chips">
+                    <span class="chip">최대 {{ r.max_players }}명 · {{ basisLabel(r.player_basis) }}</span>
+                    <span class="chip warn" v-if="r.player_estimated">인원 추정</span>
+                    <span class="chip" v-for="g in r.genres.slice(0, 2)" :key="g">{{ g }}</span>
+                  </div>
+                  <dl class="price">
+                    <div><dt>1인 가격</dt><dd>{{ won(r.price_krw) }}<small v-if="r.discount_pct"> ({{ r.discount_pct }}% 할인)</small></dd></div>
+                    <div><dt>총비용</dt><dd>{{ won(r.total_cost_krw) }}</dd></div>
+                  </dl>
+                  <div class="deal" v-if="r.deal">
+                    현재 최저 {{ usd(r.deal.cheapest_now_usd) }} ({{ r.deal.cheapest_store }}) · 역대 최저 {{ usd(r.deal.cheapest_ever_usd) }}
+                    <span class="muted" v-if="r.deal.cheapest_ever_date">({{ r.deal.cheapest_ever_date }})</span>
+                  </div>
+                  <div class="deal muted" v-else>{{ dealStatusLabel(r.deal_status) }}</div>
+                  <div class="links">
+                    <a :href="r.store_url" target="_blank" rel="noopener" v-if="r.store_url">Steam 상점</a>
+                    <a :href="r.deal.deal_url" target="_blank" rel="noopener" v-if="r.deal && r.deal.deal_url">할인 보기</a>
+                    <button class="primary small" @click.stop="toggleSave(m, r)">계획으로 저장</button>
+                  </div>
+                  <form class="save-form" v-if="saveForm(m, r).open" @submit.prevent="savePlan(m, r)" @click.stop>
+                    <label>날짜 <input type="date" v-model="saveForm(m, r).play_date" required></label>
+                    <label>시작 <input type="time" v-model="saveForm(m, r).start_time" required></label>
+                    <label>종료 <input type="time" v-model="saveForm(m, r).end_time" required></label>
+                    <label>인원 <input type="number" min="1" max="64" v-model.number="saveForm(m, r).participant_count"></label>
+                    <label class="wide">메모 <input type="text" maxlength="200" v-model="saveForm(m, r).memo"></label>
+                    <button class="primary small" :disabled="saveForm(m, r).saving">저장</button>
+                    <p class="ok" v-if="saveForm(m, r).result">{{ saveForm(m, r).result }}</p>
+                    <p class="err" v-if="saveForm(m, r).error">{{ saveForm(m, r).error }}</p>
+                  </form>
+                </div>
+              </article>
+            </div>
+
+            <!-- 사실 조회 -->
+            <div class="fact" v-if="m.data.reply.fact">
+              <strong>{{ m.data.reply.fact.name }}</strong>
+              <span v-if="m.data.reply.fact.release_year"> ({{ m.data.reply.fact.release_year }})</span>
+              <ul>
+                <li>온라인 협동 최대: {{ m.data.reply.fact.max_coop_players ? m.data.reply.fact.max_coop_players + '명' : '확인 불가' }}</li>
+                <li>온라인 멀티 최대: {{ m.data.reply.fact.max_online_players ? m.data.reply.fact.max_online_players + '명' : '확인 불가' }}</li>
+                <li v-if="m.data.reply.fact.price_krw !== null && m.data.reply.fact.price_krw !== undefined">Steam 가격: {{ won(m.data.reply.fact.price_krw) }}</li>
+              </ul>
+            </div>
+
+            <!-- 저장 결과 -->
+            <div class="saved" v-if="m.data.reply.saved_plan">
+              저장한 계획 #{{ m.data.reply.saved_plan.plan_id }} · {{ m.data.reply.saved_plan.play_date }}
+              {{ m.data.reply.saved_plan.start_time }}~{{ m.data.reply.saved_plan.end_time }}
+              <div class="err" v-for="o in m.data.reply.overlaps" :key="o.plan_id">
+                시간이 겹치는 계획: #{{ o.plan_id }} {{ o.game_name }} ({{ o.start_time }}~{{ o.end_time }})
+              </div>
+            </div>
+
+            <!-- 역산 기준, 판단 기준, 제외 후보, 근거 -->
+            <div class="reverse" v-if="m.data.reply.reverse_criteria.length && !m.data.reply.recommendations.length">
+              <strong>이렇게 바꾸면 가능해요</strong>
+              <ul><li v-for="rc in m.data.reply.reverse_criteria" :key="rc.text">{{ rc.text }}</li></ul>
+            </div>
+            <ul class="notices" v-if="m.data.reply.notices.length">
+              <li v-for="n in m.data.reply.notices" :key="n">{{ n }}</li>
+            </ul>
+            <details v-if="m.data.reply.criteria" @click.stop>
+              <summary>판단 기준</summary>
+              <ul>
+                <li v-for="f in m.data.reply.criteria.formulas" :key="f">{{ f }}</li>
+                <li v-if="m.data.reply.criteria.game_mode_relaxed">게임 유형: 협동 → 멀티플레이로 완화</li>
+                <li v-if="m.data.reply.criteria.play_date">계획 시간: {{ m.data.reply.criteria.play_date }} {{ m.data.reply.criteria.start_time || '' }}~{{ m.data.reply.criteria.end_time || '' }}</li>
+                <template v-if="m.data.reply.recommendations.length">
+                  <li v-for="rc in m.data.reply.reverse_criteria" :key="'r' + rc.text">참고: {{ rc.text }}</li>
+                </template>
+              </ul>
+            </details>
+            <details v-if="m.data.reply.excluded.length" @click.stop>
+              <summary>제외한 후보 {{ m.data.reply.excluded.length }}개</summary>
+              <ul class="excluded">
+                <li v-for="e in m.data.reply.excluded" :key="e.name + e.reason_code"><strong>{{ e.name }}</strong> — {{ e.reason }}</li>
+              </ul>
+            </details>
+            <details v-if="m.data.reply.evidence.length" @click.stop>
+              <summary>근거 Tool 결과</summary>
+              <ul>
+                <li v-for="ev in m.data.reply.evidence" :key="ev.tool">
+                  {{ ev.tool }} ({{ ev.source || '캐시' }}): 호출 {{ ev.calls }}회, 캐시 {{ ev.cache_hits }}건<span v-if="ev.failed">, 실패 {{ ev.failed }}회</span>
+                  <span v-if="ev.checked_at" class="muted"> · {{ ev.checked_at.slice(0, 16).replace('T', ' ') }} 조회</span>
+                </li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <div class="msg bot" v-if="busy">
+          <div class="bubble bot-bubble pending"><span class="spinner"></span> 분석 중… {{ elapsed }}초</div>
+        </div>
+      </div>
+
+      <div class="examples">
+        <button class="chip-btn" v-for="ex in examples" :key="ex" @click="send(ex)" :disabled="busy">{{ ex }}</button>
+      </div>
+      <form class="composer" @submit.prevent="send()">
+        <textarea v-model="input" rows="2" maxlength="1000" placeholder="예: 나 포함 3명이서 총 10만 원 안으로 협동 게임 추천해 줘"
+                  :disabled="busy" @keydown.enter.exact.prevent="send()"></textarea>
+        <button class="primary" :disabled="busy || !input.trim()">보내기</button>
+      </form>
+    </section>
+
+    <!-- 실행 과정 (F3019) -->
+    <aside class="trace-panel">
+      <h2>실행 과정</h2>
+      <p class="muted" v-if="!selected">답변을 받으면 실행 단계와 Tool 호출이 순서대로 보여요.</p>
+      <template v-else>
+        <div class="trace-meta">
+          <span :class="['status', selected.data.status]">{{ statusLabel(selected.data.status) }}</span>
+          <span class="muted">run {{ selected.data.run_id }}</span>
+        </div>
+        <ol class="trace">
+          <li v-for="t in selected.data.trace" :key="t.seq" :class="traceClass(t)">
+            <div class="replan-divider" v-if="t.type === 'replan_started'">재계획 {{ t.payload.round }}회차</div>
+            <span class="seq">{{ t.seq }}</span>
+            <span class="tbody">{{ t.summary }}</span>
+          </li>
+        </ol>
+      </template>
+    </aside>
+  </main>
+
+  <!-- ============================== 계획 관리 화면 ============================== -->
+  <main v-show="tab === 'plans'" class="page">
+    <div class="page-head">
+      <h2>계획 관리</h2>
+      <div class="row">
+        <input type="date" v-model="planDate" @change="loadPlans">
+        <button class="ghost" @click="planDate = ''; loadPlans()">전체</button>
+        <button class="ghost" @click="loadPlans">새로고침</button>
+      </div>
+    </div>
+    <p class="ok" v-if="planMsg">{{ planMsg }}</p>
+    <p class="err" v-if="planErr">{{ planErr }}</p>
+    <p class="muted" v-if="!plans.length">저장한 계획이 없어요. 대화 화면에서 추천을 받은 뒤 "계획으로 저장"을 눌러 주세요.</p>
+    <table class="table" v-if="plans.length">
+      <thead><tr><th>날짜</th><th>시간</th><th>게임</th><th>인원</th><th>1인 / 총비용</th><th>메모</th><th></th></tr></thead>
+      <tbody>
+        <template v-for="p in plans" :key="p.plan_id">
+          <tr :class="{overlap: p.overlap_ids && p.overlap_ids.length}">
+            <td>{{ p.play_date }}</td>
+            <td>{{ p.start_time }}~{{ p.end_time }} <span class="chip warn" v-if="p.overlap_ids && p.overlap_ids.length">겹침 #{{ p.overlap_ids.join(', #') }}</span></td>
+            <td><a :href="p.store_url" target="_blank" rel="noopener" v-if="p.store_url">{{ p.game_name }}</a><span v-else>{{ p.game_name }}</span></td>
+            <td>{{ p.participant_count }}명</td>
+            <td>{{ won(p.price_per_person_krw) }} / {{ won(p.total_cost_krw) }}</td>
+            <td>{{ p.memo || '' }}</td>
+            <td class="actions">
+              <button class="ghost small" @click="startEdit(p)">수정</button>
+              <button class="danger small" @click="removePlan(p)">삭제</button>
+            </td>
+          </tr>
+          <tr v-if="editing && editing.plan_id === p.plan_id" class="edit-row">
+            <td colspan="7">
+              <form class="save-form" @submit.prevent="saveEdit">
+                <label>날짜 <input type="date" v-model="editing.play_date" required></label>
+                <label>시작 <input type="time" v-model="editing.start_time" required></label>
+                <label>종료 <input type="time" v-model="editing.end_time" required></label>
+                <label>인원 <input type="number" min="1" max="64" v-model.number="editing.participant_count" required></label>
+                <label class="wide">메모 <input type="text" maxlength="200" v-model="editing.memo"></label>
+                <button class="primary small">저장</button>
+                <button class="ghost small" type="button" @click="editing = null">취소</button>
+              </form>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </main>
+
+  <!-- ============================== 실행 로그 화면 ============================== -->
+  <main v-show="tab === 'logs'" class="page logs-layout">
+    <section>
+      <div class="page-head">
+        <h2>실행 로그</h2>
+        <button class="ghost" @click="loadLogs">새로고침</button>
+      </div>
+      <p class="err" v-if="logErr">{{ logErr }}</p>
+      <p class="muted" v-if="!sessions.length">저장된 실행 로그가 없어요.</p>
+      <ul class="session-list">
+        <li v-for="s in sessions" :key="s.session_id" :class="{active: logDetail && logDetail.session_id === s.session_id}">
+          <div class="session-title" @click="openLog(s.session_id)">{{ s.title || s.session_id }}</div>
+          <div class="muted small-text">{{ s.started_at.slice(0, 19).replace('T', ' ') }} · 실행 {{ s.run_count }}회 · 이벤트 {{ s.event_count }}개</div>
+          <div class="row">
+            <button class="ghost small" @click="openLog(s.session_id)">보기</button>
+            <button class="danger small" @click="removeLog(s.session_id)">삭제</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section v-if="logDetail">
+      <h3>{{ logDetail.session_id }}</h3>
+      <div class="run" v-for="run in logDetail.runs" :key="run.run_id">
+        <div class="run-head">
+          <strong>{{ run.run_id }}</strong>
+          <span :class="['status', run.status]">{{ statusLabel(run.status) }}</span>
+          <span class="muted">재계획 {{ run.replan_count }}회 · 이벤트 {{ run.events.length }}개</span>
+        </div>
+        <table class="table compact">
+          <thead><tr><th>#</th><th>시각</th><th>종류</th><th>노드</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr v-for="e in run.events" :key="e.seq" :class="{replan: e.type.startsWith('replan'), failed: e.type === 'error' || (e.type === 'tool_returned' && !e.payload.ok)}">
+              <td>{{ e.seq }}</td>
+              <td>{{ e.ts.slice(11, 23) }}</td>
+              <td>{{ e.type }}</td>
+              <td>{{ e.node || '' }}</td>
+              <td><details><summary>{{ payloadSummary(e) }}</summary><pre>{{ JSON.stringify(e.payload, null, 2) }}</pre></details></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

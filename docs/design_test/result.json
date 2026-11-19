@@ -1,0 +1,959 @@
+{
+  "checked_at": "2026-11-19T14:08:15+09:00",
+  "model": "gpt-4.1-mini",
+  "analysis": {
+    "R1": {
+      "intent": "plan_create",
+      "intent_reason": "사용자가 PC 게임 협동 위주로 3명이서 오늘 저녁 8시부터 2시간 게임 계획을 요청함",
+      "is_followup": false,
+      "conditions": {
+        "play_date": "2026-11-19",
+        "start_time": "20:00",
+        "duration_minutes": 120,
+        "budget_krw": 100000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "platform": "pc",
+        "party_basis": "total",
+        "party_size": 3,
+        "end_time": "22:00"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2439
+    },
+    "R2": {
+      "intent": "plan_create",
+      "intent_reason": "4명이서 내일 밤 9시에 협동 게임 할 건데 총 2만 원 안으로.",
+      "is_followup": false,
+      "conditions": {
+        "play_date": "2026-11-20",
+        "start_time": "21:00",
+        "budget_krw": 20000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "party_basis": "total",
+        "party_size": 4,
+        "platform": "pc"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [
+        "platform=pc"
+      ],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2442
+    },
+    "R3": {
+      "intent": "plan_create",
+      "intent_reason": "사용자가 12명이서 PC 협동 MOBA 게임만, 총 1만 원 조건으로 게임 계획을 요청함",
+      "is_followup": false,
+      "conditions": {
+        "budget_krw": 10000,
+        "game_mode": "coop",
+        "mode_strict": true,
+        "genres": [
+          "MOBA"
+        ],
+        "platform": "pc",
+        "genre_strict": true,
+        "party_basis": "total",
+        "party_size": 12
+      },
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2305
+    },
+    "R3a": {
+      "intent": "plan_create",
+      "intent_reason": "게임 플레이 계획 요청으로 PC 협동 게임을 12명이서 총 1만 원 예산으로 추천받으려는 의도",
+      "is_followup": false,
+      "conditions": {
+        "budget_krw": 10000,
+        "game_mode": "coop",
+        "mode_strict": true,
+        "platform": "pc",
+        "party_basis": "total",
+        "party_size": 12
+      },
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2206
+    },
+    "R5": {
+      "intent": "chitchat",
+      "intent_reason": "사용법에 대해 묻는 인사 및 안내 요청",
+      "is_followup": false,
+      "conditions": {},
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2068
+    },
+    "R6": {
+      "intent": "plan_create",
+      "intent_reason": "친구들과 함께 저렴하게 게임을 하고 싶다는 의도",
+      "is_followup": false,
+      "conditions": {
+        "game_mode": "coop",
+        "mode_strict": false,
+        "platform": "pc"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [
+        "game_mode=coop",
+        "platform=pc"
+      ],
+      "changed_fields": [],
+      "clarify": "되묻기: 본인 포함 몇 명이서 하실 건가요?",
+      "elapsed_ms": 2525
+    },
+    "R7": {
+      "intent": "plan_create",
+      "intent_reason": "사용자가 '같은 조건에서 예산만 6만 원으로'라고 하여 직전 조건을 이어받고 예산만 변경하려는 의도임",
+      "is_followup": true,
+      "conditions": {
+        "play_date": "2026-11-19",
+        "start_time": "20:00",
+        "duration_minutes": 120,
+        "budget_krw": 60000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "platform": "pc",
+        "party_basis": "total",
+        "party_size": 3,
+        "end_time": "22:00"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [
+        "budget_krw"
+      ],
+      "clarify": null,
+      "elapsed_ms": 4125
+    },
+    "R8": {
+      "intent": "fact_query",
+      "intent_reason": "사용자가 Deep Rock Galactic의 최대 플레이 인원에 대해 질문함",
+      "is_followup": false,
+      "conditions": {
+        "game_name": "Deep Rock Galactic"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2285
+    },
+    "X1": {
+      "intent": "plan_create",
+      "intent_reason": "친구 3명이서 할 만한 생존 게임 추천 요청",
+      "is_followup": false,
+      "conditions": {
+        "budget_krw": null,
+        "genres": [
+          "생존"
+        ],
+        "genre_strict": false,
+        "party_basis": "ambiguous",
+        "party_size": null,
+        "budget_per_person_krw": 10000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "platform": "pc"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [
+        "game_mode=coop",
+        "platform=pc"
+      ],
+      "changed_fields": [],
+      "clarify": "되묻기: 본인 포함 몇 명이서 하실 건가요?",
+      "elapsed_ms": 2350
+    },
+    "X2": {
+      "intent": "fact_query",
+      "intent_reason": "사용자가 'Deep Rock Galactic 지금 얼마야?'라고 물어봐서 게임 가격에 관한 사실 질문임",
+      "is_followup": false,
+      "conditions": {
+        "game_name": "Deep Rock Galactic"
+      },
+      "dropped_fields": [],
+      "defaults_applied": [],
+      "changed_fields": [],
+      "clarify": null,
+      "elapsed_ms": 2071
+    },
+    "X3": {
+      "intent": "plan_create",
+      "intent_reason": "사용자가 4명이서 할 게임 추천을 요청함",
+      "is_followup": false,
+      "conditions": {
+        "platform": "console",
+        "party_basis": "total",
+        "party_size": 4,
+        "game_mode": "coop",
+        "mode_strict": false
+      },
+      "dropped_fields": [],
+      "defaults_applied": [
+        "game_mode=coop"
+      ],
+      "changed_fields": [],
+      "clarify": "범위 밖: PC(Steam) 게임만 추천할 수 있어요",
+      "elapsed_ms": 2029
+    }
+  },
+  "plan_selection": {
+    "R1": {
+      "elapsed_ms": 952,
+      "calls": [
+        {
+          "tool": "search_games",
+          "args": {
+            "min_players": 3,
+            "game_mode": "coop"
+          }
+        }
+      ]
+    },
+    "R2": {
+      "elapsed_ms": 910,
+      "calls": [
+        {
+          "tool": "search_games",
+          "args": {
+            "min_players": 4,
+            "game_mode": "coop"
+          }
+        }
+      ]
+    },
+    "R8": {
+      "elapsed_ms": 1029,
+      "calls": [
+        {
+          "tool": "search_games",
+          "args": {
+            "name": "Deep Rock Galactic"
+          }
+        }
+      ]
+    },
+    "X2": {
+      "elapsed_ms": 802,
+      "calls": [
+        {
+          "tool": "search_games",
+          "args": {
+            "name": "Deep Rock Galactic"
+          }
+        }
+      ]
+    },
+    "_structured": {
+      "R1": {
+        "elapsed_ms": 1185,
+        "steps": [
+          {
+            "tool": "search_games",
+            "reason": "3명이서 협동 모드로 플레이할 수 있는 PC 게임 후보를 찾기 위해"
+          },
+          {
+            "tool": "get_game_details",
+            "reason": "찾은 후보 게임들의 현재 가격과 할인 정보를 확인하여 예산 10만 원 이내인지 판단하기 위해"
+          }
+        ]
+      },
+      "R2": {
+        "elapsed_ms": 1470,
+        "steps": [
+          {
+            "tool": "search_games",
+            "reason": "4명이서 할 수 있는 협동 게임을 찾기 위해 인원과 게임 모드 조건으로 후보 게임을 검색한다."
+          },
+          {
+            "tool": "get_game_details",
+            "reason": "검색된 후보 게임들의 가격과 할인 정보를 확인하여 예산 2만원 내에 가능한지 판단한다."
+          }
+        ]
+      },
+      "R8": {
+        "elapsed_ms": 1016,
+        "steps": [
+          {
+            "tool": "search_games",
+            "reason": "사용자가 특정 게임명 'Deep Rock Galactic'에 대해 최대 인원 정보를 묻고 있으므로, 해당 게임의 Steam AppID를 얻기 위해 검색한다."
+          }
+        ]
+      },
+      "X2": {
+        "elapsed_ms": 1313,
+        "steps": [
+          {
+            "tool": "search_games",
+            "reason": "사용자가 특정 게임명 'Deep Rock Galactic'을 언급했으므로, 해당 게임의 Steam AppID를 얻기 위해 search_games를 실행한다."
+          },
+          {
+            "tool": "get_game_details",
+            "reason": "search_games에서 얻은 Steam AppID를 사용해 Deep Rock Galactic의 현재 가격 정보를 확인하기 위해 get_game_details를 실행한다."
+          }
+        ]
+      }
+    }
+  },
+  "chains": {
+    "R1": {
+      "conditions": {
+        "party_size": 3,
+        "budget_krw": 100000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "genres": [],
+        "genre_strict": null
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "change": "첫 계획",
+          "search_args": {
+            "min_players": 3,
+            "game_mode": "coop",
+            "genres": [],
+            "offset": 0
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 2,
+            "NO_STEAM_ID": 1,
+            "OK": 7
+          },
+          "details_input": 7,
+          "details_new_calls": 7,
+          "passed": [
+            "Borderlands 2",
+            "Mass Effect 3",
+            "Call of Duty 4: Modern Warfare",
+            "Stardew Valley"
+          ],
+          "elapsed_ms": 1970
+        }
+      ],
+      "replan_count": 0,
+      "limit_reached": false,
+      "passed": [
+        {
+          "name": "Borderlands 2",
+          "max_players": 4,
+          "player_platform": "pc",
+          "price_krw": 21000,
+          "total_cost_krw": 63000
+        },
+        {
+          "name": "Mass Effect 3",
+          "max_players": 4,
+          "player_platform": "pc",
+          "price_krw": 33000,
+          "total_cost_krw": 99000
+        },
+        {
+          "name": "Call of Duty 4: Modern Warfare",
+          "max_players": 4,
+          "player_platform": "pc",
+          "price_krw": 13950,
+          "total_cost_krw": 41850
+        },
+        {
+          "name": "Stardew Valley",
+          "max_players": 4,
+          "player_platform": "pc",
+          "price_krw": 16000,
+          "total_cost_krw": 48000
+        }
+      ],
+      "excluded_sample": [
+        [
+          "Grand Theft Auto V",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Red Dead Redemption 2",
+          "OVER_BUDGET(219000>100000)"
+        ],
+        [
+          "Elden Ring",
+          "OVER_BUDGET(194400>100000)"
+        ],
+        [
+          "Far Cry 3",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Assassin's Creed IV Black Flag",
+          "OVER_BUDGET(132000>100000)"
+        ],
+        [
+          "Dark Souls",
+          "NO_STEAM_ID"
+        ]
+      ],
+      "excluded_total": 6,
+      "reverse": {
+        "필요한 예산": "41850원이면 Call of Duty 4: Modern Warfare 가능",
+        "1인 가격 상한": "33333원 이하 게임이면 가능"
+      },
+      "deals": [
+        {
+          "steam_appid": 379880,
+          "status": "NO_DEAL"
+        },
+        {
+          "steam_appid": 1238020,
+          "title": "Mass Effect 3 N7 Digital Deluxe Edition (2012)",
+          "status": "OK",
+          "cheapest_now_usd": 29.99,
+          "cheapest_ever_usd": 4.49
+        },
+        {
+          "steam_appid": 7940,
+          "title": "Call of Duty 4: Modern Warfare (2007)",
+          "status": "OK",
+          "cheapest_now_usd": 9.99,
+          "cheapest_ever_usd": 9.99
+        }
+      ],
+      "api_calls": {
+        "IGDB": 1,
+        "Steam Store": 7,
+        "CheapShark": 4
+      },
+      "cache_hits": 0,
+      "elapsed_ms": 3610
+    },
+    "R7": {
+      "conditions": {
+        "party_size": 3,
+        "budget_krw": 60000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "genres": [],
+        "genre_strict": null
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "change": "첫 계획",
+          "search_args": {
+            "min_players": 3,
+            "game_mode": "coop",
+            "genres": [],
+            "offset": 0
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 2,
+            "NO_STEAM_ID": 1,
+            "OK": 7
+          },
+          "details_input": 7,
+          "details_new_calls": 0,
+          "passed": [
+            "Call of Duty 4: Modern Warfare",
+            "Stardew Valley"
+          ],
+          "elapsed_ms": 0
+        }
+      ],
+      "replan_count": 0,
+      "limit_reached": false,
+      "passed": [
+        {
+          "name": "Call of Duty 4: Modern Warfare",
+          "max_players": 4,
+          "player_platform": "pc",
+          "price_krw": 13950,
+          "total_cost_krw": 41850
+        },
+        {
+          "name": "Stardew Valley",
+          "max_players": 4,
+          "player_platform": "pc",
+          "price_krw": 16000,
+          "total_cost_krw": 48000
+        }
+      ],
+      "excluded_sample": [
+        [
+          "Grand Theft Auto V",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Red Dead Redemption 2",
+          "OVER_BUDGET(219000>60000)"
+        ],
+        [
+          "Elden Ring",
+          "OVER_BUDGET(194400>60000)"
+        ],
+        [
+          "Far Cry 3",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Borderlands 2",
+          "OVER_BUDGET(63000>60000)"
+        ],
+        [
+          "Mass Effect 3",
+          "OVER_BUDGET(99000>60000)"
+        ],
+        [
+          "Assassin's Creed IV Black Flag",
+          "OVER_BUDGET(132000>60000)"
+        ],
+        [
+          "Dark Souls",
+          "NO_STEAM_ID"
+        ]
+      ],
+      "excluded_total": 8,
+      "reverse": {
+        "필요한 예산": "41850원이면 Call of Duty 4: Modern Warfare 가능",
+        "1인 가격 상한": "20000원 이하 게임이면 가능"
+      },
+      "deals": [
+        {
+          "steam_appid": 7940,
+          "title": "Call of Duty 4: Modern Warfare (2007)",
+          "status": "OK",
+          "cheapest_now_usd": 9.99,
+          "cheapest_ever_usd": 9.99
+        },
+        {
+          "steam_appid": 413150,
+          "title": "Stardew Valley",
+          "status": "OK",
+          "cheapest_now_usd": 14.99,
+          "cheapest_ever_usd": 5.99
+        }
+      ],
+      "api_calls": {
+        "IGDB": 0,
+        "Steam Store": 0,
+        "CheapShark": 2
+      },
+      "cache_hits": 9,
+      "elapsed_ms": 820
+    },
+    "R2": {
+      "conditions": {
+        "party_size": 4,
+        "budget_krw": 20000,
+        "game_mode": "coop",
+        "mode_strict": false,
+        "genres": [],
+        "genre_strict": null
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "change": "첫 계획",
+          "search_args": {
+            "min_players": 4,
+            "game_mode": "coop",
+            "genres": [],
+            "offset": 0
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 2,
+            "NO_STEAM_ID": 1,
+            "OK": 7
+          },
+          "details_input": 7,
+          "details_new_calls": 7,
+          "passed": [],
+          "elapsed_ms": 1354
+        },
+        {
+          "round": 1,
+          "change": "1차: 다음 페이지",
+          "search_args": {
+            "min_players": 4,
+            "game_mode": "coop",
+            "genres": [],
+            "offset": 10
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 1,
+            "OK": 7,
+            "NO_STEAM_ID": 2
+          },
+          "details_input": 14,
+          "details_new_calls": 7,
+          "passed": [],
+          "elapsed_ms": 1231
+        },
+        {
+          "round": 2,
+          "change": "2차: 협동 → 멀티플레이 완화",
+          "search_args": {
+            "min_players": 4,
+            "game_mode": "multiplayer",
+            "genres": [],
+            "offset": 0
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 4,
+            "OK": 4,
+            "NO_STEAM_ID": 2
+          },
+          "details_input": 18,
+          "details_new_calls": 4,
+          "passed": [],
+          "elapsed_ms": 1208
+        },
+        {
+          "round": 3,
+          "change": "3차: 다음 페이지(대체)",
+          "search_args": {
+            "min_players": 4,
+            "game_mode": "multiplayer",
+            "genres": [],
+            "offset": 10
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 5,
+            "NO_STEAM_ID": 2,
+            "OK": 3
+          },
+          "details_input": 21,
+          "details_new_calls": 3,
+          "passed": [
+            "Apex Legends"
+          ],
+          "elapsed_ms": 925
+        }
+      ],
+      "replan_count": 3,
+      "limit_reached": false,
+      "passed": [
+        {
+          "name": "Apex Legends",
+          "max_players": 60,
+          "player_platform": "pc",
+          "price_krw": 0,
+          "total_cost_krw": 0
+        }
+      ],
+      "excluded_sample": [
+        [
+          "Grand Theft Auto V",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Red Dead Redemption 2",
+          "OVER_BUDGET(292000>20000)"
+        ],
+        [
+          "Far Cry 3",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Borderlands 2",
+          "OVER_BUDGET(84000>20000)"
+        ],
+        [
+          "Mass Effect 3",
+          "OVER_BUDGET(132000>20000)"
+        ],
+        [
+          "Call of Duty 4: Modern Warfare",
+          "OVER_BUDGET(55800>20000)"
+        ],
+        [
+          "Stardew Valley",
+          "OVER_BUDGET(64000>20000)"
+        ],
+        [
+          "Assassin's Creed IV Black Flag",
+          "OVER_BUDGET(176000>20000)"
+        ],
+        [
+          "Baldur's Gate III",
+          "OVER_BUDGET(264000>20000)"
+        ],
+        [
+          "Diablo II",
+          "NO_STEAM_ID"
+        ],
+        [
+          "Call of Duty: Black Ops",
+          "OVER_BUDGET(111800>20000)"
+        ],
+        [
+          "Rocket League",
+          "NO_PRICE"
+        ]
+      ],
+      "excluded_total": 39,
+      "reverse": {
+        "필요한 예산": "0원이면 Apex Legends 가능",
+        "1인 가격 상한": "5000원 이하 게임이면 가능"
+      },
+      "deals": [
+        {
+          "steam_appid": 1172470,
+          "status": "NO_DEAL"
+        }
+      ],
+      "api_calls": {
+        "IGDB": 4,
+        "Steam Store": 21,
+        "CheapShark": 1
+      },
+      "cache_hits": 39,
+      "elapsed_ms": 5139
+    },
+    "R3": {
+      "conditions": {
+        "party_size": 12,
+        "budget_krw": 10000,
+        "game_mode": "coop",
+        "mode_strict": true,
+        "genres": [
+          "MOBA"
+        ],
+        "genre_strict": true
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "change": "첫 계획",
+          "search_args": {
+            "min_players": 12,
+            "game_mode": "coop",
+            "genres": [
+              "MOBA"
+            ],
+            "offset": 0
+          },
+          "igdb_items": 3,
+          "new_items": 3,
+          "item_status": {
+            "OK": 2,
+            "NO_STEAM_ID": 1
+          },
+          "details_input": 2,
+          "details_new_calls": 2,
+          "passed": [],
+          "elapsed_ms": 1100
+        },
+        {
+          "round": 1,
+          "change": "1차: 다음 페이지",
+          "search_args": {
+            "min_players": 12,
+            "game_mode": "coop",
+            "genres": [
+              "MOBA"
+            ],
+            "offset": 10
+          },
+          "igdb_items": 0,
+          "new_items": 0,
+          "item_status": {},
+          "details_input": 2,
+          "details_new_calls": 0,
+          "passed": [],
+          "elapsed_ms": 658
+        },
+        {
+          "round": 2,
+          "change": "2차: 다음 페이지(대체)",
+          "search_args": {
+            "min_players": 12,
+            "game_mode": "coop",
+            "genres": [
+              "MOBA"
+            ],
+            "offset": 20
+          },
+          "igdb_items": 0,
+          "new_items": 0,
+          "item_status": {},
+          "details_input": 2,
+          "details_new_calls": 0,
+          "passed": [],
+          "elapsed_ms": 664
+        },
+        {
+          "round": 3,
+          "change": "3차: 다음 페이지(대체)",
+          "search_args": {
+            "min_players": 12,
+            "game_mode": "coop",
+            "genres": [
+              "MOBA"
+            ],
+            "offset": 30
+          },
+          "igdb_items": 0,
+          "new_items": 0,
+          "item_status": {},
+          "details_input": 2,
+          "details_new_calls": 0,
+          "passed": [],
+          "elapsed_ms": 718
+        }
+      ],
+      "replan_count": 3,
+      "limit_reached": true,
+      "passed": [],
+      "excluded_sample": [
+        [
+          "Wild Assault",
+          "OVER_BUDGET(270000>10000)"
+        ],
+        [
+          "Chompy Party",
+          "NO_STEAM_ID"
+        ],
+        [
+          "Second Wave",
+          "NO_PRICE"
+        ]
+      ],
+      "excluded_total": 3,
+      "reverse": {
+        "필요한 예산": "270000원이면 Wild Assault 가능",
+        "1인 가격 상한": "833원 이하 게임이면 가능"
+      },
+      "deals": [],
+      "api_calls": {
+        "IGDB": 4,
+        "Steam Store": 2,
+        "CheapShark": 0
+      },
+      "cache_hits": 6,
+      "elapsed_ms": 3141
+    },
+    "R3a": {
+      "conditions": {
+        "party_size": 12,
+        "budget_krw": 10000,
+        "game_mode": "coop",
+        "mode_strict": true,
+        "genres": [],
+        "genre_strict": null
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "change": "첫 계획",
+          "search_args": {
+            "min_players": 12,
+            "game_mode": "coop",
+            "genres": [],
+            "offset": 0
+          },
+          "igdb_items": 10,
+          "new_items": 10,
+          "item_status": {
+            "NO_PLAYER_INFO": 2,
+            "OK": 8
+          },
+          "details_input": 7,
+          "details_new_calls": 7,
+          "passed": [
+            "Team Fortress 2"
+          ],
+          "elapsed_ms": 1635
+        }
+      ],
+      "replan_count": 0,
+      "limit_reached": false,
+      "passed": [
+        {
+          "name": "Team Fortress 2",
+          "max_players": 32,
+          "player_platform": "pc",
+          "price_krw": 0,
+          "total_cost_krw": 0
+        }
+      ],
+      "excluded_sample": [
+        [
+          "Grand Theft Auto V",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "Terraria",
+          "OVER_BUDGET(132000>10000)"
+        ],
+        [
+          "Star Wars: Battlefront II",
+          "NO_PLAYER_INFO"
+        ],
+        [
+          "No Man's Sky",
+          "OVER_BUDGET(756000>10000)"
+        ],
+        [
+          "Among Us",
+          "OVER_BUDGET(66000>10000)"
+        ],
+        [
+          "Quake",
+          "OVER_BUDGET(132000>10000)"
+        ],
+        [
+          "Factorio",
+          "OVER_BUDGET(480000>10000)"
+        ],
+        [
+          "Halo Infinite",
+          "NOT_ENOUGH_PLAYERS(4<12)"
+        ],
+        [
+          "Ark: Survival Evolved",
+          "OVER_BUDGET(198000>10000)"
+        ]
+      ],
+      "excluded_total": 9,
+      "reverse": {
+        "필요한 예산": "0원이면 Team Fortress 2 가능",
+        "1인 가격 상한": "833원 이하 게임이면 가능"
+      },
+      "deals": [
+        {
+          "steam_appid": 440,
+          "status": "NO_DEAL"
+        }
+      ],
+      "api_calls": {
+        "IGDB": 1,
+        "Steam Store": 7,
+        "CheapShark": 1
+      },
+      "cache_hits": 0,
+      "elapsed_ms": 2040
+    }
+  }
+}

@@ -1,0 +1,1035 @@
+{
+  "session_id": "s_1a7bb19e82a7",
+  "runs": [
+    {
+      "run_id": "r_0662c457257d",
+      "started_at": "2026-11-19T14:55:50.472+09:00",
+      "status": "limit_reached",
+      "replan_count": 3,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-11-19T14:55:50.472+09:00",
+          "type": "run_started",
+          "node": null,
+          "payload": {
+            "user_message": "12명이서 PC 협동 MOBA 게임만, 총 1만 원."
+          }
+        },
+        {
+          "seq": 2,
+          "ts": "2026-11-19T14:55:50.472+09:00",
+          "type": "node_entered",
+          "node": "analyze",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 3,
+          "ts": "2026-11-19T14:55:52.954+09:00",
+          "type": "llm_decision",
+          "node": "analyze",
+          "payload": {
+            "kind": "intent",
+            "decision": "plan_create",
+            "reason": "사용자가 PC 플랫폼에서 12명이서 협동 MOBA 게임만을 총 1만 원 예산으로 추천받고자 함.",
+            "is_followup": false,
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 2473,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 4,
+          "ts": "2026-11-19T14:55:52.954+09:00",
+          "type": "conditions_extracted",
+          "node": "analyze",
+          "payload": {
+            "conditions": {
+              "platform": "pc",
+              "game_mode": "coop",
+              "mode_strict": true,
+              "genres": [
+                "MOBA"
+              ],
+              "genre_strict": true,
+              "party_basis": "total",
+              "party_size": 12,
+              "budget_basis": "total",
+              "budget_krw": 10000
+            },
+            "dropped_fields": [],
+            "defaults_applied": [],
+            "changed_fields": []
+          }
+        },
+        {
+          "seq": 5,
+          "ts": "2026-11-19T14:55:52.954+09:00",
+          "type": "node_exited",
+          "node": "analyze",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 2482,
+            "summary": {
+              "intent": "plan_create",
+              "route": "plan"
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "ts": "2026-11-19T14:55:52.967+09:00",
+          "type": "node_entered",
+          "node": "plan",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 7,
+          "ts": "2026-11-19T14:55:54.622+09:00",
+          "type": "llm_decision",
+          "node": "plan",
+          "payload": {
+            "kind": "plan",
+            "decision": [
+              "search_games",
+              "get_game_details"
+            ],
+            "reason": "search_games: 12명이서 플레이 가능한 PC 협동 모바(MOBA) 장르 게임 후보를 찾기 위해.; get_game_details: 찾은 후보 게임들의 현재 한국 원화 가격과 할인 정보를 확인하여 예산 1만 원 내에 가능한지 판단하기 위해.",
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 1652,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 8,
+          "ts": "2026-11-19T14:55:54.630+09:00",
+          "type": "plan_created",
+          "node": "plan",
+          "payload": {
+            "round": 0,
+            "source": "llm+rule",
+            "repairs": [
+              "필수 Tool 추가: get_deal_info"
+            ],
+            "steps": [
+              {
+                "step_id": "s1",
+                "tool": "search_games",
+                "phase": "collect",
+                "args": {
+                  "min_players": 12,
+                  "game_mode": "coop",
+                  "platform": "pc",
+                  "genres": [
+                    "MOBA"
+                  ],
+                  "limit": 10,
+                  "offset": 0
+                },
+                "fixed_args": [
+                  "min_players",
+                  "platform",
+                  "game_mode",
+                  "genres"
+                ],
+                "input_from": null,
+                "reason": "12명이서 플레이 가능한 PC 협동 모바(MOBA) 장르 게임 후보를 찾기 위해."
+              },
+              {
+                "step_id": "s2",
+                "tool": "get_game_details",
+                "phase": "collect",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
+                "reason": "찾은 후보 게임들의 현재 한국 원화 가격과 할인 정보를 확인하여 예산 1만 원 내에 가능한지 판단하기 위해."
+              },
+              {
+                "step_id": "s3",
+                "tool": "get_deal_info",
+                "phase": "enrich",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "judge.passed[:3].steam_appid",
+                "reason": "추천 게임에 할인가·역대 최저가·구매 링크 제시"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 9,
+          "ts": "2026-11-19T14:55:54.635+09:00",
+          "type": "node_exited",
+          "node": "plan",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 1663,
+            "summary": {
+              "round": 0,
+              "source": "llm+rule",
+              "tools": [
+                "search_games",
+                "get_game_details",
+                "get_deal_info"
+              ]
+            }
+          }
+        },
+        {
+          "seq": 10,
+          "ts": "2026-11-19T14:55:54.638+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 11,
+          "ts": "2026-11-19T14:55:54.638+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "args": {
+              "min_players": 12,
+              "game_mode": "coop",
+              "platform": "pc",
+              "genres": [
+                "MOBA"
+              ],
+              "limit": 10,
+              "offset": 0
+            },
+            "phase": "collect",
+            "round": 0
+          }
+        },
+        {
+          "seq": 12,
+          "ts": "2026-11-19T14:55:55.298+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "ok": true,
+            "error_code": null,
+            "item_status_counts": {
+              "OK": 2,
+              "NO_STEAM_ID": 1
+            },
+            "estimated": false,
+            "elapsed_ms": 656,
+            "notes": [],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 13,
+          "ts": "2026-11-19T14:55:55.307+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "args": {
+              "steam_appids": [
+                2827230,
+                2337510
+              ]
+            },
+            "phase": "collect",
+            "round": 0
+          }
+        },
+        {
+          "seq": 14,
+          "ts": "2026-11-19T14:55:55.755+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "ok": true,
+            "error_code": null,
+            "item_status_counts": {
+              "OK": 1,
+              "NO_PRICE": 1
+            },
+            "estimated": false,
+            "elapsed_ms": 449,
+            "notes": [],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 15,
+          "ts": "2026-11-19T14:55:55.755+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 1124,
+            "summary": {
+              "candidates": 3,
+              "details": 2,
+              "fatal": null,
+              "search_status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 16,
+          "ts": "2026-11-19T14:55:55.771+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 17,
+          "ts": "2026-11-19T14:55:55.775+09:00",
+          "type": "judgement_made",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "candidates": 3,
+            "passed": 0,
+            "excluded_by_reason": {
+              "OVER_BUDGET": 1,
+              "NO_STEAM_ID": 1,
+              "NO_PRICE": 1
+            },
+            "reverse_criteria": [
+              "예산을 270,000원으로 올리면 Wild Assault을(를) 12명이 함께 살 수 있어요",
+              "1인 833원 이하인 게임이면 12명이 예산 안에서 할 수 있어요"
+            ],
+            "decision": "replan"
+          }
+        },
+        {
+          "seq": 18,
+          "ts": "2026-11-19T14:55:55.778+09:00",
+          "type": "replan_started",
+          "node": "judge",
+          "payload": {
+            "round": 1,
+            "change": "다음 페이지 탐색",
+            "reason": "조건을 모두 충족하는 후보가 0개",
+            "limit": 3
+          }
+        },
+        {
+          "seq": 19,
+          "ts": "2026-11-19T14:55:55.782+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 7,
+            "summary": {
+              "decision": "replan",
+              "passed": 0
+            }
+          }
+        },
+        {
+          "seq": 20,
+          "ts": "2026-11-19T14:55:55.786+09:00",
+          "type": "node_entered",
+          "node": "plan",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 21,
+          "ts": "2026-11-19T14:55:55.787+09:00",
+          "type": "plan_created",
+          "node": "plan",
+          "payload": {
+            "round": 1,
+            "source": "replan_rule",
+            "repairs": [],
+            "steps": [
+              {
+                "step_id": "s1",
+                "tool": "search_games",
+                "phase": "collect",
+                "args": {
+                  "min_players": 12,
+                  "game_mode": "coop",
+                  "platform": "pc",
+                  "genres": [
+                    "MOBA"
+                  ],
+                  "limit": 10,
+                  "offset": 3
+                },
+                "fixed_args": [
+                  "min_players",
+                  "platform",
+                  "game_mode",
+                  "genres"
+                ],
+                "input_from": null,
+                "reason": "조건에 맞는 후보 게임과 Steam AppID 확보"
+              },
+              {
+                "step_id": "s2",
+                "tool": "get_game_details",
+                "phase": "collect",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
+                "reason": "예산 비교에 필요한 원화 가격 확인"
+              },
+              {
+                "step_id": "s3",
+                "tool": "get_deal_info",
+                "phase": "enrich",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "judge.passed[:3].steam_appid",
+                "reason": "추천 게임에 할인가·역대 최저가·구매 링크 제시"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 22,
+          "ts": "2026-11-19T14:55:55.787+09:00",
+          "type": "node_exited",
+          "node": "plan",
+          "payload": {
+            "round": 1,
+            "elapsed_ms": 3,
+            "summary": {
+              "round": 1,
+              "source": "replan_rule",
+              "tools": [
+                "search_games",
+                "get_game_details",
+                "get_deal_info"
+              ]
+            }
+          }
+        },
+        {
+          "seq": 23,
+          "ts": "2026-11-19T14:55:55.787+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 24,
+          "ts": "2026-11-19T14:55:55.787+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "args": {
+              "min_players": 12,
+              "game_mode": "coop",
+              "platform": "pc",
+              "genres": [
+                "MOBA"
+              ],
+              "limit": 10,
+              "offset": 3
+            },
+            "phase": "collect",
+            "round": 1
+          }
+        },
+        {
+          "seq": 25,
+          "ts": "2026-11-19T14:55:56.439+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "ok": false,
+            "error_code": "NO_RESULT",
+            "item_status_counts": {},
+            "estimated": false,
+            "elapsed_ms": 644,
+            "notes": [],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 26,
+          "ts": "2026-11-19T14:55:56.453+09:00",
+          "type": "tool_skipped",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "reason": "가격을 조회할 후보가 없음 (인원 조건을 만족하는 Steam 게임 없음)"
+          }
+        },
+        {
+          "seq": 27,
+          "ts": "2026-11-19T14:55:56.453+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 1,
+            "elapsed_ms": 661,
+            "summary": {
+              "candidates": 3,
+              "details": 2,
+              "fatal": null,
+              "search_status": "no_result"
+            }
+          }
+        },
+        {
+          "seq": 28,
+          "ts": "2026-11-19T14:55:56.453+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 29,
+          "ts": "2026-11-19T14:55:56.453+09:00",
+          "type": "judgement_made",
+          "node": "judge",
+          "payload": {
+            "round": 1,
+            "candidates": 3,
+            "passed": 0,
+            "excluded_by_reason": {
+              "OVER_BUDGET": 1,
+              "NO_STEAM_ID": 1,
+              "NO_PRICE": 1
+            },
+            "reverse_criteria": [
+              "예산을 270,000원으로 올리면 Wild Assault을(를) 12명이 함께 살 수 있어요",
+              "1인 833원 이하인 게임이면 12명이 예산 안에서 할 수 있어요"
+            ],
+            "decision": "replan"
+          }
+        },
+        {
+          "seq": 30,
+          "ts": "2026-11-19T14:55:56.470+09:00",
+          "type": "replan_started",
+          "node": "judge",
+          "payload": {
+            "round": 2,
+            "change": "다음 페이지 탐색 (게임 유형 완화 대신)",
+            "reason": "조건을 모두 충족하는 후보가 0개",
+            "limit": 3
+          }
+        },
+        {
+          "seq": 31,
+          "ts": "2026-11-19T14:55:56.474+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 1,
+            "elapsed_ms": 7,
+            "summary": {
+              "decision": "replan",
+              "passed": 0
+            }
+          }
+        },
+        {
+          "seq": 32,
+          "ts": "2026-11-19T14:55:56.477+09:00",
+          "type": "node_entered",
+          "node": "plan",
+          "payload": {
+            "round": 2
+          }
+        },
+        {
+          "seq": 33,
+          "ts": "2026-11-19T14:55:56.480+09:00",
+          "type": "plan_created",
+          "node": "plan",
+          "payload": {
+            "round": 2,
+            "source": "replan_rule",
+            "repairs": [],
+            "steps": [
+              {
+                "step_id": "s1",
+                "tool": "search_games",
+                "phase": "collect",
+                "args": {
+                  "min_players": 12,
+                  "game_mode": "coop",
+                  "platform": "pc",
+                  "genres": [
+                    "MOBA"
+                  ],
+                  "limit": 10,
+                  "offset": 3
+                },
+                "fixed_args": [
+                  "min_players",
+                  "platform",
+                  "game_mode",
+                  "genres"
+                ],
+                "input_from": null,
+                "reason": "조건에 맞는 후보 게임과 Steam AppID 확보"
+              },
+              {
+                "step_id": "s2",
+                "tool": "get_game_details",
+                "phase": "collect",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
+                "reason": "예산 비교에 필요한 원화 가격 확인"
+              },
+              {
+                "step_id": "s3",
+                "tool": "get_deal_info",
+                "phase": "enrich",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "judge.passed[:3].steam_appid",
+                "reason": "추천 게임에 할인가·역대 최저가·구매 링크 제시"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 34,
+          "ts": "2026-11-19T14:55:56.483+09:00",
+          "type": "node_exited",
+          "node": "plan",
+          "payload": {
+            "round": 2,
+            "elapsed_ms": 3,
+            "summary": {
+              "round": 2,
+              "source": "replan_rule",
+              "tools": [
+                "search_games",
+                "get_game_details",
+                "get_deal_info"
+              ]
+            }
+          }
+        },
+        {
+          "seq": 35,
+          "ts": "2026-11-19T14:55:56.487+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 2
+          }
+        },
+        {
+          "seq": 36,
+          "ts": "2026-11-19T14:55:56.487+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "args": {
+              "min_players": 12,
+              "game_mode": "coop",
+              "platform": "pc",
+              "genres": [
+                "MOBA"
+              ],
+              "limit": 10,
+              "offset": 3
+            },
+            "phase": "collect",
+            "round": 2
+          }
+        },
+        {
+          "seq": 37,
+          "ts": "2026-11-19T14:55:57.154+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "ok": false,
+            "error_code": "NO_RESULT",
+            "item_status_counts": {},
+            "estimated": false,
+            "elapsed_ms": 660,
+            "notes": [],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 38,
+          "ts": "2026-11-19T14:55:57.156+09:00",
+          "type": "tool_skipped",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "reason": "가격을 조회할 후보가 없음 (인원 조건을 만족하는 Steam 게임 없음)"
+          }
+        },
+        {
+          "seq": 39,
+          "ts": "2026-11-19T14:55:57.156+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 2,
+            "elapsed_ms": 673,
+            "summary": {
+              "candidates": 3,
+              "details": 2,
+              "fatal": null,
+              "search_status": "no_result"
+            }
+          }
+        },
+        {
+          "seq": 40,
+          "ts": "2026-11-19T14:55:57.169+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 2
+          }
+        },
+        {
+          "seq": 41,
+          "ts": "2026-11-19T14:55:57.172+09:00",
+          "type": "judgement_made",
+          "node": "judge",
+          "payload": {
+            "round": 2,
+            "candidates": 3,
+            "passed": 0,
+            "excluded_by_reason": {
+              "OVER_BUDGET": 1,
+              "NO_STEAM_ID": 1,
+              "NO_PRICE": 1
+            },
+            "reverse_criteria": [
+              "예산을 270,000원으로 올리면 Wild Assault을(를) 12명이 함께 살 수 있어요",
+              "1인 833원 이하인 게임이면 12명이 예산 안에서 할 수 있어요"
+            ],
+            "decision": "replan"
+          }
+        },
+        {
+          "seq": 42,
+          "ts": "2026-11-19T14:55:57.175+09:00",
+          "type": "replan_started",
+          "node": "judge",
+          "payload": {
+            "round": 3,
+            "change": "다음 페이지 탐색 (장르 제거 대신)",
+            "reason": "조건을 모두 충족하는 후보가 0개",
+            "limit": 3
+          }
+        },
+        {
+          "seq": 43,
+          "ts": "2026-11-19T14:55:57.178+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 2,
+            "elapsed_ms": 6,
+            "summary": {
+              "decision": "replan",
+              "passed": 0
+            }
+          }
+        },
+        {
+          "seq": 44,
+          "ts": "2026-11-19T14:55:57.182+09:00",
+          "type": "node_entered",
+          "node": "plan",
+          "payload": {
+            "round": 3
+          }
+        },
+        {
+          "seq": 45,
+          "ts": "2026-11-19T14:55:57.185+09:00",
+          "type": "plan_created",
+          "node": "plan",
+          "payload": {
+            "round": 3,
+            "source": "replan_rule",
+            "repairs": [],
+            "steps": [
+              {
+                "step_id": "s1",
+                "tool": "search_games",
+                "phase": "collect",
+                "args": {
+                  "min_players": 12,
+                  "game_mode": "coop",
+                  "platform": "pc",
+                  "genres": [
+                    "MOBA"
+                  ],
+                  "limit": 10,
+                  "offset": 3
+                },
+                "fixed_args": [
+                  "min_players",
+                  "platform",
+                  "game_mode",
+                  "genres"
+                ],
+                "input_from": null,
+                "reason": "조건에 맞는 후보 게임과 Steam AppID 확보"
+              },
+              {
+                "step_id": "s2",
+                "tool": "get_game_details",
+                "phase": "collect",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
+                "reason": "예산 비교에 필요한 원화 가격 확인"
+              },
+              {
+                "step_id": "s3",
+                "tool": "get_deal_info",
+                "phase": "enrich",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "judge.passed[:3].steam_appid",
+                "reason": "추천 게임에 할인가·역대 최저가·구매 링크 제시"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 46,
+          "ts": "2026-11-19T14:55:57.188+09:00",
+          "type": "node_exited",
+          "node": "plan",
+          "payload": {
+            "round": 3,
+            "elapsed_ms": 4,
+            "summary": {
+              "round": 3,
+              "source": "replan_rule",
+              "tools": [
+                "search_games",
+                "get_game_details",
+                "get_deal_info"
+              ]
+            }
+          }
+        },
+        {
+          "seq": 47,
+          "ts": "2026-11-19T14:55:57.188+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 3
+          }
+        },
+        {
+          "seq": 48,
+          "ts": "2026-11-19T14:55:57.188+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "args": {
+              "min_players": 12,
+              "game_mode": "coop",
+              "platform": "pc",
+              "genres": [
+                "MOBA"
+              ],
+              "limit": 10,
+              "offset": 3
+            },
+            "phase": "collect",
+            "round": 3
+          }
+        },
+        {
+          "seq": 49,
+          "ts": "2026-11-19T14:55:57.759+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "ok": false,
+            "error_code": "NO_RESULT",
+            "item_status_counts": {},
+            "estimated": false,
+            "elapsed_ms": 563,
+            "notes": [],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 50,
+          "ts": "2026-11-19T14:55:57.759+09:00",
+          "type": "tool_skipped",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "reason": "가격을 조회할 후보가 없음 (인원 조건을 만족하는 Steam 게임 없음)"
+          }
+        },
+        {
+          "seq": 51,
+          "ts": "2026-11-19T14:55:57.773+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 3,
+            "elapsed_ms": 577,
+            "summary": {
+              "candidates": 3,
+              "details": 2,
+              "fatal": null,
+              "search_status": "no_result"
+            }
+          }
+        },
+        {
+          "seq": 52,
+          "ts": "2026-11-19T14:55:57.777+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 3
+          }
+        },
+        {
+          "seq": 53,
+          "ts": "2026-11-19T14:55:57.780+09:00",
+          "type": "judgement_made",
+          "node": "judge",
+          "payload": {
+            "round": 3,
+            "candidates": 3,
+            "passed": 0,
+            "excluded_by_reason": {
+              "OVER_BUDGET": 1,
+              "NO_STEAM_ID": 1,
+              "NO_PRICE": 1
+            },
+            "reverse_criteria": [
+              "예산을 270,000원으로 올리면 Wild Assault을(를) 12명이 함께 살 수 있어요",
+              "1인 833원 이하인 게임이면 12명이 예산 안에서 할 수 있어요"
+            ],
+            "decision": "respond"
+          }
+        },
+        {
+          "seq": 54,
+          "ts": "2026-11-19T14:55:57.784+09:00",
+          "type": "replan_limit_reached",
+          "node": "judge",
+          "payload": {
+            "rounds": 3,
+            "reason": "재계획 상한까지 조건을 충족하는 후보가 없음"
+          }
+        },
+        {
+          "seq": 55,
+          "ts": "2026-11-19T14:55:57.788+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 3,
+            "elapsed_ms": 8,
+            "summary": {
+              "decision": "respond",
+              "passed": 0
+            }
+          }
+        },
+        {
+          "seq": 56,
+          "ts": "2026-11-19T14:55:57.788+09:00",
+          "type": "node_entered",
+          "node": "respond",
+          "payload": {
+            "round": 3
+          }
+        },
+        {
+          "seq": 57,
+          "ts": "2026-11-19T14:55:59.281+09:00",
+          "type": "llm_decision",
+          "node": "respond",
+          "payload": {
+            "kind": "summary",
+            "decision": "llm",
+            "reason": "응답 구조로 문장 생성",
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 1482,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 58,
+          "ts": "2026-11-19T14:55:59.287+09:00",
+          "type": "node_exited",
+          "node": "respond",
+          "payload": {
+            "round": 3,
+            "elapsed_ms": 1488,
+            "summary": {
+              "kind": "recommendation",
+              "status": "limit_reached"
+            }
+          }
+        },
+        {
+          "seq": 59,
+          "ts": "2026-11-19T14:55:59.304+09:00",
+          "type": "run_finished",
+          "node": null,
+          "payload": {
+            "status": "limit_reached",
+            "reply_kind": "recommendation",
+            "elapsed_ms": 8830,
+            "llm_calls": 3,
+            "tool_calls": 5,
+            "cache_hits": 0,
+            "replan_count": 3
+          }
+        }
+      ]
+    }
+  ]
+}
