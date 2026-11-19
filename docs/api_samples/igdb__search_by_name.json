@@ -1,0 +1,514 @@
+[
+  {
+    "id": 27134,
+    "external_games": [
+      {
+        "id": 104529,
+        "created_at": 1502464667,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "57465",
+        "updated_at": 1757824475,
+        "url": "https://www.giantbomb.com/games/3030-57465/",
+        "checksum": "d92c85c8-5b2d-e904-308a-b3650e3b3930",
+        "external_game_source": 3
+      },
+      {
+        "id": 2452840,
+        "created_at": 1656353533,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "9NHFVWX1V7QJ",
+        "updated_at": 1756981367,
+        "url": "https://www.microsoft.com/en-us/p/-1-/9NHFVWX1V7QJ",
+        "year": 2020,
+        "checksum": "dce7a796-3643-4727-5749-5e133d8edca2",
+        "external_game_source": 54
+      },
+      {
+        "id": 2747943,
+        "created_at": 1696032616,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "B0CHJXR8YB",
+        "updated_at": 1792264750,
+        "url": "https://amazon.co.uk/dp/B0CHJXR8YB",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          356,
+          826
+        ],
+        "checksum": "3213de81-d079-adb6-083b-485404292a62",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2752761,
+        "created_at": 1697035994,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "B0CHJXR8YB",
+        "updated_at": 1757824475,
+        "url": "https://amazon.it/dp/B0CHJXR8YB",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          380
+        ],
+        "checksum": "29ab6c81-626a-3473-cb82-cf586670b5eb",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2752787,
+        "created_at": 1697035995,
+        "game": 27134,
+        "name": "Deep Rock Galactic PlayStation 5",
+        "uid": "B0CHFHTNSP",
+        "updated_at": 1757824475,
+        "url": "https://amazon.fr/dp/B0CHFHTNSP",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "db1135a7-8e85-31e0-bffb-1bb6b71fdc56",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2752874,
+        "created_at": 1697035996,
+        "game": 27134,
+        "name": "Deep Rock Galactic SE - PlayStation 5",
+        "uid": "B0CHN5N12X",
+        "updated_at": 1757824475,
+        "url": "https://amazon.com/dp/B0CHN5N12X",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          840
+        ],
+        "checksum": "7205097e-d48b-15d9-dda3-d07bd3f36e96",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2752760,
+        "created_at": 1697035994,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "B0CHJXR8YB",
+        "updated_at": 1757824475,
+        "url": "https://amazon.es/dp/B0CHJXR8YB",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          724
+        ],
+        "checksum": "4a8a727e-c7ca-5e62-d623-f4b3bf8e85e1",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2082553,
+        "created_at": 1628776110,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "9NHFVWX1V7QJ",
+        "updated_at": 1757824475,
+        "url": "https://www.xbox.com/en-us/games/store/deep-rock-galactic/9NHFVWX1V7QJ",
+        "year": 2020,
+        "checksum": "ad603ee0-aad4-0a42-f512-8c8c6cc34436",
+        "external_game_source": 11
+      },
+      {
+        "id": 2323,
+        "created_at": 1494517901,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "548430",
+        "updated_at": 1757036263,
+        "url": "https://store.steampowered.com/app/548430",
+        "year": 2020,
+        "checksum": "b4e9f21f-574a-06c4-81a4-2dff42cbff01",
+        "external_game_source": 1
+      },
+      {
+        "id": 249650,
+        "created_at": 1519314898,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "494839",
+        "updated_at": 1757824475,
+        "url": "https://www.twitch.tv/directory/game/Deep Rock Galactic",
+        "checksum": "b6427a70-7a80-e207-298d-dbaedc4fb0d6",
+        "external_game_source": 14
+      },
+      {
+        "id": 2185398,
+        "created_at": 1641499796,
+        "game": 27134,
+        "name": "Deep Rock Galactic",
+        "uid": "233449",
+        "updated_at": 1757121649,
+        "url": "https://store.playstation.com/en-us/concept/233449",
+        "checksum": "9dd3f2ca-f973-dde4-b253-e7b1895966d4",
+        "external_game_source": 36
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      },
+      {
+        "id": 32,
+        "name": "Indie"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 11796,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 27134,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "923247ce-da15-bd0e-48cb-de4ab2f260cc"
+      },
+      {
+        "id": 11797,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 27134,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "1f729b9b-3422-8f05-c05e-7956209478e9"
+      }
+    ],
+    "name": "Deep Rock Galactic",
+    "total_rating_count": 275
+  },
+  {
+    "id": 302936,
+    "external_games": [
+      {
+        "id": 2942149,
+        "created_at": 1724774131,
+        "game": 302936,
+        "name": "Deep Rock Galactic - Order of the Deep Pack",
+        "uid": "9NH73TGS1J5F",
+        "updated_at": 1767820741,
+        "url": "https://www.microsoft.com/en-us/p/-1-/9NH73TGS1J5F",
+        "year": 2024,
+        "checksum": "54c332e6-b08c-d44f-a064-28d3042ec4b4",
+        "external_game_source": 11
+      },
+      {
+        "id": 2916492,
+        "created_at": 1716297169,
+        "game": 302936,
+        "name": "Deep Rock Galactic - Order of the Deep Pack",
+        "uid": "2934390",
+        "updated_at": 1757039969,
+        "url": "https://store.steampowered.com/app/2934390",
+        "year": 2024,
+        "checksum": "8f0fb29c-7b4a-bae6-9a5e-c0ef57ff76ca",
+        "external_game_source": 1
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      }
+    ],
+    "name": "Deep Rock Galactic: Order of the Deep Pack"
+  },
+  {
+    "id": 224166,
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 32,
+        "name": "Indie"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 21241,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 224166,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "47e555ff-3290-7d57-3c4b-73d821c322ed"
+      },
+      {
+        "id": 21242,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 224166,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 48,
+        "splitscreen": false,
+        "checksum": "26d271e5-ef77-bf9d-5de5-065a4d50e852"
+      },
+      {
+        "id": 21243,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 224166,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 167,
+        "splitscreen": false,
+        "checksum": "7c77bf82-ebef-261c-0002-0c7281b56553"
+      },
+      {
+        "id": 21244,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 224166,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "f7a942dd-cc63-f042-d7e8-6eae0f13cd26"
+      },
+      {
+        "id": 21245,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 224166,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 169,
+        "splitscreen": false,
+        "checksum": "3797c7bf-4a76-b273-352a-68d6e507c35b"
+      }
+    ],
+    "name": "Deep Rock Galactic: Season 3 - Plaguefall"
+  },
+  {
+    "id": 198276,
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      },
+      {
+        "id": 32,
+        "name": "Indie"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 20876,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 198276,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "897b71c5-997e-b6b3-81a8-e5a56bfa7a1d"
+      }
+    ],
+    "name": "Deep Rock Galactic: Season 1 - Rival Incursion"
+  },
+  {
+    "id": 209974,
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      },
+      {
+        "id": 32,
+        "name": "Indie"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 19952,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 209974,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "7c4f60f2-96a0-6adf-3ef0-8fb0f477fce9"
+      },
+      {
+        "id": 19953,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 209974,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "75e7fcd6-6342-6add-3f7f-4cab980379e3"
+      },
+      {
+        "id": 19954,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 209974,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 48,
+        "splitscreen": false,
+        "checksum": "0cecd4b4-3044-9ba7-6ab0-935982d48d88"
+      },
+      {
+        "id": 19955,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 209974,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 167,
+        "splitscreen": false,
+        "checksum": "88ac27fe-b4cd-0860-015d-fd4e36cbfdc8"
+      }
+    ],
+    "name": "Deep Rock Galactic: Season 2 - Rival Escalation"
+  }
+]

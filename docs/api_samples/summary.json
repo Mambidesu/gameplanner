@@ -1,0 +1,117 @@
+{
+  "checked_at": "2026-11-19T13:38:47+09:00",
+  "results": [
+    {
+      "api": "Steam Store",
+      "check": "paid_detail",
+      "status": "OK",
+      "note": "price_krw=32000, is_free=False, online_coop_category=True",
+      "elapsed_ms": 338
+    },
+    {
+      "api": "Steam Store",
+      "check": "free_detail",
+      "status": "OK",
+      "note": "is_free=True, price_overview=None",
+      "elapsed_ms": 414
+    },
+    {
+      "api": "Steam Store",
+      "check": "not_found",
+      "status": "OK",
+      "note": "http=200, body={'1': {'success': False}}",
+      "elapsed_ms": 267
+    },
+    {
+      "api": "Steam Store",
+      "check": "batch_no_filter",
+      "status": "OK",
+      "note": "http=400 (필터 없는 묶음 조회 불가)",
+      "elapsed_ms": 270
+    },
+    {
+      "api": "Steam Store",
+      "check": "batch_price_filter",
+      "status": "OK",
+      "note": "http=200, 무료 게임 data=[] 여부=True (is_free가 빠져 무료와 미판매 구분 어려움)",
+      "elapsed_ms": 252
+    },
+    {
+      "api": "CheapShark",
+      "check": "generic_user_agent",
+      "status": "OK",
+      "note": "http=400 (일반 User-Agent 거절), error={'error': \"Missing or generic User-Agent header detected. Please identify your client with a descriptive User-Agent (e.g., 'MyApp/1.0 (contact@example.com)').\"}",
+      "elapsed_ms": 33
+    },
+    {
+      "api": "CheapShark",
+      "check": "lookup_by_steam_appid",
+      "status": "OK",
+      "note": "http=200, gameID=178632",
+      "elapsed_ms": 266
+    },
+    {
+      "api": "CheapShark",
+      "check": "game_detail_batch_ids",
+      "status": "OK",
+      "note": "cheapestPriceEver={'price': '8.10', 'date': 1790879618}, deals=7",
+      "elapsed_ms": 253
+    },
+    {
+      "api": "CheapShark",
+      "check": "lookup_none",
+      "status": "OK",
+      "note": "http=200, body=[] -> NO_DEAL 근거",
+      "elapsed_ms": 263
+    },
+    {
+      "api": "CheapShark",
+      "check": "stores",
+      "status": "OK",
+      "note": "stores=35 (storeID -> 이름 변환용)",
+      "elapsed_ms": 273
+    },
+    {
+      "api": "IGDB",
+      "check": "auth",
+      "status": "OK",
+      "note": "token expires_in=5524230",
+      "elapsed_ms": 342
+    },
+    {
+      "api": "IGDB",
+      "check": "search_coop_min3",
+      "status": "OK",
+      "note": "http=200, count=10",
+      "elapsed_ms": 531
+    },
+    {
+      "api": "IGDB",
+      "check": "player_info_density",
+      "status": "OK",
+      "note": "PC onlinecoopmax 없음 25/50, Steam 연결 없음 8/50",
+      "elapsed_ms": 547
+    },
+    {
+      "api": "IGDB",
+      "check": "search_by_name",
+      "status": "OK",
+      "note": "names=['Deep Rock Galactic', 'Deep Rock Galactic: Order of the Deep Pack', 'Deep Rock Galactic: Season 3 - Plaguefall', 'Deep Rock Galactic: Season 1 - Rival Incursion', 'Deep Rock Galactic: Season 2 - Rival Escalation']",
+      "elapsed_ms": 200
+    },
+    {
+      "api": "IGDB",
+      "check": "search_by_name_main_game",
+      "status": "OK",
+      "note": "exact_match=1, names=['Deep Rock Galactic', 'Deep Rock Galactic: Rogue Core', 'Deep Rock Galactic: Survivor', 'Deep Rock Galactic: Deluxe Edition', 'Deep Rock Galactic: War on Hoxxes']",
+      "elapsed_ms": 193
+    },
+    {
+      "api": "Steam Web API",
+      "check": "owned_games",
+      "status": "MISSING_API_KEY",
+      "note": ".env에 STEAM_WEB_API_KEY 없음 (확장 범위, 필수 아님)",
+      "elapsed_ms": null
+    }
+  ]
+}

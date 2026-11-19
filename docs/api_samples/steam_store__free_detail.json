@@ -1,0 +1,100 @@
+{
+  "name": "Counter-Strike 2",
+  "steam_appid": 730,
+  "is_free": true,
+  "required_age": 0,
+  "price_overview": null,
+  "genres": [
+    {
+      "id": "1",
+      "description": "액션"
+    },
+    {
+      "id": "37",
+      "description": "무료 플레이"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "description": "멀티플레이어"
+    },
+    {
+      "id": 27,
+      "description": "크로스 플랫폼 멀티플레이어"
+    },
+    {
+      "id": 29,
+      "description": "Steam 트레이딩 카드"
+    },
+    {
+      "id": 51,
+      "description": "Steam 창작마당"
+    },
+    {
+      "id": 30,
+      "description": "Steam 창작마당"
+    },
+    {
+      "id": 35,
+      "description": "앱 내 구매"
+    },
+    {
+      "id": 64,
+      "description": "텍스트 크기 조정"
+    },
+    {
+      "id": 67,
+      "description": "카메라 움직임 조정"
+    },
+    {
+      "id": 66,
+      "description": "색상 대체"
+    },
+    {
+      "id": 68,
+      "description": "음량 개별 조절"
+    },
+    {
+      "id": 74,
+      "description": "퀵타임 이벤트 없이 플레이 가능"
+    },
+    {
+      "id": 69,
+      "description": "스테레오 사운드"
+    },
+    {
+      "id": 70,
+      "description": "서라운드 사운드"
+    },
+    {
+      "id": 8,
+      "description": "Valve Anti-Cheat 사용"
+    },
+    {
+      "id": 15,
+      "description": "통계"
+    },
+    {
+      "id": 41,
+      "description": "Remote Play 휴대전화"
+    },
+    {
+      "id": 42,
+      "description": "Remote Play 태블릿"
+    },
+    {
+      "id": 43,
+      "description": "Remote Play TV"
+    },
+    {
+      "id": 63,
+      "description": "Steam 타임라인"
+    }
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": true
+  }
+}

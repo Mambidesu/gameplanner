@@ -1,0 +1,4565 @@
+[
+  {
+    "id": 1020,
+    "external_games": [
+      {
+        "id": 1935351,
+        "created_at": 1598363595,
+        "game": 1020,
+        "uid": "B00NOP3QF4",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "8ea37ee1-9c27-e98c-564d-063be1614dae",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1935867,
+        "created_at": 1598369334,
+        "game": 1020,
+        "uid": "B0062KIC2A",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          826
+        ],
+        "checksum": "d83b3350-9372-1347-2edc-8cfeec965890",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932096,
+        "created_at": 1598356423,
+        "game": 1020,
+        "uid": "B00KL3W626",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          826,
+          840
+        ],
+        "checksum": "096c3846-afe2-01b4-f71d-8670bf03a947",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936544,
+        "created_at": 1598428207,
+        "game": 1020,
+        "uid": "B00KWBFV7O",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "ce4eb2be-3dac-d7ce-f381-a95b33ba58f9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936553,
+        "created_at": 1598428210,
+        "game": 1020,
+        "uid": "B006IS6VKQ",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          250
+        ],
+        "checksum": "444b1904-b5cf-0bab-7b4d-e1934cc8d7e7",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936631,
+        "created_at": 1598428231,
+        "game": 1020,
+        "uid": "B00KWBFXLI",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          250
+        ],
+        "checksum": "83014e36-b9a6-d9da-de62-9b8e4b541f17",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936881,
+        "created_at": 1598428573,
+        "game": 1020,
+        "uid": "B007SV41OA",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          380
+        ],
+        "checksum": "1d429656-f6eb-2396-22c7-65e6f7fe22a0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937182,
+        "created_at": 1598428679,
+        "game": 1020,
+        "uid": "B00KXX4UWI",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          380
+        ],
+        "checksum": "4407e898-9282-b026-9678-9b0c801c63d6",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937291,
+        "created_at": 1598428713,
+        "game": 1020,
+        "uid": "B00KXX4UYQ",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          380
+        ],
+        "checksum": "04eefc1f-9b96-881a-8c87-77757b79734b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937403,
+        "created_at": 1598444854,
+        "game": 1020,
+        "uid": "B01G2M29Z8",
+        "updated_at": 1757006754,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          826
+        ],
+        "checksum": "0bb91ba9-a2c8-bdf0-f42e-14ac389c566f",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1937473,
+        "created_at": 1598444870,
+        "game": 1020,
+        "uid": "B0062KICQ6",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          826
+        ],
+        "checksum": "e2c47ff7-dd15-e9c6-7c2f-83c8f9e1187c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937971,
+        "created_at": 1598448504,
+        "game": 1020,
+        "uid": "B00KW2FM5E",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          276
+        ],
+        "checksum": "7dded555-7eb0-a217-67d6-cc6d0346163f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1938297,
+        "created_at": 1598449649,
+        "game": 1020,
+        "uid": "B0071L2QD0",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "883f9e0d-052a-a33b-c028-7bc6ec172339",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933656,
+        "created_at": 1598362862,
+        "game": 1020,
+        "uid": "B07BH4BLRP",
+        "updated_at": 1757006754,
+        "url": "https://amazon.de/dp/B07BH4BLRP",
+        "media": 1,
+        "platform": 6,
+        "countries": [
+          276,
+          826
+        ],
+        "checksum": "ddbc8229-88d8-9605-26eb-6288d9fe753e",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1928851,
+        "created_at": 1598029775,
+        "game": 1020,
+        "uid": "B00KVXB5YQ",
+        "updated_at": 1757006754,
+        "url": "https://amazon.fr/dp/B00KVXB5YQ",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250,
+          840
+        ],
+        "checksum": "3ee5552f-40da-0f3d-c921-878719bfae17",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933180,
+        "created_at": 1598362823,
+        "game": 1020,
+        "uid": "B00B6ZBGVK",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          392
+        ],
+        "checksum": "343df343-7864-02d2-e139-922cd23c9b4d",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932997,
+        "created_at": 1598362803,
+        "game": 1020,
+        "uid": "B0151BRGPO",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          392
+        ],
+        "checksum": "c937829b-513f-3e6d-b122-214dee9a667c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932255,
+        "created_at": 1598356459,
+        "game": 1020,
+        "uid": "B00KL3W478",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          826,
+          840
+        ],
+        "checksum": "fbfecee2-058b-003b-b8cb-f596c34de13c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934115,
+        "created_at": 1598362951,
+        "game": 1020,
+        "uid": "B0071L2QHG",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          276,
+          380
+        ],
+        "checksum": "69fc1277-8240-5417-4c77-06cbb040c37b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934605,
+        "created_at": 1598363508,
+        "game": 1020,
+        "uid": "B07K6LZR6G",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "64b28e27-e438-0bd6-5884-4d10a4beea34",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865443,
+        "created_at": 1590757695,
+        "game": 1020,
+        "uid": "B00KW2FKAQ",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "8664ad4c-ade3-8c15-aaec-c19327ab07df",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936407,
+        "created_at": 1598428165,
+        "game": 1020,
+        "uid": "B00KW4UVSU",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          724
+        ],
+        "checksum": "1d6736d3-6fe3-0df3-8ded-074f150701db",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 123664,
+        "created_at": 1502465492,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "36765",
+        "updated_at": 1757006754,
+        "url": "https://www.giantbomb.com/games/3030-36765/",
+        "year": 2013,
+        "checksum": "2d5277c9-f9f0-6eff-5e1a-e82b030b11ff",
+        "external_game_source": 3
+      },
+      {
+        "id": 1928484,
+        "created_at": 1598029700,
+        "game": 1020,
+        "uid": "B078918FCH",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B078918FCH",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          840
+        ],
+        "checksum": "7a6067c0-7c6e-c544-ada6-5d679a4b67c4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1930050,
+        "created_at": 1598354838,
+        "game": 1020,
+        "uid": "B01NA6PWAW",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B01NA6PWAW",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "40c5bea2-0cb1-1cf6-2448-aad58da83bd9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1935747,
+        "created_at": 1598365171,
+        "game": 1020,
+        "uid": "B0151BRH0I",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "0946d656-61e1-9e4f-30ff-209bdfc7b0f1",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936890,
+        "created_at": 1598428576,
+        "game": 1020,
+        "uid": "B007SV43IO",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          380
+        ],
+        "checksum": "6ac89b9e-e44b-3a64-5ce7-aaf50efb6421",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865693,
+        "created_at": 1590757706,
+        "game": 1020,
+        "uid": "B00KXX4UV4",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          380
+        ],
+        "checksum": "a3276c2b-a5b6-15bb-9363-75e7ca336968",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865794,
+        "created_at": 1590757712,
+        "game": 1020,
+        "uid": "B00KW4UW4S",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          724
+        ],
+        "checksum": "2ba7b274-15e4-bf5d-15cc-245034e1cb12",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 213597,
+        "created_at": 1516797128,
+        "game": 1020,
+        "name": "GTA V",
+        "uid": "xbox36066acd000-77fe-1000-9115-d802545408a7",
+        "updated_at": 1757006754,
+        "url": "http://marketplace.xbox.com/en-US/Product/GTA-V/66acd000-77fe-1000-9115-d802545408a7",
+        "year": 2013,
+        "checksum": "f562e3a8-e02c-ad10-15e4-7d45f481ea04",
+        "external_game_source": 11
+      },
+      {
+        "id": 1936116,
+        "created_at": 1598428078,
+        "game": 1020,
+        "uid": "B00L0WZN8G",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          380,
+          724
+        ],
+        "checksum": "17b3dbc0-d9e4-6371-2255-d0dd0db0d26c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635398,
+        "created_at": 1672073476,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox Series X)",
+        "uid": "B09WZ6F8P5",
+        "updated_at": 1757006754,
+        "url": "https://amazon.fr/dp/B09WZ6F8P5",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          250
+        ],
+        "checksum": "37797a7c-d729-3eef-d7a6-ccedb0ce1bda",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635395,
+        "created_at": 1672073476,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox Series X)",
+        "uid": "B09WZ6F8P5",
+        "updated_at": 1757006754,
+        "url": "https://amazon.es/dp/B09WZ6F8P5",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          724
+        ],
+        "checksum": "644e7c91-a22a-9d5e-7ed6-88a3a6432013",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2416118,
+        "created_at": 1649779371,
+        "game": 1020,
+        "name": "Grand Theft Auto  V",
+        "uid": "B09X1WRYNG",
+        "updated_at": 1757006754,
+        "url": "https://amazon.it/dp/B09X1WRYNG",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          380
+        ],
+        "checksum": "8c1bcaed-300c-76c6-3e30-a0db27a53004",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2171945,
+        "created_at": 1638886531,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "201930",
+        "updated_at": 1757006754,
+        "url": "https://store.playstation.com/en-us/concept/201930",
+        "checksum": "6663dcde-9894-8f23-6513-a5524e60e93e",
+        "external_game_source": 36
+      },
+      {
+        "id": 1929423,
+        "created_at": 1598029892,
+        "game": 1020,
+        "uid": "B00KL4AROO",
+        "updated_at": 1782473112,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          724,
+          826,
+          840
+        ],
+        "checksum": "0096aaf4-eaf8-4421-b19f-ef68114ab9b5",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3222237,
+        "created_at": 1791373870,
+        "game": 1020,
+        "name": "Rockstar Games Grand Theft Auto 5 (PS3)",
+        "uid": "B073QW8QBG",
+        "updated_at": 1791391351,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "3c7cf467-b076-aebe-e0b3-de77fc451cb0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937066,
+        "created_at": 1598428638,
+        "game": 1020,
+        "uid": "B0071L2QNA",
+        "updated_at": 1757006754,
+        "url": "https://amazon.de/dp/B0071L2QNA",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          276,
+          380
+        ],
+        "checksum": "8495a0b5-022d-1920-7fc9-dda695b024d9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929848,
+        "created_at": 1598354797,
+        "game": 1020,
+        "uid": "B018TCAN7U",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B018TCAN7U",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "bdc9921d-c6ac-9eb0-7772-502dc1359044",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928312,
+        "created_at": 1598029664,
+        "game": 1020,
+        "uid": "B00WY2G178",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B00WY2G178",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "8c7d1fa9-f04f-375d-3808-538698545ac3",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 189925,
+        "created_at": 1469021498,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "UCT1tnevF8bn9Nwr6ZHA9Mag",
+        "updated_at": 1757006754,
+        "url": "https://gaming.youtube.com/game/UCT1tnevF8bn9Nwr6ZHA9Mag",
+        "checksum": "1e9fdbee-ed36-bceb-b4a9-2f7ef21c4bde",
+        "external_game_source": 10
+      },
+      {
+        "id": 2631631,
+        "created_at": 1669645327,
+        "game": 1020,
+        "name": "Grand Theft Auto V - [Xbox Series X]",
+        "uid": "B09WZLKY2J",
+        "updated_at": 1757006754,
+        "url": "https://amazon.es/dp/B09WZLKY2J",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          724
+        ],
+        "checksum": "b114cbc4-2d14-d72f-b836-674a05956ce2",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928645,
+        "created_at": 1598029734,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox 360)",
+        "uid": "B0050SYILE",
+        "updated_at": 1791012930,
+        "url": "https://amazon.com/dp/B0050SYILE",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          356,
+          840
+        ],
+        "checksum": "51525abf-e47c-4052-88ef-e83612f0e244",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3219918,
+        "created_at": 1791012930,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Xbox One)",
+        "uid": "B00L8XUEBI",
+        "updated_at": 1791282419,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "d4bc4f18-b711-e1e7-3162-d5fb1a7e87b8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635401,
+        "created_at": 1672073476,
+        "game": 1020,
+        "name": "ROCKSTAR GAMES Grand Theft Auto V (Xbox Series X)",
+        "uid": "B09WZ6F8P5",
+        "updated_at": 1791012932,
+        "url": "https://amazon.it/dp/B09WZ6F8P5",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          356,
+          380
+        ],
+        "checksum": "a0ab4dcb-e96b-8efd-1e20-15035ad218c2",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3229833,
+        "created_at": 1791894592,
+        "game": 1020,
+        "name": "ROCKSTAR GAMES Grand Theft Auto V (PS4)",
+        "uid": "B00KWUZPNK",
+        "updated_at": 1792043975,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "3a56cc73-347a-9923-0049-2e3c4af6bd8e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 210553,
+        "created_at": 1516297553,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "BPJ686W6S0NH",
+        "updated_at": 1757006754,
+        "url": "https://www.xbox.com/en-us/games/store/grand-theft-auto-v-xbox-one/BPJ686W6S0NH",
+        "year": 2014,
+        "checksum": "b0f254f0-b4d9-2b72-9582-6e8e225f03ad",
+        "external_game_source": 11
+      },
+      {
+        "id": 2631633,
+        "created_at": 1669645328,
+        "game": 1020,
+        "name": "Grand Theft Auto V - [Xbox Series X]",
+        "uid": "B09WZLKY2J",
+        "updated_at": 1757006754,
+        "url": "https://amazon.it/dp/B09WZLKY2J",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          380
+        ],
+        "checksum": "34a6626d-9ed7-8666-ada3-88a63c47350b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2118073,
+        "created_at": 1631302000,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "bd136eaa-528f-4f54-af01-92124e014a94",
+        "updated_at": 1757006754,
+        "url": "https://www.epicgames.com/store/p/grand-theft-auto-v",
+        "year": 2013,
+        "checksum": "aa278189-1523-d737-59b8-ab0593f84bf3",
+        "external_game_source": 26
+      },
+      {
+        "id": 2161127,
+        "created_at": 1635272147,
+        "game": 1020,
+        "name": "GTA V",
+        "uid": "66acd000-77fe-1000-9115-d802545408a7",
+        "updated_at": 1757006754,
+        "url": "https://marketplace.xbox.com//en-US/Product/GTA-V/66acd000-77fe-1000-9115-d802545408a7",
+        "checksum": "42023a1b-f9ea-67ab-0b0c-cef13ac50cbc",
+        "external_game_source": 31
+      },
+      {
+        "id": 3225774,
+        "created_at": 1791561352,
+        "game": 1020,
+        "name": "Grand Theft Auto V Xbox One (XBOX STORE DOWNLOAD CODE (NO CD/DVD)",
+        "uid": "B0GXB4BXDG",
+        "updated_at": 1791895859,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "18317e5b-1ae6-672a-1e61-17750e2e03ec",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1932585,
+        "created_at": 1598362758,
+        "game": 1020,
+        "uid": "B00KWAVLBK",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "764b9b3a-b41d-3521-5efa-4d69073b2761",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936690,
+        "created_at": 1598428248,
+        "game": 1020,
+        "uid": "B00LAT8Z70",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "4b1ea2c9-56f3-c47c-ed63-6a4e59efc152",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936733,
+        "created_at": 1598428259,
+        "game": 1020,
+        "uid": "B00KWBG038",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250
+        ],
+        "checksum": "a40d7547-8833-d084-4f66-8d24146763ed",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928369,
+        "created_at": 1598029675,
+        "game": 1020,
+        "uid": "B00KVSQAGO",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B00KVSQAGO",
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "13785585-4591-2c68-851f-ba797ff01037",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929516,
+        "created_at": 1598029913,
+        "game": 1020,
+        "uid": "B00G7LO6OC",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B00G7LO6OC",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "5b67fc36-30c6-51d8-efe3-5c4e203c16aa",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929044,
+        "created_at": 1598029819,
+        "game": 1020,
+        "uid": "B0050SXKU4",
+        "updated_at": 1757006754,
+        "url": "https://amazon.com/dp/B0050SXKU4",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "f930ae5a-b3ca-14d9-0b9b-6d3825eac8e3",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936560,
+        "created_at": 1598428212,
+        "game": 1020,
+        "uid": "B006ISA47W",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          250
+        ],
+        "checksum": "0ca9e181-436e-a6af-3715-baeae4cbc212",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936210,
+        "created_at": 1598428109,
+        "game": 1020,
+        "uid": "B00A3OVMSW",
+        "updated_at": 1757006754,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          724
+        ],
+        "checksum": "8dfefaf5-39e7-0f7c-e709-1c384dbe61bd",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 189339,
+        "created_at": 1473600786,
+        "game": 1020,
+        "name": "Grand Theft Auto Online",
+        "uid": "UChoveWrDASwMxB5_iNot07A",
+        "updated_at": 1757006754,
+        "url": "https://gaming.youtube.com/game/UChoveWrDASwMxB5_iNot07A",
+        "checksum": "d58ef1a5-454b-92bc-366d-3775f9c96e18",
+        "external_game_source": 10
+      },
+      {
+        "id": 2436454,
+        "created_at": 1651487528,
+        "game": 1020,
+        "name": "ROCKSTAR GAMES Grand Theft Auto V Xbox Series X",
+        "uid": "B09X5TQ66G",
+        "updated_at": 1790767328,
+        "url": "https://amazon.es/dp/B09X5TQ66G",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          356,
+          724
+        ],
+        "checksum": "f0cecdb7-c5eb-d3c8-43de-396f9d35f303",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3218948,
+        "created_at": 1790767326,
+        "game": 1020,
+        "name": "Grand Theft Auto V Xbox One (XBOX STORE DOWNLOAD CODE (NO CD/DVD)",
+        "uid": "B08C7Y24KL",
+        "updated_at": 1790976829,
+        "url": "https://www.amazon.in/dp/B08C7Y24KL",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "96dcbb27-6e2e-6534-a34f-9365abc6319d",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 2416128,
+        "created_at": 1649779374,
+        "game": 1020,
+        "name": "Grand Theft Auto  V",
+        "uid": "B09X1Y8NP6",
+        "updated_at": 1757006754,
+        "url": "https://amazon.it/dp/B09X1Y8NP6",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          380
+        ],
+        "checksum": "56d2996c-d489-47b1-461b-2e592447a4d4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928346,
+        "created_at": 1598029671,
+        "game": 1020,
+        "name": "Grand Theft Auto V (Replen)",
+        "uid": "B00KVSQ848",
+        "updated_at": 1790767329,
+        "url": "https://amazon.co.jp/dp/B00KVSQ848",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          392,
+          826,
+          840
+        ],
+        "checksum": "ac4ededc-c181-ef2b-0ecb-bc1c2a686461",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3223097,
+        "created_at": 1791458378,
+        "game": 1020,
+        "name": "Grand Theft Auto V ( PS4) [video game]",
+        "uid": "B075VZBGDZ",
+        "updated_at": 1791503310,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "b56ce5ca-a683-ca4d-6289-467a2a01ea76",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3190405,
+        "created_at": 1782473112,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "B00B200UV6",
+        "updated_at": 1790979218,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "e9f485ae-2cb4-970a-f1ec-c6f42c880e78",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 11827,
+        "created_at": 1494630741,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "271590",
+        "updated_at": 1757006754,
+        "url": "https://store.steampowered.com/app/271590",
+        "checksum": "78f1c399-85fe-784a-399b-ada6e6754ef0",
+        "external_game_source": 1
+      },
+      {
+        "id": 245105,
+        "created_at": 1519314879,
+        "game": 1020,
+        "name": "Grand Theft Auto V",
+        "uid": "32982",
+        "updated_at": 1757006754,
+        "url": "https://www.twitch.tv/directory/game/Grand Theft Auto V",
+        "checksum": "865d3173-2806-6d34-d6fc-eefa5df5cdc0",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 10,
+        "name": "Racing"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 1045,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 1020,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 16,
+        "onlinemax": 0,
+        "platform": 9,
+        "splitscreen": false,
+        "checksum": "7dc5cff3-8b3d-61fe-b315-03fccc00632b"
+      },
+      {
+        "id": 12794,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 1020,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 0,
+        "onlinemax": 30,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "4b3583b4-75b7-2a95-0d36-e35cb142a057"
+      },
+      {
+        "id": 12795,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 1020,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "ec7d915e-7cdf-2f53-31cf-2348ccdf72b2"
+      }
+    ],
+    "name": "Grand Theft Auto V",
+    "total_rating_count": 6072
+  },
+  {
+    "id": 25076,
+    "external_games": [
+      {
+        "id": 3190336,
+        "created_at": 1782473110,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "B07BFGGNT9",
+        "updated_at": 1790978503,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "cb590d91-5dc5-6a3d-ba1b-32a35c267756",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3190458,
+        "created_at": 1782473113,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "B07BFGRBZD",
+        "updated_at": 1791007978,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "cd7469ee-076f-f591-ded1-d47bf585799f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865710,
+        "created_at": 1590757709,
+        "game": 25076,
+        "uid": "B07L3G9RFH",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          380
+        ],
+        "checksum": "a9eb5d75-d976-f6a7-4b2f-e026c733a0d8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936582,
+        "created_at": 1598428220,
+        "game": 25076,
+        "uid": "B01MAYQD6B",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          250
+        ],
+        "checksum": "4cf425ed-4d8a-3ba2-93a1-210e0469e004",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937712,
+        "created_at": 1598448321,
+        "game": 25076,
+        "uid": "B07ZW8WPDJ",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "d655a878-a5d1-d8b1-46ed-1eada3a0be54",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937924,
+        "created_at": 1598448495,
+        "game": 25076,
+        "uid": "B082M1YVP6",
+        "updated_at": 1757062283,
+        "media": 1,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "f175ff1e-cbc2-1d97-7e43-371533600db7",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1938338,
+        "created_at": 1598449697,
+        "game": 25076,
+        "uid": "B07J4HXLMY",
+        "updated_at": 1757062283,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          276
+        ],
+        "checksum": "5934d046-f31e-b3eb-7a4b-f6e887541343",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1931464,
+        "created_at": 1598355470,
+        "game": 25076,
+        "uid": "B07ZWB2Q24",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250
+        ],
+        "checksum": "e74e25a0-ab3d-e92a-03ee-be469b20114b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1708337,
+        "created_at": 1538400663,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "UCxlDdW3aW7Sht6pM0TJ4Tag",
+        "updated_at": 1757062283,
+        "url": "https://www.youtube.com/watch?v=UCxlDdW3aW7Sht6pM0TJ4Tag",
+        "checksum": "9a20cd6a-9c9e-7a59-9b14-ce1fedc3b1ca",
+        "external_game_source": 10
+      },
+      {
+        "id": 1865815,
+        "created_at": 1590757713,
+        "game": 25076,
+        "uid": "B01M6YIR2E",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          724
+        ],
+        "checksum": "cdf6ae6e-8ad0-2f35-7d33-1df8ac3754d9",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928769,
+        "created_at": 1598029759,
+        "game": 25076,
+        "uid": "B07G9WVK6K",
+        "updated_at": 1757062283,
+        "url": "https://amazon.com/dp/B07G9WVK6K",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "1b8c3bd3-0f46-d9b0-03ef-b718e705c48a",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1934385,
+        "created_at": 1598363481,
+        "game": 25076,
+        "uid": "B07F1BTYSQ",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "7b2ed003-2695-734c-4646-1bae264593cd",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933870,
+        "created_at": 1598362886,
+        "game": 25076,
+        "uid": "B079W8QQC5",
+        "updated_at": 1757062283,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          826
+        ],
+        "checksum": "19d54936-10f9-e319-27fb-8c56681e7c9b",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1929213,
+        "created_at": 1598029851,
+        "game": 25076,
+        "name": "Red Dead Redemption 2 Europe Region",
+        "uid": "B01M5DZ525",
+        "updated_at": 1790800731,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          392,
+          840
+        ],
+        "checksum": "d0af44a3-e214-bb4f-82d7-efa9b238e62f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933973,
+        "created_at": 1598362910,
+        "game": 25076,
+        "uid": "B07KBM7J8S",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          826
+        ],
+        "checksum": "4fa1d9ff-86f8-8cf4-62ba-db5924a49209",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934005,
+        "created_at": 1598362924,
+        "game": 25076,
+        "uid": "B07KBRVJQW",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          826
+        ],
+        "checksum": "1f0fa4a7-ebbe-dd7c-1f08-7852b6ad8d06",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865679,
+        "created_at": 1590757705,
+        "game": 25076,
+        "uid": "B01M8MO87K",
+        "updated_at": 1757062283,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          380
+        ],
+        "checksum": "33ac6120-6255-aae9-b383-9a3c59dae0a3",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865765,
+        "created_at": 1590757711,
+        "game": 25076,
+        "uid": "B01M9COSMD",
+        "updated_at": 1782473119,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250,
+          356,
+          724
+        ],
+        "checksum": "db5007d2-4ab4-6e1b-c50a-7a5e12eb0b38",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865509,
+        "created_at": 1590757698,
+        "game": 25076,
+        "uid": "B01MAYC1CJ",
+        "updated_at": 1757062284,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          250,
+          826,
+          840
+        ],
+        "checksum": "925cd622-7326-8a58-f0cd-316bff53babc",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865598,
+        "created_at": 1590757702,
+        "game": 25076,
+        "name": "Take 2 NG JEU Console Rockstar RED Dead Redemption 2 PS4",
+        "uid": "B01M7RRZ8D",
+        "updated_at": 1791012929,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250,
+          356
+        ],
+        "checksum": "db8cc634-e4fc-ba05-4684-a1c617ac7adc",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865386,
+        "created_at": 1590757692,
+        "game": 25076,
+        "uid": "B01M6Y1Y4A",
+        "updated_at": 1757062284,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "49cb57de-74c1-5db9-0264-aefd2abba393",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 105255,
+        "created_at": 1502464677,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "56725",
+        "updated_at": 1757062284,
+        "url": "https://www.giantbomb.com/games/3030-56725/",
+        "year": 2018,
+        "checksum": "e4df7b9a-f0f0-24bf-ba4d-d8c9f3952007",
+        "external_game_source": 3
+      },
+      {
+        "id": 1928409,
+        "created_at": 1598029682,
+        "game": 25076,
+        "uid": "B0776YMQN1",
+        "updated_at": 1757062284,
+        "url": "https://amazon.it/dp/B0776YMQN1",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          380,
+          840
+        ],
+        "checksum": "e081400c-ec99-9af7-3adc-b865fe47ed76",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3219875,
+        "created_at": 1791012929,
+        "game": 25076,
+        "name": "GameDeals Red Dead Redemption 2 Xbox One, Series X/S (Email Delivery in 2hrs-No CD) [video game]",
+        "uid": "B0CJ17F2ZL",
+        "updated_at": 1791217788,
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "e4f8b3a4-eb39-e86e-dbae-ca0d900bdba8",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1929063,
+        "created_at": 1598029822,
+        "game": 25076,
+        "name": "ROCKSTAR GAMES Red Dead Redemption 2 for Xbox One",
+        "uid": "B01M275W1G",
+        "updated_at": 1791012929,
+        "url": "https://amazon.com/dp/B01M275W1G",
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356,
+          840
+        ],
+        "checksum": "05ce8be7-0ef1-d5e2-4b21-5af7d8f0be9a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2627365,
+        "created_at": 1668453029,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "a3c78a5c62824677834c1008e0be9b2d",
+        "updated_at": 1757062284,
+        "url": "https://store.epicgames.com/en-US/p/red-dead-redemption-2",
+        "year": 2019,
+        "checksum": "d3768eb4-9c2d-bd20-c246-c13a885ff5cd",
+        "external_game_source": 26
+      },
+      {
+        "id": 2083059,
+        "created_at": 1628776344,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "9N2ZDN7NWQKV",
+        "updated_at": 1757062284,
+        "url": "https://www.xbox.com/en-us/games/store/red-dead-redemption-2/9N2ZDN7NWQKV",
+        "year": 2018,
+        "checksum": "730fa3cc-c756-7017-306f-79cd1c825bf4",
+        "external_game_source": 11
+      },
+      {
+        "id": 2118708,
+        "created_at": 1631302288,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "9b9b77d5-6936-4376-b27d-5b1e4f12bd54",
+        "updated_at": 1757062284,
+        "url": "https://www.epicgames.com/store/p/red-dead-redemption-2",
+        "year": 2019,
+        "checksum": "7b287d90-58a2-c1ee-bab3-fdd3d8828d4f",
+        "external_game_source": 26
+      },
+      {
+        "id": 1936921,
+        "created_at": 1598428586,
+        "game": 25076,
+        "uid": "B01M8MO8XS",
+        "updated_at": 1757062284,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          380
+        ],
+        "checksum": "d713d63e-c423-e5df-2d32-63b29cbaff4e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 210828,
+        "created_at": 1516300191,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "BPSWGQBW7R3G",
+        "updated_at": 1757062284,
+        "url": "https://www.microsoft.com/en-us/store/p/igdb.com/BPSWGQBW7R3G",
+        "year": 2018,
+        "checksum": "bcdc34df-e31e-a773-b20e-c3133127f874",
+        "external_game_source": 11
+      },
+      {
+        "id": 1865453,
+        "created_at": 1590757695,
+        "game": 25076,
+        "uid": "B01MF8TJV5",
+        "updated_at": 1757062284,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          276
+        ],
+        "checksum": "8da1a6f1-30ea-0c02-27b0-547c3808c9b6",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1942203,
+        "created_at": 1603219140,
+        "game": 25076,
+        "uid": "B08HN4VJJR",
+        "updated_at": 1757062284,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "92a328e1-0721-02d4-71bb-f6d050e7fb3a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1865494,
+        "created_at": 1590757698,
+        "game": 25076,
+        "name": "Rockstar Games Red Dead Redemption 2 (PS4)",
+        "uid": "B01M65RD19",
+        "updated_at": 1791536793,
+        "url": "https://amazon.fr/dp/B01M65RD19",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250,
+          356,
+          380,
+          724,
+          826,
+          840
+        ],
+        "checksum": "017051ad-1de7-2e2c-b1d5-86c98d23a85b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3225161,
+        "created_at": 1791536795,
+        "game": 25076,
+        "name": "DIGINITE DEALS Red Dead Redemption 2 PC Rockstar Launcher Code",
+        "uid": "B0C7RNCKJX",
+        "updated_at": 1791563380,
+        "media": 1,
+        "platform": 6,
+        "countries": [
+          356
+        ],
+        "checksum": "44ba85f7-b6f5-d909-6991-8762f1140fb9",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1935859,
+        "created_at": 1598369331,
+        "game": 25076,
+        "uid": "B082LNS6LG",
+        "updated_at": 1757062284,
+        "media": 1,
+        "platform": 6,
+        "countries": [
+          826
+        ],
+        "checksum": "5d8308a2-9989-3e46-ee7f-e3eaed9817ba",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1929976,
+        "created_at": 1598354823,
+        "game": 25076,
+        "uid": "B082JYRDWP",
+        "updated_at": 1757062284,
+        "url": "https://amazon.com/dp/B082JYRDWP",
+        "media": 1,
+        "platform": 6,
+        "countries": [
+          840
+        ],
+        "checksum": "0a2459d1-31f4-705f-8fc2-8f38429e3110",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 3219920,
+        "created_at": 1791012930,
+        "game": 25076,
+        "name": "Game Switch Red Dead Redemption 2 (PS4) - Epic Open-World Action-Adventure Game - Standard Edition",
+        "uid": "B0H5CJHHPF",
+        "updated_at": 1791563380,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "45761125-917b-a579-880f-3b58af19f8ab",
+        "external_game_source": 20
+      },
+      {
+        "id": 2172093,
+        "created_at": 1638886533,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "209441",
+        "updated_at": 1757062284,
+        "url": "https://store.playstation.com/en-us/concept/209441",
+        "checksum": "324b7f7a-0df6-348d-fc49-5c3209586d37",
+        "external_game_source": 36
+      },
+      {
+        "id": 1837431,
+        "created_at": 1575626167,
+        "game": 25076,
+        "name": "Red Dead Redemption 2",
+        "uid": "1174180",
+        "updated_at": 1756981207,
+        "url": "https://store.steampowered.com/app/1174180",
+        "year": 2019,
+        "checksum": "e251e5bd-1cd0-7dc0-0b95-25f098905c97",
+        "external_game_source": 1
+      },
+      {
+        "id": 248276,
+        "created_at": 1519314893,
+        "game": 25076,
+        "name": "Red Dead Redemption II",
+        "uid": "493959",
+        "updated_at": 1757062283,
+        "url": "https://www.twitch.tv/directory/game/Red%20Dead%20Redemption%20II",
+        "checksum": "a93e2bde-897e-5112-52e2-067d34ce36b5",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 21326,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 25076,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "1996b8c5-b20c-87ca-dce6-c66980699f68"
+      }
+    ],
+    "name": "Red Dead Redemption 2",
+    "total_rating_count": 3956
+  },
+  {
+    "id": 119133,
+    "external_games": [
+      {
+        "id": 3190333,
+        "created_at": 1782473110,
+        "game": 119133,
+        "name": "Elden Ring",
+        "uid": "B09MG5LQ18",
+        "updated_at": 1790978503,
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          356
+        ],
+        "checksum": "3e42fa9d-c17b-d2aa-9337-766c36616e0c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2062011,
+        "created_at": 1623667117,
+        "game": 119133,
+        "name": "Elden Ring - PlayStation 5",
+        "uid": "B09743F8P6",
+        "updated_at": 1757007105,
+        "url": "https://amazon.com/dp/B09743F8P6",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          840
+        ],
+        "checksum": "eac5a745-c6e7-4d4e-b2bf-aab950ab6869",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2063046,
+        "created_at": 1624266126,
+        "game": 119133,
+        "name": "Elden Ring (PC)",
+        "uid": "B0977MY2WM",
+        "updated_at": 1757007105,
+        "url": "https://amazon.fr/dp/B0977MY2WM",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250
+        ],
+        "checksum": "5989ca72-46cb-8dfe-f479-476e94a4b3e4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2062942,
+        "created_at": 1624266126,
+        "game": 119133,
+        "name": "Elden Ring (PlayStation 5)",
+        "uid": "B0977QP5L6",
+        "updated_at": 1757007105,
+        "url": "https://amazon.fr/dp/B0977QP5L6",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "77448b2b-3154-3f0f-5163-0e0fff456c5e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1930111,
+        "created_at": 1598354849,
+        "game": 119133,
+        "uid": "B07SPYK271",
+        "updated_at": 1757007105,
+        "url": "https://amazon.com/dp/B07SPYK271",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          840
+        ],
+        "checksum": "872a2c54-8296-51c9-222b-79c336428471",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932061,
+        "created_at": 1598356414,
+        "game": 119133,
+        "uid": "B07SMBNTSJ",
+        "updated_at": 1757007105,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "106ac1cd-9996-5af3-1abf-3290e2d95af5",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1775842,
+        "created_at": 1570355844,
+        "game": 119133,
+        "name": "Elden Ring",
+        "uid": "73745",
+        "updated_at": 1757007105,
+        "url": "https://www.giantbomb.com/games/3030-73745/",
+        "checksum": "43cb0273-4a6f-7c22-8463-7b86ab33994f",
+        "external_game_source": 3
+      },
+      {
+        "id": 1933890,
+        "created_at": 1598362890,
+        "game": 119133,
+        "uid": "B07T8J15JQ",
+        "updated_at": 1757007105,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          826
+        ],
+        "checksum": "bf9d7438-6e01-fcee-a9e5-4a71940ca2d4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2270864,
+        "created_at": 1645805182,
+        "game": 119133,
+        "name": "ELDEN RING",
+        "uid": "9P3J32CTXLRZ",
+        "updated_at": 1757007105,
+        "url": "https://www.xbox.com/en-us/games/store/elden-ring/9P3J32CTXLRZ",
+        "year": 2022,
+        "checksum": "8b67f3ce-1593-5383-2739-793604835f8d",
+        "external_game_source": 11
+      },
+      {
+        "id": 2271018,
+        "created_at": 1646045046,
+        "game": 119133,
+        "name": "ELDEN RING (Xbox Series X)",
+        "uid": "B09QPYZ6R2",
+        "updated_at": 1757007105,
+        "url": "https://amazon.fr/dp/B09QPYZ6R2",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          250
+        ],
+        "checksum": "afb9c9a7-c934-5fcd-92ba-525750d28974",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2271058,
+        "created_at": 1646045046,
+        "game": 119133,
+        "name": "ELDEN RING (PS5)",
+        "uid": "B09QPZHJH9",
+        "updated_at": 1757007105,
+        "url": "https://amazon.fr/dp/B09QPZHJH9",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "dfc82124-4743-610d-9728-353213779180",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2225572,
+        "created_at": 1643020033,
+        "game": 119133,
+        "name": "Elden Ring - Standard - Xbox [Digital Code]",
+        "uid": "B09QQYB8D9",
+        "updated_at": 1757007106,
+        "url": "https://amazon.com/dp/B09QQYB8D9",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "3bafe175-c52b-5d38-a579-f68e9d637682",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 2635204,
+        "created_at": 1672073474,
+        "game": 119133,
+        "name": "Elden Ring (PS5)",
+        "uid": "B097M66Y91",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B097M66Y91",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "fb1f090f-6b01-b7b5-beb0-244ec1e0c456",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2088476,
+        "created_at": 1629710411,
+        "game": 119133,
+        "name": "Elden Ring (PC Digital Download) PC Code in Box",
+        "uid": "B09D4KSL1B",
+        "updated_at": 1757007106,
+        "url": "https://amazon.co.uk/dp/B09D4KSL1B",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          826
+        ],
+        "checksum": "31889740-bee1-df44-1863-a5b351acc1bb",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2254892,
+        "created_at": 1645469111,
+        "game": 119133,
+        "name": "ELDEN RING (Xbox Series X)",
+        "uid": "B09QPYZ6R2",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPYZ6R2",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          250
+        ],
+        "checksum": "cc92c310-137d-c953-0ab8-2086a977e6bc",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2254895,
+        "created_at": 1645469111,
+        "game": 119133,
+        "name": "Elden Ring PC Code in Box",
+        "uid": "B09SMC6J15",
+        "updated_at": 1757007106,
+        "url": "https://amazon.co.uk/dp/B09SMC6J15",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          826
+        ],
+        "checksum": "84b7c9cc-d419-dc61-6c34-129776a9c6b4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2254935,
+        "created_at": 1645469112,
+        "game": 119133,
+        "name": "Elden Ring - Standard Edition",
+        "uid": "B09SQ6VGTB",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B09SQ6VGTB",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          724
+        ],
+        "checksum": "bd988bfb-28e7-0fb0-86ea-6f882a22cf80",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2184011,
+        "created_at": 1640599866,
+        "game": 119133,
+        "name": "Elden Ring - [Pre-Purchase] - Standard Edition | Xbox - Code à télécharger",
+        "uid": "B09P1LTGH5",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09P1LTGH5",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          250
+        ],
+        "checksum": "4adc1c49-4094-feef-945f-5e10ae39e150",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 2233957,
+        "created_at": 1643624440,
+        "game": 119133,
+        "name": "Elden Ring - Standard Edition [PC]",
+        "uid": "B09R3BZHXX",
+        "updated_at": 1757007106,
+        "url": "https://amazon.de/dp/B09R3BZHXX",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          276
+        ],
+        "checksum": "a4b9ffb4-a140-e54b-9c56-23d4190678c8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2241900,
+        "created_at": 1644834667,
+        "game": 119133,
+        "name": "ELDEN RING (PS4)",
+        "uid": "B09QPYY5HJ",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPYY5HJ",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "b80302b3-f840-bae7-0136-5fdb1e478e59",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2682210,
+        "created_at": 1678242207,
+        "game": 119133,
+        "name": "Elden Ring (PS5)",
+        "uid": "B0B7RSBXFT",
+        "updated_at": 1757007106,
+        "url": "https://amazon.it/dp/B0B7RSBXFT",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          380
+        ],
+        "checksum": "db9d3b1c-e8ed-2d03-ef51-ef7cb9903599",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3232857,
+        "created_at": 1792146957,
+        "game": 119133,
+        "name": "Elden Ring",
+        "uid": "B07T8J27XQ",
+        "updated_at": 1792201325,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "c4e52905-7395-bf55-98fe-eddd9fdd043a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2254996,
+        "created_at": 1645469113,
+        "game": 119133,
+        "name": "ELDEN RING (PS4)",
+        "uid": "B09QPYY5HJ",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPYY5HJ",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "b2c8a28b-d841-a2f9-c1bb-7ecda3dec25e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2682054,
+        "created_at": 1678242192,
+        "game": 119133,
+        "name": "Elden Ring (PS5)",
+        "uid": "B0B7RSBXFT",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B0B7RSBXFT",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "65c179a3-cacd-931b-4159-b9a98ae38aaf",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2882831,
+        "created_at": 1706524767,
+        "game": 119133,
+        "name": "ELDEN RING - Standard Edition [PlayStation 5]",
+        "uid": "B09R3C1QHH",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09R3C1QHH",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "98f37acc-1f27-cfe6-4b62-278af55e5297",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2635202,
+        "created_at": 1672073474,
+        "game": 119133,
+        "name": "Elden Ring (PS5)",
+        "uid": "B097M66Y91",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B097M66Y91",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          724
+        ],
+        "checksum": "f3d95a78-1e36-aa78-a908-562bcd873e11",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2062880,
+        "created_at": 1624266125,
+        "game": 119133,
+        "name": "Elden Ring (Playstation 4)",
+        "uid": "B0977PVNYX",
+        "updated_at": 1757007105,
+        "url": "https://amazon.fr/dp/B0977PVNYX",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "99fa93a8-113f-8a35-e684-6105816ee0a4",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2225478,
+        "created_at": 1643020033,
+        "game": 119133,
+        "name": "Elden Ring – Standard Edition",
+        "uid": "B09QQT2NWG",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B09QQT2NWG",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          724
+        ],
+        "checksum": "e6fa858c-3390-4c33-1b18-df8c4f32f554",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2183928,
+        "created_at": 1640599865,
+        "game": 119133,
+        "name": "Elden Ring - [Pre-Purchase] - Standard Edition | Xbox - Download Code",
+        "uid": "B09P1LBC7K",
+        "updated_at": 1757007106,
+        "url": "https://amazon.co.uk/dp/B09P1LBC7K",
+        "media": 1,
+        "platform": 169,
+        "countries": [
+          826
+        ],
+        "checksum": "d3df2bff-c941-aa20-5f6b-62483da9c75d",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 2254918,
+        "created_at": 1645469112,
+        "game": 119133,
+        "name": "ELDEN RING (PS5)",
+        "uid": "B09QPZHJH9",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPZHJH9",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "086ad902-1654-a9a3-006d-7b4826e2da28",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2233934,
+        "created_at": 1643624440,
+        "game": 119133,
+        "name": "Elden Ring - Standard Edition [PlayStation 4]",
+        "uid": "B09R3HR7NY",
+        "updated_at": 1757007106,
+        "url": "https://amazon.de/dp/B09R3HR7NY",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "5ac9fc9b-74aa-7afb-05cf-e7f2996ed3eb",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2636625,
+        "created_at": 1673317865,
+        "game": 119133,
+        "name": "Elden Ring PC Code in Box",
+        "uid": "B09SMC6J15",
+        "updated_at": 1757007106,
+        "url": "https://amazon.it/dp/B09SMC6J15",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          380
+        ],
+        "checksum": "68df458f-7bc7-af7a-6aa3-ed77f8f8387e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2167564,
+        "created_at": 1636370465,
+        "game": 119133,
+        "name": "【PS4】ELDEN RING (【予約特典】アドベンチャーガイド&マップポスター・ジェスチャー「リングのポーズ」 同梱)",
+        "uid": "B09L1C64SN",
+        "updated_at": 1757007106,
+        "url": "https://amazon.jp/dp/B09L1C64SN",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "e997a07e-c7bc-0d6d-25e2-a56bcd1c6403",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2682308,
+        "created_at": 1678242210,
+        "game": 119133,
+        "name": "Elden Ring (PS5)",
+        "uid": "B0B7RSBXFT",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B0B7RSBXFT",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          724
+        ],
+        "checksum": "6398075c-bdd4-18d2-dbc4-ecb36e1e49c0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2271134,
+        "created_at": 1646045047,
+        "game": 119133,
+        "name": "ELDEN RING (PS4)",
+        "uid": "B09QPYY5HJ",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPYY5HJ",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "2e079de3-c9fa-181c-d5da-49f1de4489b8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2233945,
+        "created_at": 1643624440,
+        "game": 119133,
+        "name": "Elden Ring - Standard Edition [Xbox One] | kostenloses Upgrade auf Xbox Series X",
+        "uid": "B09R3DSJMS",
+        "updated_at": 1757007106,
+        "url": "https://amazon.de/dp/B09R3DSJMS",
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          276
+        ],
+        "checksum": "3c2d0710-66cf-0b87-49e5-df9277ad1a9b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2857523,
+        "created_at": 1698662298,
+        "game": 119133,
+        "name": "ELDEN RING - Standard Edition [PlayStation 4]",
+        "uid": "B09R3HR7NY",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09R3HR7NY",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "4d24905a-ffe1-f27f-da93-329ed839e9d5",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2636627,
+        "created_at": 1673317865,
+        "game": 119133,
+        "name": "Elden Ring PC Code in Box",
+        "uid": "B09SMC6J15",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B09SMC6J15",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          724
+        ],
+        "checksum": "d69ea793-007f-cdd4-4de6-194fd87d88ba",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2233921,
+        "created_at": 1643624439,
+        "game": 119133,
+        "name": "Elden Ring - Standard Edition [PlayStation 5]",
+        "uid": "B09R3C1QHH",
+        "updated_at": 1757007106,
+        "url": "https://amazon.de/dp/B09R3C1QHH",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          276
+        ],
+        "checksum": "3b8418de-9c59-5908-17ba-ab1011da0499",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2184002,
+        "created_at": 1640599866,
+        "game": 119133,
+        "name": "Elden Ring - [Pre-Purchase] - Standard Edition | Xbox - Download Code",
+        "uid": "B09P1MVC4J",
+        "updated_at": 1757007106,
+        "url": "https://amazon.de/dp/B09P1MVC4J",
+        "media": 1,
+        "platform": 49,
+        "countries": [
+          276
+        ],
+        "checksum": "e9e59f89-cb54-8d23-dbf7-13364ee8275c",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 2062922,
+        "created_at": 1624266125,
+        "game": 119133,
+        "name": "Elden Ring (Xbox Series X)",
+        "uid": "B0977LKSQ6",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B0977LKSQ6",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          250
+        ],
+        "checksum": "b8f78615-3c6b-d2b9-3cd9-093caa085d2f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2241788,
+        "created_at": 1644834665,
+        "game": 119133,
+        "name": "ELDEN RING (Xbox Series X)",
+        "uid": "B09QPYZ6R2",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPYZ6R2",
+        "media": 2,
+        "platform": 169,
+        "countries": [
+          250
+        ],
+        "checksum": "0dea0c47-981f-040f-8c78-556cc2300458",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3219800,
+        "created_at": 1791012928,
+        "game": 119133,
+        "name": "Game Switch Elden Ring (PS5) | PlayStation 5 Standard Edition",
+        "uid": "B0H7Q922M5",
+        "updated_at": 1791020646,
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          356
+        ],
+        "checksum": "54c0d359-1586-821f-b054-d0dd469414f8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2063058,
+        "created_at": 1624266126,
+        "game": 119133,
+        "name": "Elden Ring",
+        "uid": "B0979YW1Z9",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B0979YW1Z9",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          724
+        ],
+        "checksum": "982e525e-9fb1-23a4-e4f9-79da1a6e032e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2064411,
+        "created_at": 1624875589,
+        "game": 119133,
+        "name": "Elden Ring (PS5)",
+        "uid": "B097M66Y91",
+        "updated_at": 1757007106,
+        "url": "https://amazon.co.uk/dp/B097M66Y91",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          826
+        ],
+        "checksum": "aec5ed75-f5c9-bca1-5889-1d2daccba841",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2636628,
+        "created_at": 1673317865,
+        "game": 119133,
+        "name": "Elden Ring PC Code in Box",
+        "uid": "B09SMC6J15",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09SMC6J15",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          250
+        ],
+        "checksum": "af237d3d-2e9d-bed7-a036-3df6a0e7b79c",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2241810,
+        "created_at": 1644834666,
+        "game": 119133,
+        "name": "ELDEN RING (PS5)",
+        "uid": "B09QPZHJH9",
+        "updated_at": 1757007106,
+        "url": "https://amazon.fr/dp/B09QPZHJH9",
+        "media": 2,
+        "platform": 167,
+        "countries": [
+          250
+        ],
+        "checksum": "aea1b7de-65c1-c557-d03a-66c10ff13653",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2062924,
+        "created_at": 1624266125,
+        "game": 119133,
+        "name": "Elden Ring",
+        "uid": "B097B15N2T",
+        "updated_at": 1757007106,
+        "url": "https://amazon.es/dp/B097B15N2T",
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          724
+        ],
+        "checksum": "70159492-3e8c-8f01-4fa5-9ad5741cb935",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2167628,
+        "created_at": 1636370465,
+        "game": 119133,
+        "name": "【PS4】ELDEN RING (【予約特典】アドベンチャーガイド&マップポスター・ジェスチャー「リングのポーズ」 同梱) 【Amazon.co.jp限定】オリジナルポストカードセット 付",
+        "uid": "B09L19LT8Q",
+        "updated_at": 1757007106,
+        "url": "https://amazon.jp/dp/B09L19LT8Q",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "e812a2e5-cc65-2666-c6f6-ede73b787d37",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3223289,
+        "created_at": 1791458381,
+        "game": 119133,
+        "name": "Bandai Namco Entertainment Elden Ring (PS4)",
+        "uid": "B09W9WGSVL",
+        "updated_at": 1791563381,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "bc72bbb8-13ce-042c-44c7-b748576a961e",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2084186,
+        "created_at": 1629050129,
+        "game": 119133,
+        "name": "ELDEN RING",
+        "uid": "1245620",
+        "updated_at": 1756981133,
+        "url": "https://store.steampowered.com/app/1245620",
+        "year": 2022,
+        "checksum": "c1fbcbaa-71f6-7d24-a46f-28aba36057a0",
+        "external_game_source": 1
+      },
+      {
+        "id": 1914490,
+        "created_at": 1596051184,
+        "game": 119133,
+        "name": "ELDEN RING",
+        "uid": "512953",
+        "updated_at": 1757007105,
+        "url": "https://www.twitch.tv/directory/game/ELDEN%20RING",
+        "checksum": "a6f394d4-6c78-b874-d87c-ece3c7bf48bf",
+        "external_game_source": 14
+      },
+      {
+        "id": 3190344,
+        "created_at": 1782473110,
+        "game": 119133,
+        "name": "Elden Ring",
+        "uid": "B09MG3FTNC",
+        "updated_at": 1791035462,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "872d3d6a-9740-ee6b-c7d9-a15342c03f40",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2172221,
+        "created_at": 1638886535,
+        "game": 119133,
+        "name": "ELDEN RING",
+        "uid": "10000333",
+        "updated_at": 1757007106,
+        "url": "https://store.playstation.com/en-us/concept/10000333",
+        "checksum": "36541c19-3f0b-5f07-e7b7-7c9e3de78b6b",
+        "external_game_source": 36
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 28375,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 119133,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 1,
+        "offlinemax": 1,
+        "onlinecoop": true,
+        "onlinecoopmax": 3,
+        "onlinemax": 3,
+        "splitscreen": false,
+        "checksum": "a4a67ac9-26d4-fccb-d67a-10072a97d8ee"
+      }
+    ],
+    "name": "Elden Ring",
+    "total_rating_count": 2360
+  },
+  {
+    "id": 529,
+    "external_games": [
+      {
+        "id": 1938371,
+        "created_at": 1598452601,
+        "game": 529,
+        "uid": "B00CDT1UI2",
+        "updated_at": 1757749656,
+        "url": "https://amazon.de/dp/B00CDT1UI2",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          276
+        ],
+        "checksum": "ff2f4213-fcf3-128d-d30d-c0588f47dbfe",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929633,
+        "created_at": 1598029934,
+        "game": 529,
+        "uid": "B07F19PVY5",
+        "updated_at": 1757749656,
+        "url": "https://amazon.com/dp/B07F19PVY5",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          840
+        ],
+        "checksum": "bb73df85-18da-a7fc-638b-1b2f269a97c6",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934715,
+        "created_at": 1598363521,
+        "game": 529,
+        "uid": "B0050SYV70",
+        "updated_at": 1757749656,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "be225fbf-afea-239a-5482-8d2db931ed6a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2160989,
+        "created_at": 1635272146,
+        "game": 529,
+        "name": "Far Cry 3",
+        "uid": "66acd000-77fe-1000-9115-d8025553088c",
+        "updated_at": 1757749656,
+        "url": "https://marketplace.xbox.com//en-US/Product/Far-Cry-3/66acd000-77fe-1000-9115-d8025553088c",
+        "checksum": "816d6e65-686b-db35-5518-6cd8bbb871ee",
+        "external_game_source": 31
+      },
+      {
+        "id": 2081931,
+        "created_at": 1628775772,
+        "game": 529,
+        "name": "Far Cry 3",
+        "uid": "BPX57N768756",
+        "updated_at": 1757749657,
+        "url": "https://www.xbox.com/en-us/games/store/far-cry-3/BPX57N768756",
+        "year": 2012,
+        "checksum": "96878235-c85b-2868-a83b-0c737c2837de",
+        "external_game_source": 11
+      },
+      {
+        "id": 2118649,
+        "created_at": 1631302288,
+        "game": 529,
+        "name": "Far Cry3",
+        "uid": "d480b605-edfa-42b6-80e1-91e40575ccae",
+        "updated_at": 1757749657,
+        "url": "https://www.epicgames.com/store/p/far-cry-3",
+        "year": 2012,
+        "checksum": "c13ee196-c4c1-e5c7-5a0b-d3679b53c40d",
+        "external_game_source": 26
+      },
+      {
+        "id": 127108,
+        "created_at": 1502465551,
+        "game": 529,
+        "name": "Far Cry 3",
+        "uid": "32933",
+        "updated_at": 1757749656,
+        "url": "https://www.giantbomb.com/games/3030-32933/",
+        "year": 2012,
+        "checksum": "416f1dde-d600-655f-e62f-5f98a13a6f4d",
+        "external_game_source": 3
+      },
+      {
+        "id": 189095,
+        "created_at": 1495820447,
+        "game": 529,
+        "name": "Far Cry 3",
+        "uid": "UC_CD3pWX9_N5gVsbDXgF28w",
+        "updated_at": 1757749656,
+        "url": "https://gaming.youtube.com/game/UC_CD3pWX9_N5gVsbDXgF28w",
+        "checksum": "4f99bd98-6798-51ab-4902-7f19afb0c444",
+        "external_game_source": 10
+      },
+      {
+        "id": 213528,
+        "created_at": 1516797080,
+        "game": 529,
+        "name": "Far Cry 3",
+        "uid": "xbox36066acd000-77fe-1000-9115-d8025553088c",
+        "updated_at": 1757749656,
+        "url": "http://marketplace.xbox.com/en-US/Product/Far-Cry-3/66acd000-77fe-1000-9115-d8025553088c",
+        "year": 2012,
+        "checksum": "042823e0-08bc-ba8b-91c3-81bf713411ea",
+        "external_game_source": 11
+      },
+      {
+        "id": 3232943,
+        "created_at": 1792146958,
+        "game": 529,
+        "name": "Far Cry 3 (Xbox 360)",
+        "uid": "B008390V9U",
+        "updated_at": 1792168189,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          356
+        ],
+        "checksum": "6c717738-8caa-d90c-eb97-1dea28487837",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 12940,
+        "created_at": 1494662829,
+        "game": 529,
+        "name": "Far Cry® 3",
+        "uid": "220240",
+        "updated_at": 1757038375,
+        "url": "https://store.steampowered.com/app/220240",
+        "year": 2012,
+        "checksum": "ba99811d-e122-837d-79fe-7047580a9271",
+        "external_game_source": 1
+      },
+      {
+        "id": 2626906,
+        "created_at": 1668452845,
+        "game": 529,
+        "name": "Far Cry3 Standard Edition",
+        "uid": "50ca821abd824c2994ad1798eb8454a6",
+        "updated_at": 1757749657,
+        "url": "https://store.epicgames.com/en-US/p/far-cry-3",
+        "year": 2013,
+        "checksum": "a374a276-feb3-f40c-d677-7d0f9b98067f",
+        "external_game_source": 26
+      },
+      {
+        "id": 3223264,
+        "created_at": 1791458380,
+        "game": 529,
+        "name": "Far Cry 3 (PS3)",
+        "uid": "B00ARF8NOS",
+        "updated_at": 1791663751,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "20e90fab-ee60-3eca-cc0c-809daf824a72",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 245687,
+        "created_at": 1519314882,
+        "game": 529,
+        "name": "Far Cry 3",
+        "uid": "29635",
+        "updated_at": 1757749657,
+        "url": "https://www.twitch.tv/directory/game/Far Cry 3",
+        "checksum": "6ea71a4b-f425-a5a9-c451-fc9ff1b2bd03",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 859,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 529,
+        "lancoop": false,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 0,
+        "platform": 9,
+        "splitscreen": true,
+        "checksum": "783af69d-f6e9-d605-76de-edfff0d941fe"
+      }
+    ],
+    "name": "Far Cry 3",
+    "total_rating_count": 2264
+  },
+  {
+    "id": 1011,
+    "external_games": [
+      {
+        "id": 189610,
+        "created_at": 1477316110,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "UCMz_GgTHrb9x3Lky2WUvIJA",
+        "updated_at": 1757018349,
+        "url": "https://gaming.youtube.com/game/UCMz_GgTHrb9x3Lky2WUvIJA",
+        "checksum": "7973b074-67bb-1e4e-0fee-72fbe2b2586b",
+        "external_game_source": 10
+      },
+      {
+        "id": 223622,
+        "created_at": 1518531440,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "570316450",
+        "updated_at": 1757018349,
+        "url": "https://itunes.apple.com/us/app/borderlands-2/id570316450?mt=12&uo=4",
+        "year": 2012,
+        "checksum": "60c2c0ea-0457-db8c-f733-295540bc03fa",
+        "external_game_source": 13
+      },
+      {
+        "id": 1930476,
+        "created_at": 1598354913,
+        "game": 1011,
+        "uid": "B0050SYK44",
+        "updated_at": 1757018349,
+        "url": "https://amazon.com/dp/B0050SYK44",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "c7df971c-e5bb-b068-3346-966a88f2e219",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 124309,
+        "created_at": 1502465503,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "36055",
+        "updated_at": 1757018349,
+        "url": "https://www.giantbomb.com/games/3030-36055/",
+        "year": 2012,
+        "checksum": "5cb19044-87f3-7f8f-fb4f-9e480ca2d84c",
+        "external_game_source": 3
+      },
+      {
+        "id": 213272,
+        "created_at": 1516796897,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "xbox36066acd000-77fe-1000-9115-d8025454087c",
+        "updated_at": 1757018349,
+        "url": "http://marketplace.xbox.com/en-US/Product/Borderlands-2/66acd000-77fe-1000-9115-d8025454087c",
+        "year": 2012,
+        "checksum": "affe706d-3455-8bed-979b-271061256549",
+        "external_game_source": 11
+      },
+      {
+        "id": 2083118,
+        "created_at": 1628776377,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "BRC33X34H2C9",
+        "updated_at": 1757018349,
+        "url": "https://www.microsoft.com/en-us/p/-1-/BRC33X34H2C9",
+        "year": 2012,
+        "checksum": "edc23eda-f830-57e4-19b0-0279dbe11c29",
+        "external_game_source": 11
+      },
+      {
+        "id": 3232866,
+        "created_at": 1792146957,
+        "game": 1011,
+        "name": "Borderlands 2 (PS3) (USK 18)",
+        "uid": "B005J2A28O",
+        "updated_at": 1792177809,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "0f1e4d4c-1066-5992-55fc-d625bebe5826",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3190258,
+        "created_at": 1782446743,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "379880",
+        "updated_at": 1783624683,
+        "url": "https://store.steampowered.com/app/379880/",
+        "year": 2012,
+        "checksum": "3effd694-3f5e-c094-c8c3-a9167752aaa4",
+        "external_game_source": 1
+      },
+      {
+        "id": 2626578,
+        "created_at": 1668452713,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "529b04a9c9094cc4b87e9149c4726fc0",
+        "updated_at": 1757018349,
+        "url": "https://store.epicgames.com/en-US/p/borderlands-2",
+        "year": 2020,
+        "checksum": "d81d87db-9c0a-6d4b-6eda-d8db3fb84432",
+        "external_game_source": 26
+      },
+      {
+        "id": 2118051,
+        "created_at": 1631301997,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "63514ebf-de5b-48b9-bb42-ed15a0e4ce2e",
+        "updated_at": 1757018350,
+        "url": "https://www.epicgames.com/store/p/borderlands-2",
+        "year": 2020,
+        "checksum": "e4e93aa5-a482-b30e-13f7-004d3da256bc",
+        "external_game_source": 26
+      },
+      {
+        "id": 2162565,
+        "created_at": 1635272621,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "66acd000-77fe-1000-9115-d8025454087c",
+        "updated_at": 1757018350,
+        "url": "https://marketplace.xbox.com//en-US/Product/Borderlands-2/66acd000-77fe-1000-9115-d8025454087c",
+        "checksum": "9aa49378-acd2-8af6-60fe-5782b737b965",
+        "external_game_source": 31
+      },
+      {
+        "id": 245088,
+        "created_at": 1519314879,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "32345",
+        "updated_at": 1757018349,
+        "url": "https://www.twitch.tv/directory/game/Borderlands 2",
+        "checksum": "f7deb507-5e9e-f8d4-ec47-7ae29ce71238",
+        "external_game_source": 14
+      },
+      {
+        "id": 13894,
+        "created_at": 1494710882,
+        "game": 1011,
+        "name": "Borderlands 2",
+        "uid": "49520",
+        "updated_at": 1757018349,
+        "url": "https://store.steampowered.com/app/49520",
+        "year": 2012,
+        "checksum": "2efad3b4-8611-1995-907d-de08841c41b0",
+        "external_game_source": 1
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      },
+      {
+        "id": 4,
+        "name": "Split screen"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 10051,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 1011,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "platform": 34,
+        "splitscreen": false,
+        "checksum": "a253da2e-6cf0-9242-060a-423cad9cb74e"
+      },
+      {
+        "id": 730,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 1011,
+        "lancoop": true,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 0,
+        "platform": 12,
+        "splitscreen": true,
+        "checksum": "25ae5832-5df1-eed7-ac4a-37f84efd5357"
+      },
+      {
+        "id": 13608,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 1011,
+        "lancoop": true,
+        "offlinecoop": true,
+        "offlinecoopmax": 2,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 0,
+        "platform": 49,
+        "splitscreen": true,
+        "checksum": "cd93f2bf-b54c-5016-6166-0d0dc31c4cb7"
+      },
+      {
+        "id": 19377,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 1011,
+        "lancoop": true,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "e867d77f-17bc-6050-4dfe-1ee293f7be72"
+      }
+    ],
+    "name": "Borderlands 2",
+    "total_rating_count": 1894
+  },
+  {
+    "id": 75,
+    "external_games": [
+      {
+        "id": 213811,
+        "created_at": 1516797278,
+        "game": 75,
+        "name": "Mass Effect™ 3",
+        "uid": "xbox36066acd000-77fe-1000-9115-d8024541095d",
+        "updated_at": 1758144917,
+        "url": "http://marketplace.xbox.com/en-US/Product/Mass-Effect-3/66acd000-77fe-1000-9115-d8024541095d",
+        "year": 2012,
+        "checksum": "30fa3a90-db7e-70bc-58d8-03adb330bd07",
+        "external_game_source": 11
+      },
+      {
+        "id": 129856,
+        "created_at": 1502465600,
+        "game": 75,
+        "name": "Mass Effect 3",
+        "uid": "29935",
+        "updated_at": 1758144917,
+        "url": "https://www.giantbomb.com/games/3030-29935/",
+        "year": 2012,
+        "checksum": "cdffba98-c038-5687-e4cb-599603b18d21",
+        "external_game_source": 3
+      },
+      {
+        "id": 190162,
+        "created_at": 1492686948,
+        "game": 75,
+        "name": "Mass Effect 3",
+        "uid": "UCy0Md1I-H4agUyNkzZNov3A",
+        "updated_at": 1758144917,
+        "url": "https://gaming.youtube.com/game/UCy0Md1I-H4agUyNkzZNov3A",
+        "checksum": "5ed35bf1-607a-dbd9-fa77-dd27c4a84248",
+        "external_game_source": 10
+      },
+      {
+        "id": 1930686,
+        "created_at": 1598354956,
+        "game": 75,
+        "uid": "B004FYEZMQ",
+        "updated_at": 1758144917,
+        "url": "https://amazon.com/dp/B004FYEZMQ",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "7ac6e2ce-1cbd-4780-8073-b1fde71094b7",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3219954,
+        "created_at": 1791012930,
+        "game": 75,
+        "name": "Mass Effect 3 (PS3)",
+        "uid": "B004FYJFNA",
+        "updated_at": 1791663427,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "1b30358e-3bbe-cd00-4f14-35e8cc918db5",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2161435,
+        "created_at": 1635272260,
+        "game": 75,
+        "name": "Mass Effect 3",
+        "uid": "66acd000-77fe-1000-9115-d8024541095d",
+        "updated_at": 1758144917,
+        "url": "https://marketplace.xbox.com//en-US/Product/Mass-Effect-3/66acd000-77fe-1000-9115-d8024541095d",
+        "checksum": "39d7aaeb-1eaf-3a02-461d-7380d06fef37",
+        "external_game_source": 31
+      },
+      {
+        "id": 2082011,
+        "created_at": 1628775820,
+        "game": 75,
+        "name": "Mass Effect 3",
+        "uid": "C040H652PD98",
+        "updated_at": 1758144917,
+        "url": "https://www.xbox.com/en-us/games/store/mass-effect-3/C040H652PD98",
+        "year": 2012,
+        "checksum": "773e3f77-58d6-3c0b-7b0a-0df87fea317b",
+        "external_game_source": 11
+      },
+      {
+        "id": 2041789,
+        "created_at": 1621673473,
+        "game": 75,
+        "name": "Mass Effect 3 N7 Digital Deluxe Edition (2012)",
+        "uid": "1238020",
+        "updated_at": 1757039470,
+        "url": "https://store.steampowered.com/app/1238020",
+        "year": 2020,
+        "checksum": "54396ba0-cd7f-674d-337f-f10f4e14c4c7",
+        "external_game_source": 1
+      },
+      {
+        "id": 245499,
+        "created_at": 1519314881,
+        "game": 75,
+        "name": "Mass Effect 3",
+        "uid": "26992",
+        "updated_at": 1758144917,
+        "url": "https://www.twitch.tv/directory/game/Mass Effect 3",
+        "checksum": "753ac499-baac-c915-6a2c-67ea509bee93",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 15,
+        "name": "Strategy"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 765,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 75,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 0,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "19846210-977c-ebac-d911-5f36fc3281fa"
+      }
+    ],
+    "name": "Mass Effect 3",
+    "total_rating_count": 1875
+  },
+  {
+    "id": 623,
+    "external_games": [
+      {
+        "id": 189054,
+        "created_at": 1475674328,
+        "game": 623,
+        "name": "Call of Duty 4: Modern Warfare",
+        "uid": "UCBbtnRHsJ6DOdWiyYIJWMiQ",
+        "updated_at": 1757144114,
+        "url": "https://gaming.youtube.com/game/UCBbtnRHsJ6DOdWiyYIJWMiQ",
+        "checksum": "642442fc-98d9-8971-e88d-647e7eb00f47",
+        "external_game_source": 10
+      },
+      {
+        "id": 511740,
+        "created_at": 1524239012,
+        "game": 623,
+        "name": "Call of Duty 4: Modern Warfare",
+        "uid": "25636",
+        "updated_at": 1757144114,
+        "url": "https://www.giantbomb.com/games/3030-25636/",
+        "year": 2007,
+        "checksum": "61597507-90ae-5f28-962e-9efe8dbacfdc",
+        "external_game_source": 3
+      },
+      {
+        "id": 14873,
+        "created_at": 1494735685,
+        "game": 623,
+        "name": "Call of Duty 4: Modern Warfare",
+        "uid": "7940",
+        "updated_at": 1757038692,
+        "url": "https://store.steampowered.com/app/7940",
+        "year": 2007,
+        "checksum": "4723975e-d8a6-b564-6d57-9014c851f8f6",
+        "external_game_source": 1
+      },
+      {
+        "id": 213305,
+        "created_at": 1516796921,
+        "game": 623,
+        "name": "Modern Warfare®",
+        "uid": "xbox36066acd000-77fe-1000-9115-d802415607e6",
+        "updated_at": 1757144114,
+        "url": "http://marketplace.xbox.com/en-US/Product/Modern-Warfare/66acd000-77fe-1000-9115-d802415607e6",
+        "year": 2007,
+        "checksum": "3e6e0749-5d69-b3be-5d80-706aca46da89",
+        "external_game_source": 11
+      },
+      {
+        "id": 223559,
+        "created_at": 1518531298,
+        "game": 623,
+        "name": "Call of Duty® 4: Modern Warfare™",
+        "uid": "403574981",
+        "updated_at": 1757144114,
+        "url": "https://itunes.apple.com/us/app/call-of-duty-4-modern-warfare/id403574981?mt=12&uo=4",
+        "year": 2011,
+        "checksum": "9c18f9ca-16de-7519-9f8c-4c3197ac395e",
+        "external_game_source": 13
+      },
+      {
+        "id": 155075,
+        "created_at": 1502466004,
+        "game": 623,
+        "name": "Call of Duty 4: Modern Warfare",
+        "uid": "2133",
+        "updated_at": 1757144114,
+        "url": "https://www.giantbomb.com/games/3030-2133/",
+        "year": 2007,
+        "checksum": "5405ab6b-e5d1-9e82-2832-71bd61b9f829",
+        "external_game_source": 3
+      },
+      {
+        "id": 2083294,
+        "created_at": 1628776469,
+        "game": 623,
+        "name": "Call of Duty 4: Modern Warfare",
+        "uid": "C1K9426124PR",
+        "updated_at": 1757144114,
+        "url": "https://www.xbox.com/en-us/games/store/call-of-duty-4-modern-warfare/C1K9426124PR",
+        "year": 2007,
+        "checksum": "da0bd5e6-1cec-87ca-d802-1f89938bf7a5",
+        "external_game_source": 11
+      },
+      {
+        "id": 2162689,
+        "created_at": 1635272662,
+        "game": 623,
+        "name": "Modern Warfare",
+        "uid": "66acd000-77fe-1000-9115-d802415607e6",
+        "updated_at": 1757144114,
+        "url": "https://marketplace.xbox.com//en-US/Product/Modern-Warfare/66acd000-77fe-1000-9115-d802415607e6",
+        "checksum": "ec969f64-e9b0-9185-fd42-13c4d5701fcd",
+        "external_game_source": 31
+      },
+      {
+        "id": 3225891,
+        "created_at": 1791561354,
+        "game": 623,
+        "name": "Call Of Duty 4 : Modern Warfare (PS3)",
+        "uid": "B00HQFB1T6",
+        "updated_at": 1791661905,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356
+        ],
+        "checksum": "e57e0962-9195-19fe-e4bc-9a86b59c8195",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 246428,
+        "created_at": 1519314885,
+        "game": 623,
+        "name": "Call of Duty 4: Modern Warfare",
+        "uid": "1964",
+        "updated_at": 1757144114,
+        "url": "https://www.twitch.tv/directory/game/Call of Duty 4: Modern Warfare",
+        "checksum": "cadc181c-4169-3e58-603c-ff35680df430",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      },
+      {
+        "id": 4,
+        "name": "Split screen"
+      }
+    ],
+    "genres": [
+      {
+        "id": 5,
+        "name": "Shooter"
+      },
+      {
+        "id": 13,
+        "name": "Simulator"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 17364,
+        "campaigncoop": false,
+        "dropin": true,
+        "game": 623,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 1,
+        "offlinemax": 1,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 32,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "351e3887-ec67-e1a6-df6b-dbd1bad3b5a2"
+      }
+    ],
+    "name": "Call of Duty 4: Modern Warfare",
+    "total_rating_count": 1865
+  },
+  {
+    "id": 17000,
+    "external_games": [
+      {
+        "id": 1937683,
+        "created_at": 1598448312,
+        "game": 17000,
+        "uid": "B004UOWX1Q",
+        "updated_at": 1757006695,
+        "media": 2,
+        "platform": 5,
+        "countries": [
+          276
+        ],
+        "checksum": "b775efd8-a9bd-19f0-ebab-8dc8dc217c75",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1933748,
+        "created_at": 1598362872,
+        "game": 17000,
+        "uid": "B00EY3FC48",
+        "updated_at": 1757006695,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          826
+        ],
+        "checksum": "b2f9c892-6fd7-cce5-bb60-beeeec58dd88",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1931325,
+        "created_at": 1598355365,
+        "game": 17000,
+        "uid": "B07CZHRDG2",
+        "updated_at": 1757006695,
+        "media": 1,
+        "platform": 130,
+        "countries": [
+          392
+        ],
+        "checksum": "1f274887-15e3-d2a9-639b-9897ddd70332",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 189129,
+        "created_at": 1473600788,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "UCdA5b9jfGKAM53cqKn3snuA",
+        "updated_at": 1757006695,
+        "url": "https://gaming.youtube.com/game/UCdA5b9jfGKAM53cqKn3snuA",
+        "checksum": "21955c5d-6e1f-b07c-ce6c-e53188d6d62a",
+        "external_game_source": 10
+      },
+      {
+        "id": 110317,
+        "created_at": 1502464746,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "50899",
+        "updated_at": 1757006695,
+        "url": "https://www.giantbomb.com/games/3030-50899/",
+        "year": 2016,
+        "checksum": "e846f041-b38d-736c-1643-9f7f001bbd77",
+        "external_game_source": 3
+      },
+      {
+        "id": 1933955,
+        "created_at": 1598362906,
+        "game": 17000,
+        "uid": "B07HLZKDDJ",
+        "updated_at": 1757006695,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          826
+        ],
+        "checksum": "6420459f-39c6-147b-5bbf-a76878deba8f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934257,
+        "created_at": 1598362984,
+        "game": 17000,
+        "uid": "B07KJ1FM1Y",
+        "updated_at": 1757006695,
+        "media": 1,
+        "platform": 130,
+        "countries": [
+          276
+        ],
+        "checksum": "f37ec002-10d0-e28c-e4b7-c22322415d4a",
+        "external_game_source": 20,
+        "game_release_format": 1
+      },
+      {
+        "id": 1937499,
+        "created_at": 1598444880,
+        "game": 17000,
+        "uid": "B07KKGWVQ6",
+        "updated_at": 1757006695,
+        "media": 2,
+        "platform": 130,
+        "countries": [
+          826
+        ],
+        "checksum": "a1dee0b1-b3b4-6fe6-f30c-59ff4f8306f0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2072448,
+        "created_at": 1626080524,
+        "game": 17000,
+        "name": "Stardew Valley NSW [",
+        "uid": "B08F8KRRGL",
+        "updated_at": 1757006696,
+        "url": "https://amazon.de/dp/B08F8KRRGL",
+        "media": 2,
+        "platform": 130,
+        "countries": [
+          276
+        ],
+        "checksum": "03da778f-42f2-a113-5844-aae483172394",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2010967,
+        "created_at": 1620637529,
+        "game": 17000,
+        "name": "Stardew Valley (Nintendo Switch)",
+        "uid": "B08F8KRRGL",
+        "updated_at": 1757006696,
+        "url": "https://amazon.fr/dp/B08F8KRRGL",
+        "media": 2,
+        "platform": 130,
+        "countries": [
+          250
+        ],
+        "checksum": "ef1858e0-8073-6e68-f059-b2e271af036f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1941507,
+        "created_at": 1602797302,
+        "game": 17000,
+        "uid": "B08FJQBCXY",
+        "updated_at": 1757006696,
+        "media": 2,
+        "platform": 130,
+        "countries": [
+          250,
+          380
+        ],
+        "checksum": "735b7a1b-d537-fb0d-0c61-9c2bb937df05",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 78112,
+        "created_at": 1500662181,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "1453375253",
+        "updated_at": 1757006696,
+        "url": "https://www.gog.com/en/game/stardew_valley",
+        "year": 2016,
+        "checksum": "9dc25f97-7795-9776-243a-8dfa43ee58cc",
+        "external_game_source": 5
+      },
+      {
+        "id": 1941902,
+        "created_at": 1602797371,
+        "game": 17000,
+        "name": "Fangamer Stardew Valley - Switch",
+        "uid": "B08F8KRRGL",
+        "updated_at": 1791012931,
+        "media": 2,
+        "platform": 130,
+        "countries": [
+          356,
+          826
+        ],
+        "checksum": "cc518c3c-1cfa-7c10-247c-330d9e946b7a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2434725,
+        "created_at": 1650878171,
+        "game": 17000,
+        "name": "Stardew Valley - [PlayStation 4]",
+        "uid": "B08LFSJP1R",
+        "updated_at": 1757006696,
+        "url": "https://amazon.de/dp/B08LFSJP1R",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "393ba288-2764-7d65-3f5a-81c0b0e66b2b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1942829,
+        "created_at": 1603222087,
+        "game": 17000,
+        "uid": "B08FJSQKXD",
+        "updated_at": 1757006696,
+        "media": 2,
+        "platform": 130,
+        "countries": [
+          724
+        ],
+        "checksum": "23269154-cfeb-f246-cbdf-c21005ecac02",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932098,
+        "created_at": 1598356423,
+        "game": 17000,
+        "uid": "B07D1X81VB",
+        "updated_at": 1757006695,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          840
+        ],
+        "checksum": "d40bec07-72de-37fb-3b95-e65a38223f9f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1943112,
+        "created_at": 1603743459,
+        "game": 17000,
+        "uid": "B08LFSJP1R",
+        "updated_at": 1757006695,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "2e9eec73-74b5-a7ba-f598-12aa3499aa5a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2446512,
+        "created_at": 1654632697,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "com.chucklefish.stardewvalley",
+        "updated_at": 1757006696,
+        "url": "https://play.google.com/store/apps/details?id=com.chucklefish.stardewvalley",
+        "year": 2019,
+        "checksum": "aaa72cfa-e1bd-c037-5ce0-e2c58e75d135",
+        "external_game_source": 15
+      },
+      {
+        "id": 210932,
+        "created_at": 1516301169,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "C3D891Z6TNQM",
+        "updated_at": 1757006696,
+        "url": "https://www.xbox.com/en-us/games/store/stardew-valley/C3D891Z6TNQM",
+        "year": 2016,
+        "checksum": "514582bf-c942-a50b-18e0-8ba3116d55e4",
+        "external_game_source": 11
+      },
+      {
+        "id": 2179418,
+        "created_at": 1639600873,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "9MWR1NC6VQ6L",
+        "updated_at": 1757006696,
+        "url": "https://www.microsoft.com/en-us/p/-1-/9MWR1NC6VQ6L",
+        "year": 2021,
+        "checksum": "4b69b0f7-7f49-fbb7-f0c8-62131f94beae",
+        "external_game_source": 11
+      },
+      {
+        "id": 2944312,
+        "created_at": 1725434051,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "227229",
+        "updated_at": 1757006695,
+        "url": "https://store.playstation.com/en-us/concept/227229",
+        "checksum": "fb666a00-27b0-b5c9-c50d-f48c46cec2c9",
+        "external_game_source": 36
+      },
+      {
+        "id": 6873,
+        "created_at": 1494555490,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "413150",
+        "updated_at": 1756981037,
+        "url": "https://store.steampowered.com/app/413150",
+        "year": 2016,
+        "checksum": "66f2b8f8-91c5-b4fb-b08a-2ad0500dbe89",
+        "external_game_source": 1
+      },
+      {
+        "id": 245765,
+        "created_at": 1519314882,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "490744",
+        "updated_at": 1757006695,
+        "url": "https://www.twitch.tv/directory/game/Stardew Valley",
+        "checksum": "73d24098-2324-77d4-e90a-790330d07af9",
+        "external_game_source": 14
+      },
+      {
+        "id": 2924226,
+        "created_at": 1718874688,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "amzn1.adg.product.dbb1daf2-e325-4271-a27a-3eba9b54fbfb",
+        "updated_at": 1756980716,
+        "url": "https://play.amazon.com/play?gid=amzn1.adg.product.dbb1daf2-e325-4271-a27a-3eba9b54fbfb&territory=US&r=web&ref=igdb",
+        "year": 2024,
+        "checksum": "39310695-2dc4-44d2-641c-346ba130879e",
+        "external_game_source": 23
+      },
+      {
+        "id": 3142001,
+        "created_at": 1770067689,
+        "game": 17000,
+        "name": "Stardew Valley",
+        "uid": "C3D891Z6TNQM",
+        "updated_at": 1770078514,
+        "url": "https://www.microsoft.com/en-us/p/-1-/C3D891Z6TNQM",
+        "year": 2016,
+        "checksum": "e75b5a43-7a43-025b-4d08-3d2799c5d918",
+        "external_game_source": 54
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 13,
+        "name": "Simulator"
+      },
+      {
+        "id": 15,
+        "name": "Strategy"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      },
+      {
+        "id": 32,
+        "name": "Indie"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 9964,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 17000,
+        "lancoop": true,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "3a9eadd9-7c49-5259-107c-6c6c7182b2f3"
+      },
+      {
+        "id": 9967,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 17000,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "5fe3fc14-1868-9694-a5da-8b9c406a8026"
+      },
+      {
+        "id": 9965,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 17000,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "platform": 130,
+        "splitscreen": false,
+        "checksum": "c3dfbd1e-67a7-b2cd-7b1c-7b0f38d6ff27"
+      },
+      {
+        "id": 9966,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 17000,
+        "lancoop": false,
+        "offlinecoop": false,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "platform": 48,
+        "splitscreen": false,
+        "checksum": "18d7d311-16b4-b0bc-e660-769b5961f680"
+      }
+    ],
+    "name": "Stardew Valley",
+    "total_rating_count": 1856
+  },
+  {
+    "id": 1970,
+    "external_games": [
+      {
+        "id": 1936048,
+        "created_at": 1598369373,
+        "game": 1970,
+        "uid": "B01N6TFZBJ",
+        "updated_at": 1757547565,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          826
+        ],
+        "checksum": "e3675ffa-d092-252c-6716-d2e1a8c301d0",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1938077,
+        "created_at": 1598448557,
+        "game": 1970,
+        "uid": "B00CTJCYI6",
+        "updated_at": 1745484208,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "24982059-bb4a-a829-cb0e-b317bef963a6",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936092,
+        "created_at": 1598428073,
+        "game": 1970,
+        "uid": "B07F9GQ7HQ",
+        "updated_at": 1757547565,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          724
+        ],
+        "checksum": "d0533368-ae12-b0aa-a3c8-a3f44c062659",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 119225,
+        "created_at": 1502465411,
+        "game": 1970,
+        "name": "Assassin's Creed IV: Black Flag",
+        "uid": "41518",
+        "updated_at": 1757547565,
+        "url": "https://www.giantbomb.com/games/3030-41518/",
+        "year": 2013,
+        "checksum": "4f8304e2-3a78-f048-9449-b589daad7098",
+        "external_game_source": 3
+      },
+      {
+        "id": 213186,
+        "created_at": 1516796837,
+        "game": 1970,
+        "name": "Assassin’s Creed® IV",
+        "uid": "xbox36066acd000-77fe-1000-9115-d802555308c2",
+        "updated_at": 1757547565,
+        "url": "http://marketplace.xbox.com/en-US/Product/Assassins-Creed-IV/66acd000-77fe-1000-9115-d802555308c2",
+        "year": 2013,
+        "checksum": "fe9bcda2-ae8b-63ce-1455-ae39cbe38b48",
+        "external_game_source": 11
+      },
+      {
+        "id": 2171373,
+        "created_at": 1638886524,
+        "game": 1970,
+        "name": "Assassin's Creed IV Black Flag",
+        "uid": "200089",
+        "updated_at": 1757122404,
+        "url": "https://store.playstation.com/en-us/concept/200089",
+        "checksum": "a6d03cb7-075f-8a1c-c68b-7d56d1576034",
+        "external_game_source": 36
+      },
+      {
+        "id": 1929810,
+        "created_at": 1598354790,
+        "game": 1970,
+        "uid": "B00BMFIXT2",
+        "updated_at": 1757547565,
+        "url": "https://amazon.com/dp/B00BMFIXT2",
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          840
+        ],
+        "checksum": "b3237616-58f9-56c9-077b-579f9857ee26",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1930617,
+        "created_at": 1598354940,
+        "game": 1970,
+        "name": "Assassin's Creed IV Black Flag (PS3)",
+        "uid": "B00BMFIXKQ",
+        "updated_at": 1791012930,
+        "url": "https://amazon.com/dp/B00BMFIXKQ",
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          356,
+          840
+        ],
+        "checksum": "27a435be-994d-9c26-14fe-5b33ece9ab7a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1934288,
+        "created_at": 1598363466,
+        "game": 1970,
+        "uid": "B00FMQNHCK",
+        "updated_at": 1757547565,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "afda5fff-27c6-e4ca-e80e-417fe88830ac",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1936526,
+        "created_at": 1598428202,
+        "game": 1970,
+        "uid": "B07DXRW8QL",
+        "updated_at": 1757547565,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          250
+        ],
+        "checksum": "514f5214-63c0-2bbb-7b22-5fd2197ba333",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1937032,
+        "created_at": 1598428628,
+        "game": 1970,
+        "uid": "B07FB17ZK9",
+        "updated_at": 1757547565,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          380
+        ],
+        "checksum": "d0414ec2-9f72-4b0a-f619-637ff69f5212",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 210298,
+        "created_at": 1516294838,
+        "game": 1970,
+        "name": "Assassin's Creed IV Black Flag",
+        "uid": "BRKMHZX1RCF2",
+        "updated_at": 1757547565,
+        "url": "https://www.xbox.com/en-us/games/store/assassin's-creed-iv-black-flag/BRKMHZX1RCF2",
+        "year": 2013,
+        "checksum": "7b113811-5496-c8ce-2aad-3b3bd165b500",
+        "external_game_source": 11
+      },
+      {
+        "id": 3132535,
+        "created_at": 1767498102,
+        "game": 1970,
+        "name": "Assassin's Creed IV Black Flag",
+        "uid": "BRKMHZX1RCF2",
+        "updated_at": 1767769154,
+        "url": "https://www.microsoft.com/en-us/p/-1-/BRKMHZX1RCF2",
+        "year": 2013,
+        "checksum": "e3d279ca-b627-d15c-a5c2-e37ad9e4972b",
+        "external_game_source": 54
+      },
+      {
+        "id": 2162522,
+        "created_at": 1635272606,
+        "game": 1970,
+        "name": "Assassin’s Creed IV",
+        "uid": "66acd000-77fe-1000-9115-d802555308c2",
+        "updated_at": 1757547566,
+        "url": "https://marketplace.xbox.com//en-US/Product/Assassins-Creed-IV/66acd000-77fe-1000-9115-d802555308c2",
+        "checksum": "b27e12db-366b-caa8-37e7-4cc0ec6a62b9",
+        "external_game_source": 31
+      },
+      {
+        "id": 189074,
+        "created_at": 1470576805,
+        "game": 1970,
+        "name": "Assassin's Creed IV: Black Flag",
+        "uid": "UCbua56PQi_olY3CnLeCszOg",
+        "updated_at": 1757547566,
+        "url": "https://gaming.youtube.com/game/UCbua56PQi_olY3CnLeCszOg",
+        "checksum": "a1e7565c-2063-266b-074e-b406904bce26",
+        "external_game_source": 10
+      },
+      {
+        "id": 1938288,
+        "created_at": 1598448733,
+        "game": 1970,
+        "uid": "B07GJMHNK4",
+        "updated_at": 1757547566,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          276
+        ],
+        "checksum": "08126720-e7ee-4152-7449-19b6531d7c05",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1929352,
+        "created_at": 1598029879,
+        "game": 1970,
+        "name": "Ubisoft Assassin's Creed IV Black Flag - Xbox One",
+        "uid": "B00CX8VYM0",
+        "updated_at": 1792159620,
+        "url": "https://amazon.com/dp/B00CX8VYM0",
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356,
+          840
+        ],
+        "checksum": "81b1f47d-dc30-a2f8-ef6f-6e99a14b4c6b",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1935077,
+        "created_at": 1598363560,
+        "game": 1970,
+        "name": "Assassin's Creed IV: Black Flag (PS4)",
+        "uid": "B00LA5LSR8",
+        "updated_at": 1790767329,
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          380,
+          826,
+          840
+        ],
+        "checksum": "0396b2dc-4a5e-8d15-4327-359cd4211d6f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932973,
+        "created_at": 1598362802,
+        "game": 1970,
+        "uid": "B00BMFIXZG",
+        "updated_at": 1757547566,
+        "media": 2,
+        "platform": 6,
+        "countries": [
+          840
+        ],
+        "checksum": "5eabd2ae-e994-54aa-6652-0aca755f3d87",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1930218,
+        "created_at": 1598354871,
+        "game": 1970,
+        "uid": "B00VUVGMU0",
+        "updated_at": 1757547566,
+        "url": "https://amazon.co.jp/dp/B00VUVGMU0",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          392
+        ],
+        "checksum": "9cba4b51-bdb8-f54f-7752-cb7be3f2b1ad",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1932249,
+        "created_at": 1598356458,
+        "game": 1970,
+        "uid": "B00BMFIXEW",
+        "updated_at": 1757547566,
+        "media": 2,
+        "platform": 41,
+        "countries": [
+          840
+        ],
+        "checksum": "07e9c6cd-2fb9-ed12-f4ce-805aac261632",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1928727,
+        "created_at": 1598029748,
+        "game": 1970,
+        "name": "Assassins Creed IV: Black Flag",
+        "uid": "B00BMFIXOW",
+        "updated_at": 1791012932,
+        "url": "https://amazon.com/dp/B00BMFIXOW",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356,
+          840
+        ],
+        "checksum": "fad4db25-6dbe-a258-92f6-077a2d96dbb2",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3230079,
+        "created_at": 1791894596,
+        "game": 1970,
+        "name": "ASSASSINS CREED 4 BLACK FLAG XBOX ONE",
+        "uid": "B00CXOBVBS",
+        "updated_at": 1791965215,
+        "media": 2,
+        "platform": 49,
+        "countries": [
+          356
+        ],
+        "checksum": "f55ebdc1-963e-11cb-04cf-74e5c0efe205",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 3218891,
+        "created_at": 1790767325,
+        "game": 1970,
+        "name": "Assassin's Creed IV: Black Flag (PS4)",
+        "uid": "B00I2ORWZM",
+        "updated_at": 1790976272,
+        "url": "https://www.amazon.in/dp/B00I2ORWZM",
+        "media": 2,
+        "platform": 48,
+        "countries": [
+          356
+        ],
+        "checksum": "1c523838-9184-c3b9-20fd-8ca050a2aea8",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 245326,
+        "created_at": 1519314880,
+        "game": 1970,
+        "name": "Assassin's Creed IV Black Flag",
+        "uid": "118198",
+        "updated_at": 1757547565,
+        "url": "https://www.twitch.tv/directory/game/Assassin%27s%20Creed%20IV%20Black%20Flag",
+        "checksum": "5ef8b79a-af25-538e-37a1-d5ebb48aa48b",
+        "external_game_source": 14
+      },
+      {
+        "id": 3223067,
+        "created_at": 1791458377,
+        "game": 1970,
+        "name": "Assassin's Creed IV: Black Flag (Xbox 360)",
+        "uid": "B00HHGCG70",
+        "updated_at": 1792159620,
+        "media": 2,
+        "platform": 12,
+        "countries": [
+          356
+        ],
+        "checksum": "bef2fd87-ce2b-3ce8-92e1-ca618caa0240",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 12567,
+        "created_at": 1494649044,
+        "game": 1970,
+        "name": "Assassin's Creed IV Black Flag",
+        "uid": "242050",
+        "updated_at": 1756980970,
+        "url": "https://store.steampowered.com/app/242050",
+        "checksum": "78b0d76c-9ff9-a320-a4f4-89d1a08b0056",
+        "external_game_source": 1
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 4782,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 1970,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 4,
+        "onlinemax": 0,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "21828a81-f761-f70d-498f-46a5df559475"
+      },
+      {
+        "id": 7981,
+        "campaigncoop": false,
+        "dropin": false,
+        "game": 1970,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 0,
+        "offlinemax": 0,
+        "onlinecoop": true,
+        "onlinecoopmax": 0,
+        "onlinemax": 8,
+        "platform": 49,
+        "splitscreen": false,
+        "checksum": "8fe70940-bb7e-6732-2b33-b7598681ee85"
+      }
+    ],
+    "name": "Assassin's Creed IV Black Flag",
+    "total_rating_count": 1835
+  },
+  {
+    "id": 2155,
+    "external_games": [
+      {
+        "id": 190095,
+        "created_at": 1469021501,
+        "game": 2155,
+        "name": "Dark Souls",
+        "uid": "UCWsFYDGo-R3lhs9bB6UEc_Q",
+        "updated_at": 1757007121,
+        "url": "https://gaming.youtube.com/game/UCWsFYDGo-R3lhs9bB6UEc_Q",
+        "checksum": "f04d10fe-cd97-ef8e-fee8-b666e48e961a",
+        "external_game_source": 10
+      },
+      {
+        "id": 127316,
+        "created_at": 1502465555,
+        "game": 2155,
+        "name": "Dark Souls",
+        "uid": "32697",
+        "updated_at": 1757007121,
+        "url": "https://www.giantbomb.com/games/3030-32697/",
+        "year": 2011,
+        "checksum": "c0b2e401-3cd9-ab80-eeda-713191fd16df",
+        "external_game_source": 3
+      },
+      {
+        "id": 213382,
+        "created_at": 1516796975,
+        "game": 2155,
+        "name": "Dark Souls™",
+        "uid": "xbox36066acd000-77fe-1000-9115-d8024e4d083a",
+        "updated_at": 1757007122,
+        "url": "http://marketplace.xbox.com/en-US/Product/Dark-Souls/66acd000-77fe-1000-9115-d8024e4d083a",
+        "year": 2011,
+        "checksum": "794c22a1-1887-0652-13cf-0fc2bc0c1234",
+        "external_game_source": 11
+      },
+      {
+        "id": 1932912,
+        "created_at": 1598362796,
+        "game": 2155,
+        "uid": "B0058FWBSQ",
+        "updated_at": 1757007122,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          392
+        ],
+        "checksum": "9e15ccf5-a588-a8b4-4af0-3ed2e89fb12f",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 1935099,
+        "created_at": 1598363563,
+        "game": 2155,
+        "uid": "B004NRN5EO",
+        "updated_at": 1757007122,
+        "media": 2,
+        "platform": 9,
+        "countries": [
+          840
+        ],
+        "checksum": "7cd99ad0-9c6e-338c-9f86-8939c8a1784a",
+        "external_game_source": 20,
+        "game_release_format": 2
+      },
+      {
+        "id": 2162748,
+        "created_at": 1635272682,
+        "game": 2155,
+        "name": "Dark Souls",
+        "uid": "66acd000-77fe-1000-9115-d8024e4d083a",
+        "updated_at": 1757007122,
+        "url": "https://marketplace.xbox.com//en-US/Product/Dark-Souls/66acd000-77fe-1000-9115-d8024e4d083a",
+        "checksum": "2db081a3-6427-fcf5-2498-9365bbdc8914",
+        "external_game_source": 31
+      },
+      {
+        "id": 245163,
+        "created_at": 1519314879,
+        "game": 2155,
+        "name": "Dark Souls",
+        "uid": "29433",
+        "updated_at": 1757007121,
+        "url": "https://www.twitch.tv/directory/game/Dark Souls",
+        "checksum": "a9ea2bc9-f9b2-9a12-1ac9-d48c1f02ed01",
+        "external_game_source": 14
+      }
+    ],
+    "game_modes": [
+      {
+        "id": 1,
+        "name": "Single player"
+      },
+      {
+        "id": 2,
+        "name": "Multiplayer"
+      },
+      {
+        "id": 3,
+        "name": "Co-operative"
+      }
+    ],
+    "genres": [
+      {
+        "id": 12,
+        "name": "Role-playing (RPG)"
+      },
+      {
+        "id": 31,
+        "name": "Adventure"
+      }
+    ],
+    "multiplayer_modes": [
+      {
+        "id": 17370,
+        "campaigncoop": true,
+        "dropin": true,
+        "game": 2155,
+        "lancoop": false,
+        "offlinecoop": false,
+        "offlinecoopmax": 1,
+        "offlinemax": 1,
+        "onlinecoop": true,
+        "onlinecoopmax": 3,
+        "onlinemax": 3,
+        "platform": 6,
+        "splitscreen": false,
+        "checksum": "b3be9bc7-067c-8c8a-24c3-435f043c7ea4"
+      }
+    ],
+    "name": "Dark Souls",
+    "total_rating_count": 1752
+  }
+]

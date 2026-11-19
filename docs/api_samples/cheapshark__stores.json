@@ -1,0 +1,52 @@
+[
+  {
+    "storeID": "1",
+    "storeName": "Steam",
+    "isActive": 1,
+    "images": {
+      "banner": "/img/stores/banners/0.png",
+      "logo": "/img/stores/logos/0.png",
+      "icon": "/img/stores/icons/0.png"
+    }
+  },
+  {
+    "storeID": "2",
+    "storeName": "GamersGate",
+    "isActive": 1,
+    "images": {
+      "banner": "/img/stores/banners/1.png",
+      "logo": "/img/stores/logos/1.png",
+      "icon": "/img/stores/icons/1.png"
+    }
+  },
+  {
+    "storeID": "3",
+    "storeName": "GreenManGaming",
+    "isActive": 1,
+    "images": {
+      "banner": "/img/stores/banners/2.png",
+      "logo": "/img/stores/logos/2.png",
+      "icon": "/img/stores/icons/2.png"
+    }
+  },
+  {
+    "storeID": "4",
+    "storeName": "Amazon",
+    "isActive": 0,
+    "images": {
+      "banner": "/img/stores/banners/3.png",
+      "logo": "/img/stores/logos/3.png",
+      "icon": "/img/stores/icons/3.png"
+    }
+  },
+  {
+    "storeID": "5",
+    "storeName": "GameStop",
+    "isActive": 0,
+    "images": {
+      "banner": "/img/stores/banners/4.png",
+      "logo": "/img/stores/logos/4.png",
+      "icon": "/img/stores/icons/4.png"
+    }
+  }
+]

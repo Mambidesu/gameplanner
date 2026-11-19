@@ -1,0 +1,62 @@
+{
+  "info": {
+    "title": "Deep Rock Galactic",
+    "steamAppID": "548430",
+    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/1a881a724266fff7af201e18b1af3d2f4d6f4290/capsule_231x87.jpg?t=1794917410"
+  },
+  "cheapestPriceEver": {
+    "price": "8.10",
+    "date": 1790879618
+  },
+  "deals": [
+    {
+      "storeID": "27",
+      "dealID": "1ebDdVANcs6Ne6ooruCGqReGBfPQBv4dhFZPXx5A65Y%3D",
+      "price": "28.49",
+      "retailPrice": "29.99",
+      "savings": "5.001667"
+    },
+    {
+      "storeID": "21",
+      "dealID": "48igvan6cc2l8r09YSkmyuGeKsdOdj7oLcU3g1p%2F1Xw%3D",
+      "price": "28.79",
+      "retailPrice": "29.99",
+      "savings": "4.001334"
+    },
+    {
+      "storeID": "23",
+      "dealID": "G5QB2JfTuWUle4pLmZ7PHDH3nBZxzIQGOY7Ea%2BwUNsc%3D",
+      "price": "29.94",
+      "retailPrice": "29.99",
+      "savings": "0.166722"
+    },
+    {
+      "storeID": "1",
+      "dealID": "sRHpXYhMqfgVwI014hmgBexK6GLJy8msdCHuIki6NZk%3D",
+      "price": "29.99",
+      "retailPrice": "29.99",
+      "savings": "0.000000"
+    },
+    {
+      "storeID": "11",
+      "dealID": "PTTTTra%2B399FDz0BSzxmO8ilzBbfa7%2Fp4N0f%2FMaQj9g%3D",
+      "price": "29.99",
+      "retailPrice": "29.99",
+      "savings": "0.000000"
+    },
+    {
+      "storeID": "3",
+      "dealID": "KWGTVI6MWEyJhvus%2FQlEPBhyNho4J6N4sNN2D1q%2Fkl4%3D",
+      "price": "29.99",
+      "retailPrice": "29.99",
+      "savings": "0.000000"
+    },
+    {
+      "storeID": "15",
+      "dealID": "Y4quzanMXuckjzlQw1vYEIaE%2FfmGYIjvPzer9%2FJOpoM%3D",
+      "price": "29.99",
+      "retailPrice": "29.99",
+      "savings": "0.000000"
+    }
+  ]
+}
