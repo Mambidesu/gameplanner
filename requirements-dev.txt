@@ -1,0 +1,3 @@
+# 개발·테스트용 (pytest)
+-r requirements.txt
+pytest==9.2.0

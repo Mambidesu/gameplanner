@@ -1,0 +1,1040 @@
+{
+  "session_id": "s_aa1cf8c08581",
+  "runs": [
+    {
+      "run_id": "r_88b0e61fa3b3",
+      "started_at": "2026-11-19T14:55:19.984+09:00",
+      "status": "ok",
+      "replan_count": 0,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-11-19T14:55:19.984+09:00",
+          "type": "run_started",
+          "node": null,
+          "payload": {
+            "user_message": "나 포함 3명이서 오늘 저녁 8시부터 2시간 PC로 게임하려고 해. 총예산 10만 원 이내, 협동 위주로."
+          }
+        },
+        {
+          "seq": 2,
+          "ts": "2026-11-19T14:55:21.067+09:00",
+          "type": "node_entered",
+          "node": "analyze",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 3,
+          "ts": "2026-11-19T14:55:24.168+09:00",
+          "type": "llm_decision",
+          "node": "analyze",
+          "payload": {
+            "kind": "intent",
+            "decision": "plan_create",
+            "reason": "사용자가 PC 게임 협동 위주 추천 계획을 요청했기 때문",
+            "is_followup": false,
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 3095,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 4,
+          "ts": "2026-11-19T14:55:24.174+09:00",
+          "type": "conditions_extracted",
+          "node": "analyze",
+          "payload": {
+            "conditions": {
+              "play_date": "2026-11-19",
+              "start_time": "20:00",
+              "duration_minutes": 120,
+              "platform": "pc",
+              "game_mode": "coop",
+              "mode_strict": false,
+              "party_basis": "total",
+              "party_size": 3,
+              "budget_basis": "total",
+              "budget_krw": 100000,
+              "end_time": "22:00",
+              "genres": [],
+              "genre_strict": false
+            },
+            "dropped_fields": [],
+            "defaults_applied": [],
+            "changed_fields": []
+          }
+        },
+        {
+          "seq": 5,
+          "ts": "2026-11-19T14:55:24.177+09:00",
+          "type": "node_exited",
+          "node": "analyze",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 3104,
+            "summary": {
+              "intent": "plan_create",
+              "route": "plan"
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "ts": "2026-11-19T14:55:24.180+09:00",
+          "type": "node_entered",
+          "node": "plan",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 7,
+          "ts": "2026-11-19T14:55:25.196+09:00",
+          "type": "llm_decision",
+          "node": "plan",
+          "payload": {
+            "kind": "plan",
+            "decision": [
+              "search_games"
+            ],
+            "reason": "search_games: 3명이서 협동 모드로 할 수 있는 PC 게임 후보를 찾기 위해서.",
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 1012,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 8,
+          "ts": "2026-11-19T14:55:25.200+09:00",
+          "type": "plan_created",
+          "node": "plan",
+          "payload": {
+            "round": 0,
+            "source": "llm+rule",
+            "repairs": [
+              "필수 Tool 추가: get_game_details",
+              "필수 Tool 추가: get_deal_info"
+            ],
+            "steps": [
+              {
+                "step_id": "s1",
+                "tool": "search_games",
+                "phase": "collect",
+                "args": {
+                  "min_players": 3,
+                  "game_mode": "coop",
+                  "platform": "pc",
+                  "genres": [],
+                  "limit": 10,
+                  "offset": 0
+                },
+                "fixed_args": [
+                  "min_players",
+                  "platform"
+                ],
+                "input_from": null,
+                "reason": "3명이서 협동 모드로 할 수 있는 PC 게임 후보를 찾기 위해서."
+              },
+              {
+                "step_id": "s2",
+                "tool": "get_game_details",
+                "phase": "collect",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
+                "reason": "예산 비교에 필요한 원화 가격 확인"
+              },
+              {
+                "step_id": "s3",
+                "tool": "get_deal_info",
+                "phase": "enrich",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "judge.passed[:3].steam_appid",
+                "reason": "추천 게임에 할인가·역대 최저가·구매 링크 제시"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 9,
+          "ts": "2026-11-19T14:55:25.204+09:00",
+          "type": "node_exited",
+          "node": "plan",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 1019,
+            "summary": {
+              "round": 0,
+              "source": "llm+rule",
+              "tools": [
+                "search_games",
+                "get_game_details",
+                "get_deal_info"
+              ]
+            }
+          }
+        },
+        {
+          "seq": 10,
+          "ts": "2026-11-19T14:55:25.204+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 11,
+          "ts": "2026-11-19T14:55:25.220+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "args": {
+              "min_players": 3,
+              "game_mode": "coop",
+              "platform": "pc",
+              "genres": [],
+              "limit": 10,
+              "offset": 0
+            },
+            "phase": "collect",
+            "round": 0
+          }
+        },
+        {
+          "seq": 12,
+          "ts": "2026-11-19T14:55:26.265+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "ok": true,
+            "error_code": null,
+            "item_status_counts": {
+              "NO_PLAYER_INFO": 2,
+              "OK": 7,
+              "NO_STEAM_ID": 1
+            },
+            "estimated": true,
+            "elapsed_ms": 1042,
+            "notes": [
+              "PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: Elden Ring"
+            ],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 13,
+          "ts": "2026-11-19T14:55:26.270+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "args": {
+              "steam_appids": [
+                1174180,
+                1245620,
+                379880,
+                1238020,
+                7940,
+                413150,
+                242050
+              ]
+            },
+            "phase": "collect",
+            "round": 0
+          }
+        },
+        {
+          "seq": 14,
+          "ts": "2026-11-19T14:55:27.238+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "ok": true,
+            "error_code": null,
+            "item_status_counts": {
+              "OK": 7
+            },
+            "estimated": false,
+            "elapsed_ms": 975,
+            "notes": [],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 15,
+          "ts": "2026-11-19T14:55:27.253+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 2035,
+            "summary": {
+              "candidates": 10,
+              "details": 7,
+              "fatal": null,
+              "search_status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 16,
+          "ts": "2026-11-19T14:55:27.253+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 17,
+          "ts": "2026-11-19T14:55:27.253+09:00",
+          "type": "judgement_made",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "candidates": 10,
+            "passed": 4,
+            "excluded_by_reason": {
+              "NO_PLAYER_INFO": 2,
+              "OVER_BUDGET": 3,
+              "NO_STEAM_ID": 1
+            },
+            "reverse_criteria": [
+              "1인 33,333원 이하인 게임이면 3명이 예산 안에서 할 수 있어요"
+            ],
+            "decision": "enrich"
+          }
+        },
+        {
+          "seq": 18,
+          "ts": "2026-11-19T14:55:27.264+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 3,
+            "summary": {
+              "decision": "enrich",
+              "passed": 4
+            }
+          }
+        },
+        {
+          "seq": 19,
+          "ts": "2026-11-19T14:55:27.269+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 20,
+          "ts": "2026-11-19T14:55:27.272+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s3",
+            "tool": "get_deal_info",
+            "args": {
+              "steam_appids": [
+                379880,
+                1238020,
+                7940
+              ]
+            },
+            "phase": "enrich",
+            "round": 0
+          }
+        },
+        {
+          "seq": 21,
+          "ts": "2026-11-19T14:55:28.491+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s3",
+            "tool": "get_deal_info",
+            "ok": true,
+            "error_code": null,
+            "item_status_counts": {
+              "NO_DEAL": 1,
+              "OK": 2
+            },
+            "estimated": false,
+            "elapsed_ms": 1216,
+            "notes": [
+              "가격은 USD 기준 참고 정보이며 예산 판단에는 쓰지 않습니다."
+            ],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 22,
+          "ts": "2026-11-19T14:55:28.498+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 1226,
+            "summary": {
+              "candidates": 10,
+              "details": 7,
+              "fatal": null,
+              "search_status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 23,
+          "ts": "2026-11-19T14:55:28.502+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 24,
+          "ts": "2026-11-19T14:55:28.504+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 0,
+            "summary": {
+              "decision": "respond",
+              "passed": 0
+            }
+          }
+        },
+        {
+          "seq": 25,
+          "ts": "2026-11-19T14:55:28.507+09:00",
+          "type": "node_entered",
+          "node": "respond",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 26,
+          "ts": "2026-11-19T14:55:29.872+09:00",
+          "type": "llm_decision",
+          "node": "respond",
+          "payload": {
+            "kind": "summary",
+            "decision": "llm",
+            "reason": "응답 구조로 문장 생성",
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 1368,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 27,
+          "ts": "2026-11-19T14:55:29.888+09:00",
+          "type": "node_exited",
+          "node": "respond",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 1376,
+            "summary": {
+              "kind": "recommendation",
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 28,
+          "ts": "2026-11-19T14:55:29.895+09:00",
+          "type": "run_finished",
+          "node": null,
+          "payload": {
+            "status": "ok",
+            "reply_kind": "recommendation",
+            "elapsed_ms": 9912,
+            "llm_calls": 3,
+            "tool_calls": 3,
+            "cache_hits": 0,
+            "replan_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "r_48e6757d950e",
+      "started_at": "2026-11-19T14:55:29.904+09:00",
+      "status": "ok",
+      "replan_count": 0,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-11-19T14:55:29.904+09:00",
+          "type": "run_started",
+          "node": null,
+          "payload": {
+            "user_message": "같은 조건에서 예산만 6만 원으로."
+          }
+        },
+        {
+          "seq": 2,
+          "ts": "2026-11-19T14:55:29.905+09:00",
+          "type": "node_entered",
+          "node": "analyze",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 3,
+          "ts": "2026-11-19T14:55:32.051+09:00",
+          "type": "llm_decision",
+          "node": "analyze",
+          "payload": {
+            "kind": "intent",
+            "decision": "plan_create",
+            "reason": "사용자가 직전 조건에서 예산만 변경하여 게임 추천을 요청했기 때문입니다.",
+            "is_followup": true,
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 2138,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 4,
+          "ts": "2026-11-19T14:55:32.054+09:00",
+          "type": "conditions_extracted",
+          "node": "analyze",
+          "payload": {
+            "conditions": {
+              "play_date": "2026-11-19",
+              "start_time": "20:00",
+              "end_time": "22:00",
+              "duration_minutes": 120,
+              "party_size": 3,
+              "party_basis": "total",
+              "budget_krw": 60000,
+              "budget_basis": "total",
+              "game_mode": "coop",
+              "mode_strict": false,
+              "genres": [],
+              "genre_strict": false,
+              "platform": "pc"
+            },
+            "dropped_fields": [],
+            "defaults_applied": [],
+            "changed_fields": [
+              "budget_krw"
+            ]
+          }
+        },
+        {
+          "seq": 5,
+          "ts": "2026-11-19T14:55:32.054+09:00",
+          "type": "node_exited",
+          "node": "analyze",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 2149,
+            "summary": {
+              "intent": "plan_create",
+              "route": "plan"
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "ts": "2026-11-19T14:55:32.054+09:00",
+          "type": "node_entered",
+          "node": "plan",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 7,
+          "ts": "2026-11-19T14:55:33.488+09:00",
+          "type": "llm_decision",
+          "node": "plan",
+          "payload": {
+            "kind": "plan",
+            "decision": [
+              "search_games",
+              "get_game_details"
+            ],
+            "reason": "search_games: 3명이 협동 모드로 플레이할 수 있는 PC 게임 후보를 찾기 위해서. 장르 제한이 없고, 예산 조건은 이후 가격 확인 단계에서 처리한다.; get_game_details: 검색된 후보 게임들의 현재 한국 원화 가격과 할인율 정보를 확인하여 예산 6만 원 내에 가능한지 판단하기 위해서.",
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 1435,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 8,
+          "ts": "2026-11-19T14:55:33.512+09:00",
+          "type": "plan_created",
+          "node": "plan",
+          "payload": {
+            "round": 0,
+            "source": "llm+rule",
+            "repairs": [
+              "필수 Tool 추가: get_deal_info"
+            ],
+            "steps": [
+              {
+                "step_id": "s1",
+                "tool": "search_games",
+                "phase": "collect",
+                "args": {
+                  "min_players": 3,
+                  "game_mode": "coop",
+                  "platform": "pc",
+                  "genres": [],
+                  "limit": 10,
+                  "offset": 0
+                },
+                "fixed_args": [
+                  "min_players",
+                  "platform"
+                ],
+                "input_from": null,
+                "reason": "3명이 협동 모드로 플레이할 수 있는 PC 게임 후보를 찾기 위해서. 장르 제한이 없고, 예산 조건은 이후 가격 확인 단계에서 처리한다."
+              },
+              {
+                "step_id": "s2",
+                "tool": "get_game_details",
+                "phase": "collect",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
+                "reason": "검색된 후보 게임들의 현재 한국 원화 가격과 할인율 정보를 확인하여 예산 6만 원 내에 가능한지 판단하기 위해서."
+              },
+              {
+                "step_id": "s3",
+                "tool": "get_deal_info",
+                "phase": "enrich",
+                "args": {},
+                "fixed_args": [],
+                "input_from": "judge.passed[:3].steam_appid",
+                "reason": "추천 게임에 할인가·역대 최저가·구매 링크 제시"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 9,
+          "ts": "2026-11-19T14:55:33.516+09:00",
+          "type": "node_exited",
+          "node": "plan",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 1449,
+            "summary": {
+              "round": 0,
+              "source": "llm+rule",
+              "tools": [
+                "search_games",
+                "get_game_details",
+                "get_deal_info"
+              ]
+            }
+          }
+        },
+        {
+          "seq": 10,
+          "ts": "2026-11-19T14:55:33.521+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 11,
+          "ts": "2026-11-19T14:55:33.525+09:00",
+          "type": "tool_cache_hit",
+          "node": "execute",
+          "payload": {
+            "step_id": "s1",
+            "tool": "search_games",
+            "keys": [
+              "{\"game_mode\": \"coop\", \"genres\": [], \"limit\": 10, \"min_players\": 3, \"offset\": 0, \"platform\": \"pc\"}"
+            ]
+          }
+        },
+        {
+          "seq": 12,
+          "ts": "2026-11-19T14:55:33.527+09:00",
+          "type": "tool_cache_hit",
+          "node": "execute",
+          "payload": {
+            "step_id": "s2",
+            "tool": "get_game_details",
+            "keys": [
+              1174180,
+              1245620,
+              379880,
+              1238020,
+              7940,
+              413150,
+              242050
+            ]
+          }
+        },
+        {
+          "seq": 13,
+          "ts": "2026-11-19T14:55:33.530+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 6,
+            "summary": {
+              "candidates": 10,
+              "details": 7,
+              "fatal": null,
+              "search_status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 14,
+          "ts": "2026-11-19T14:55:33.535+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 15,
+          "ts": "2026-11-19T14:55:33.537+09:00",
+          "type": "judgement_made",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "candidates": 10,
+            "passed": 2,
+            "excluded_by_reason": {
+              "NO_PLAYER_INFO": 2,
+              "OVER_BUDGET": 5,
+              "NO_STEAM_ID": 1
+            },
+            "reverse_criteria": [
+              "1인 20,000원 이하인 게임이면 3명이 예산 안에서 할 수 있어요"
+            ],
+            "decision": "enrich"
+          }
+        },
+        {
+          "seq": 16,
+          "ts": "2026-11-19T14:55:33.537+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 3,
+            "summary": {
+              "decision": "enrich",
+              "passed": 2
+            }
+          }
+        },
+        {
+          "seq": 17,
+          "ts": "2026-11-19T14:55:33.537+09:00",
+          "type": "node_entered",
+          "node": "execute",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 18,
+          "ts": "2026-11-19T14:55:33.537+09:00",
+          "type": "tool_cache_hit",
+          "node": "execute",
+          "payload": {
+            "step_id": "s3",
+            "tool": "get_deal_info",
+            "keys": [
+              7940
+            ]
+          }
+        },
+        {
+          "seq": 19,
+          "ts": "2026-11-19T14:55:33.537+09:00",
+          "type": "tool_called",
+          "node": "execute",
+          "payload": {
+            "step_id": "s3",
+            "tool": "get_deal_info",
+            "args": {
+              "steam_appids": [
+                413150
+              ]
+            },
+            "phase": "enrich",
+            "round": 0
+          }
+        },
+        {
+          "seq": 20,
+          "ts": "2026-11-19T14:55:34.304+09:00",
+          "type": "tool_returned",
+          "node": "execute",
+          "payload": {
+            "step_id": "s3",
+            "tool": "get_deal_info",
+            "ok": true,
+            "error_code": null,
+            "item_status_counts": {
+              "OK": 1
+            },
+            "estimated": false,
+            "elapsed_ms": 748,
+            "notes": [
+              "가격은 USD 기준 참고 정보이며 예산 판단에는 쓰지 않습니다."
+            ],
+            "defaults_applied": []
+          }
+        },
+        {
+          "seq": 21,
+          "ts": "2026-11-19T14:55:34.305+09:00",
+          "type": "node_exited",
+          "node": "execute",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 760,
+            "summary": {
+              "candidates": 10,
+              "details": 7,
+              "fatal": null,
+              "search_status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 22,
+          "ts": "2026-11-19T14:55:34.305+09:00",
+          "type": "node_entered",
+          "node": "judge",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 23,
+          "ts": "2026-11-19T14:55:34.305+09:00",
+          "type": "node_exited",
+          "node": "judge",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 0,
+            "summary": {
+              "decision": "respond",
+              "passed": 0
+            }
+          }
+        },
+        {
+          "seq": 24,
+          "ts": "2026-11-19T14:55:34.321+09:00",
+          "type": "node_entered",
+          "node": "respond",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 25,
+          "ts": "2026-11-19T14:55:36.459+09:00",
+          "type": "llm_decision",
+          "node": "respond",
+          "payload": {
+            "kind": "summary",
+            "decision": "llm",
+            "reason": "응답 구조로 문장 생성",
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 2135,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 26,
+          "ts": "2026-11-19T14:55:36.459+09:00",
+          "type": "node_exited",
+          "node": "respond",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 2140,
+            "summary": {
+              "kind": "recommendation",
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 27,
+          "ts": "2026-11-19T14:55:36.471+09:00",
+          "type": "run_finished",
+          "node": null,
+          "payload": {
+            "status": "ok",
+            "reply_kind": "recommendation",
+            "elapsed_ms": 6567,
+            "llm_calls": 3,
+            "tool_calls": 1,
+            "cache_hits": 9,
+            "replan_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "r_55c18c909c2d",
+      "started_at": "2026-11-19T14:55:36.478+09:00",
+      "status": "ok",
+      "replan_count": 0,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-11-19T14:55:36.478+09:00",
+          "type": "run_started",
+          "node": null,
+          "payload": {
+            "user_message": "1번으로 저장해 줘"
+          }
+        },
+        {
+          "seq": 2,
+          "ts": "2026-11-19T14:55:36.482+09:00",
+          "type": "node_entered",
+          "node": "analyze",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 3,
+          "ts": "2026-11-19T14:55:38.789+09:00",
+          "type": "llm_decision",
+          "node": "analyze",
+          "payload": {
+            "kind": "intent",
+            "decision": "plan_confirm",
+            "reason": "사용자가 직전 추천 중 1번 게임을 계획으로 저장하길 원함을 표현함",
+            "is_followup": false,
+            "model": "gpt-4.1-mini",
+            "elapsed_ms": 2305,
+            "fallback": false
+          }
+        },
+        {
+          "seq": 4,
+          "ts": "2026-11-19T14:55:38.789+09:00",
+          "type": "conditions_extracted",
+          "node": "analyze",
+          "payload": {
+            "conditions": {
+              "play_date": "2026-11-19",
+              "start_time": "20:00",
+              "end_time": "22:00",
+              "duration_minutes": 120,
+              "party_size": 3,
+              "party_basis": "total",
+              "budget_krw": 60000,
+              "budget_basis": "total",
+              "game_mode": "coop",
+              "mode_strict": false,
+              "genres": [],
+              "genre_strict": false,
+              "platform": "pc",
+              "selection_rank": 1
+            },
+            "dropped_fields": [],
+            "defaults_applied": [],
+            "changed_fields": [
+              "selection_rank"
+            ]
+          }
+        },
+        {
+          "seq": 5,
+          "ts": "2026-11-19T14:55:38.789+09:00",
+          "type": "node_exited",
+          "node": "analyze",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 2318,
+            "summary": {
+              "intent": "plan_confirm",
+              "route": "respond"
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "ts": "2026-11-19T14:55:38.804+09:00",
+          "type": "node_entered",
+          "node": "respond",
+          "payload": {
+            "round": 0
+          }
+        },
+        {
+          "seq": 7,
+          "ts": "2026-11-19T14:55:38.804+09:00",
+          "type": "plan_saved",
+          "node": "respond",
+          "payload": {
+            "plan_id": 1,
+            "overlaps": []
+          }
+        },
+        {
+          "seq": 8,
+          "ts": "2026-11-19T14:55:38.804+09:00",
+          "type": "node_exited",
+          "node": "respond",
+          "payload": {
+            "round": 0,
+            "elapsed_ms": 7,
+            "summary": {
+              "kind": "plan_saved",
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "ts": "2026-11-19T14:55:38.825+09:00",
+          "type": "run_finished",
+          "node": null,
+          "payload": {
+            "status": "ok",
+            "reply_kind": "plan_saved",
+            "elapsed_ms": 2347,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "cache_hits": 0,
+            "replan_count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

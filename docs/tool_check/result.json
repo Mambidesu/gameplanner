@@ -1,0 +1,998 @@
+{
+  "checked_at": "2026-11-19T14:19:34+09:00",
+  "checks": [
+    {
+      "no": "4.1-1",
+      "item": "등록한 Tool의 이름·설명·입력 스키마가 Tool 정의서와 일치",
+      "passed": true,
+      "evidence": "search_games(IGDB, F3002) 입력=['exclude_ids', 'game_mode', 'genres', 'limit', 'min_players', 'name', 'offset', 'platform'] / get_game_details(Steam Store, F3003) 입력=['steam_appids'] / get_deal_info(CheapShark, F3004) 입력=['steam_appids']"
+    },
+    {
+      "no": "4.1-2a",
+      "item": "search_games 정상 호출",
+      "passed": true,
+      "evidence": "ok=True, 항목 10개, 1468ms"
+    },
+    {
+      "no": "4.1-2b",
+      "item": "search_games 잘못된 입력 → INVALID_INPUT",
+      "passed": true,
+      "evidence": "ok=False, code=INVALID_INPUT, message=입력값이 올바르지 않습니다. min_players: Input should be greater than or equal to 1"
+    },
+    {
+      "no": "4.1-2c",
+      "item": "search_games API 키 없음 → MISSING_API_KEY",
+      "passed": true,
+      "evidence": "code=MISSING_API_KEY, retryable=False, message=IGDB 키가 설정되지 않았습니다: IGDB_CLIENT_ID, IGDB_CLIENT_SECRET"
+    },
+    {
+      "no": "4.1-2d",
+      "item": "get_game_details 정상 호출 (유료·무료)",
+      "passed": true,
+      "evidence": "Deep Rock Galactic 32000원, Counter-Strike 2 0원"
+    },
+    {
+      "no": "4.1-2e",
+      "item": "get_game_details 잘못된 입력 → INVALID_INPUT",
+      "passed": true,
+      "evidence": "code=INVALID_INPUT, message=입력값이 올바르지 않습니다. steam_appids: List should have at least 1 item after validation, not 0"
+    },
+    {
+      "no": "4.1-2f",
+      "item": "get_deal_info 정상 호출",
+      "passed": true,
+      "evidence": "{\"title\": \"Deep Rock Galactic\", \"cheapest_now_usd\": 28.49, \"cheapest_store\": \"Gamesplanet\", \"cheapest_ever_usd\": 8.1, \"cheapest_ever_date\": \"2026-10-02\"}"
+    },
+    {
+      "no": "4.1-2g",
+      "item": "get_deal_info 잘못된 입력 → INVALID_INPUT",
+      "passed": true,
+      "evidence": "code=INVALID_INPUT"
+    },
+    {
+      "no": "4.1-2h",
+      "item": "get_deal_info 외부 거절(일반 User-Agent) → UPSTREAM_ERROR",
+      "passed": true,
+      "evidence": "code=UPSTREAM_ERROR, message=CheapShark가 요청을 거절했습니다 (HTTP 400)."
+    },
+    {
+      "no": "4.1-3",
+      "item": "후보 Tool에 조회 기준을 주지 않으면 기본값 적용",
+      "passed": true,
+      "evidence": "defaults_applied=['game_mode=coop', 'platform=pc'], actual.game_mode=coop"
+    },
+    {
+      "no": "4.1-4",
+      "item": "요청 기준(PC)과 다른 기준(플랫폼 미지정)으로 얻은 값은 추정으로 표시",
+      "passed": true,
+      "evidence": "estimated=True, notes=['PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: Elden Ring']"
+    },
+    {
+      "no": "4.1-5",
+      "item": "search_games의 steam_appid를 get_game_details에 넘겨 조회가 이어짐",
+      "passed": true,
+      "evidence": "입력 [1174180, 1245620, 379880, 1238020, 7940, 413150] → Red Dead Redemption 2:OK, ELDEN RING:OK, Borderlands 2:OK, Mass Effect™ 3 N7 디지털 디럭스 에디션 (2012):OK, Call of Duty® 4: Modern Warfare® (2007):OK, Stardew Valley:OK"
+    },
+    {
+      "no": "4.1-6",
+      "item": "판단 속성이 비면 임의 값 없이 상태만 표시 (NO_PLAYER_INFO, NO_PRICE)",
+      "passed": true,
+      "evidence": "NO_PLAYER_INFO [('Grand Theft Auto V', None), ('Far Cry 3', None)], NO_PRICE {'steam_appid': 1, 'status': 'NO_PRICE', 'status_reason': 'Steam에서 찾을 수 없음'}"
+    },
+    {
+      "no": "4.1-7",
+      "item": "보조 정보 검색 결과가 없을 때 정의한 형식 (ok=true, 항목 NO_DEAL)",
+      "passed": true,
+      "evidence": "{'items': [{'steam_appid': 999999999, 'status': 'NO_DEAL', 'status_reason': 'CheapShark에 등록되지 않은 게임'}]}"
+    },
+    {
+      "no": "4.1-8",
+      "item": "레지스트리 명세(LangChain 형식)를 넘기면 LLM이 알맞은 Tool과 인자를 고름",
+      "passed": true,
+      "evidence": "tool_calls=[('search_games', {'min_players': 3, 'game_mode': 'coop', 'platform': 'pc', 'limit': 10})]"
+    }
+  ],
+  "samples": {
+    "specs": [
+      {
+        "name": "search_games",
+        "category": "external_api",
+        "source": "IGDB",
+        "requirement": "F3002",
+        "description": "할 게임이 정해지지 않아 인원·게임 유형·장르 조건으로 후보 게임을 찾아야 할 때(min_players 사용), 또는 사용자가 특정 게임 이름을 대며 최대 인원·게임 모드를 물을 때(name 사용). 다음 Tool에 넘길 Steam AppID를 준다.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "min_players": {
+              "anyOf": [
+                {
+                  "maximum": 1000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "참여 인원(본인 포함). 조건 검색에서 필수. 최대 인원이 이 값 이상인 후보를 찾는다",
+              "title": "Min Players"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "게임 이름(공식 영어 제목). 이름 검색에서 필수",
+              "title": "Name"
+            },
+            "game_mode": {
+              "default": "coop",
+              "description": "coop: 협동(인원 기준 onlinecoopmax), multiplayer: 멀티플레이(인원 기준 onlinemax)",
+              "enum": [
+                "coop",
+                "multiplayer"
+              ],
+              "title": "Game Mode",
+              "type": "string"
+            },
+            "platform": {
+              "const": "pc",
+              "default": "pc",
+              "description": "PC만 지원",
+              "title": "Platform",
+              "type": "string"
+            },
+            "genres": {
+              "description": "장르 키. 하나라도 맞으면 통과",
+              "items": {
+                "enum": [
+                  "슈팅",
+                  "RPG",
+                  "전략",
+                  "어드벤처",
+                  "시뮬레이션",
+                  "퍼즐",
+                  "플랫포머",
+                  "카드·보드",
+                  "MOBA",
+                  "레이싱",
+                  "스포츠",
+                  "격투",
+                  "인디",
+                  "액션",
+                  "생존",
+                  "공포",
+                  "샌드박스",
+                  "오픈월드",
+                  "파티"
+                ],
+                "type": "string"
+              },
+              "maxItems": 5,
+              "title": "Genres",
+              "type": "array"
+            },
+            "exclude_ids": {
+              "description": "이미 본 후보의 igdb_id (재계획 시)",
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 300,
+              "title": "Exclude Ids",
+              "type": "array"
+            },
+            "limit": {
+              "default": 10,
+              "description": "받을 후보 수",
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "description": "건너뛸 후보 수 (재계획 '다음 페이지 탐색'에서 증가)",
+              "maximum": 500,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          "title": "SearchGamesInput",
+          "type": "object"
+        }
+      },
+      {
+        "name": "get_game_details",
+        "category": "external_api",
+        "source": "Steam Store",
+        "requirement": "F3003",
+        "description": "후보 게임의 현재 한국 원화 가격·무료 여부·할인율로 예산과 비교해야 할 때, 또는 사용자가 특정 게임의 가격을 물을 때. search_games가 준 Steam AppID가 필요하다.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "steam_appids": {
+              "description": "Steam AppID 목록 (search_games 결과의 steam_appid). 최대 10개",
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 10,
+              "minItems": 1,
+              "title": "Steam Appids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "steam_appids"
+          ],
+          "title": "GameDetailsInput",
+          "type": "object"
+        }
+      },
+      {
+        "name": "get_deal_info",
+        "category": "external_api",
+        "source": "CheapShark",
+        "requirement": "F3004",
+        "description": "게임을 추천할 때, 판단을 통과한 최종 추천 후보에 다른 스토어 할인가·역대 최저가·구매 링크를 함께 보여 줘야 할 때. 추천 후보의 Steam AppID가 필요하다.",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "steam_appids": {
+              "description": "판단을 통과한 추천 후보의 Steam AppID. 최대 5개",
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "title": "Steam Appids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "steam_appids"
+          ],
+          "title": "DealInfoInput",
+          "type": "object"
+        }
+      }
+    ],
+    "search_games_ok": {
+      "ok": true,
+      "data": {
+        "items": [
+          {
+            "igdb_id": 1020,
+            "name": "Grand Theft Auto V",
+            "genres": [
+              "Shooter",
+              "Racing",
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": null,
+            "player_basis": "onlinecoopmax",
+            "player_platform": null,
+            "max_coop_players": null,
+            "max_online_players": null,
+            "steam_appid": 271590,
+            "alt_steam_appids": [],
+            "release_year": 2013,
+            "rating": 88.9,
+            "rating_count": 6072,
+            "status": "NO_PLAYER_INFO"
+          },
+          {
+            "igdb_id": 25076,
+            "name": "Red Dead Redemption 2",
+            "genres": [
+              "Shooter",
+              "Role-playing (RPG)",
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": 4,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 4,
+            "max_online_players": null,
+            "steam_appid": 1174180,
+            "alt_steam_appids": [],
+            "release_year": 2018,
+            "rating": 93.7,
+            "rating_count": 3957,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 119133,
+            "name": "Elden Ring",
+            "genres": [
+              "Role-playing (RPG)",
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": 3,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "unspecified",
+            "max_coop_players": 3,
+            "max_online_players": 3,
+            "steam_appid": 1245620,
+            "alt_steam_appids": [],
+            "release_year": 2022,
+            "rating": 95.2,
+            "rating_count": 2360,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 529,
+            "name": "Far Cry 3",
+            "genres": [
+              "Shooter",
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": null,
+            "player_basis": "onlinecoopmax",
+            "player_platform": null,
+            "max_coop_players": null,
+            "max_online_players": null,
+            "steam_appid": 220240,
+            "alt_steam_appids": [],
+            "release_year": 2012,
+            "rating": 86.5,
+            "rating_count": 2264,
+            "status": "NO_PLAYER_INFO"
+          },
+          {
+            "igdb_id": 1011,
+            "name": "Borderlands 2",
+            "genres": [
+              "Shooter",
+              "Role-playing (RPG)"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative",
+              "Split screen"
+            ],
+            "max_players": 4,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 4,
+            "max_online_players": 4,
+            "steam_appid": 379880,
+            "alt_steam_appids": [
+              49520
+            ],
+            "release_year": 2012,
+            "rating": 82.2,
+            "rating_count": 1894,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 75,
+            "name": "Mass Effect 3",
+            "genres": [
+              "Shooter",
+              "Role-playing (RPG)",
+              "Strategy",
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": 4,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 4,
+            "max_online_players": null,
+            "steam_appid": 1238020,
+            "alt_steam_appids": [],
+            "release_year": 2012,
+            "rating": 88.0,
+            "rating_count": 1875,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 623,
+            "name": "Call of Duty 4: Modern Warfare",
+            "genres": [
+              "Shooter",
+              "Simulator"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative",
+              "Split screen"
+            ],
+            "max_players": 4,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 4,
+            "max_online_players": 32,
+            "steam_appid": 7940,
+            "alt_steam_appids": [],
+            "release_year": 2007,
+            "rating": 86.1,
+            "rating_count": 1865,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 17000,
+            "name": "Stardew Valley",
+            "genres": [
+              "Role-playing (RPG)",
+              "Simulator",
+              "Strategy",
+              "Adventure",
+              "Indie"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": 4,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 4,
+            "max_online_players": null,
+            "steam_appid": 413150,
+            "alt_steam_appids": [],
+            "release_year": 2016,
+            "rating": 88.3,
+            "rating_count": 1856,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 1970,
+            "name": "Assassin's Creed IV Black Flag",
+            "genres": [
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": 4,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 4,
+            "max_online_players": null,
+            "steam_appid": 242050,
+            "alt_steam_appids": [],
+            "release_year": 2013,
+            "rating": 83.9,
+            "rating_count": 1835,
+            "status": "OK"
+          },
+          {
+            "igdb_id": 2155,
+            "name": "Dark Souls",
+            "genres": [
+              "Role-playing (RPG)",
+              "Adventure"
+            ],
+            "game_modes": [
+              "Single player",
+              "Multiplayer",
+              "Co-operative"
+            ],
+            "max_players": 3,
+            "player_basis": "onlinecoopmax",
+            "player_platform": "pc",
+            "max_coop_players": 3,
+            "max_online_players": 3,
+            "steam_appid": null,
+            "alt_steam_appids": [],
+            "release_year": 2011,
+            "rating": 88.6,
+            "rating_count": 1752,
+            "status": "NO_STEAM_ID"
+          }
+        ],
+        "next_offset": 10
+      },
+      "error": null,
+      "meta": {
+        "source": "IGDB",
+        "elapsed_ms": 1468,
+        "requested": {
+          "min_players": 3
+        },
+        "actual": {
+          "min_players": 3,
+          "name": null,
+          "game_mode": "coop",
+          "platform": "pc",
+          "genres": [],
+          "exclude_ids": [],
+          "limit": 10,
+          "offset": 0,
+          "player_basis": "onlinecoopmax",
+          "player_platform_rule": "PC 항목 우선, 없으면 플랫폼 미지정 항목(추정)"
+        },
+        "defaults_applied": [
+          "game_mode=coop",
+          "platform=pc"
+        ],
+        "estimated": true,
+        "notes": [
+          "PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: Elden Ring"
+        ]
+      }
+    },
+    "search_games_invalid": {
+      "ok": false,
+      "data": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "입력값이 올바르지 않습니다. min_players: Input should be greater than or equal to 1",
+        "retryable": true,
+        "details": null
+      },
+      "meta": {
+        "source": "IGDB",
+        "elapsed_ms": 0,
+        "requested": {
+          "min_players": 0
+        },
+        "actual": {},
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "search_games_missing_key": {
+      "ok": false,
+      "data": null,
+      "error": {
+        "code": "MISSING_API_KEY",
+        "message": "IGDB 키가 설정되지 않았습니다: IGDB_CLIENT_ID, IGDB_CLIENT_SECRET",
+        "retryable": false,
+        "details": {
+          "missing": [
+            "IGDB_CLIENT_ID",
+            "IGDB_CLIENT_SECRET"
+          ]
+        }
+      },
+      "meta": {
+        "source": "IGDB",
+        "elapsed_ms": 0,
+        "requested": {
+          "min_players": 3
+        },
+        "actual": {
+          "min_players": 3,
+          "name": null,
+          "game_mode": "coop",
+          "platform": "pc",
+          "genres": [],
+          "exclude_ids": [],
+          "limit": 10,
+          "offset": 0
+        },
+        "defaults_applied": [
+          "game_mode=coop",
+          "platform=pc"
+        ],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "get_game_details_ok": {
+      "ok": true,
+      "data": {
+        "items": [
+          {
+            "steam_appid": 548430,
+            "name": "Deep Rock Galactic",
+            "genres": [
+              "액션"
+            ],
+            "required_age": 0,
+            "has_online_coop": true,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/37b58a6c4816ee60b0ca97cb6724d6e904c58c41/header.jpg?t=1794917410",
+            "store_url": "https://store.steampowered.com/app/548430",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 32000,
+            "final_krw": 32000,
+            "discount_pct": 0,
+            "status": "OK"
+          },
+          {
+            "steam_appid": 730,
+            "name": "Counter-Strike 2",
+            "genres": [
+              "액션",
+              "무료 플레이"
+            ],
+            "required_age": 0,
+            "has_online_coop": false,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
+            "store_url": "https://store.steampowered.com/app/730",
+            "is_free": true,
+            "currency": "KRW",
+            "initial_krw": 0,
+            "final_krw": 0,
+            "discount_pct": 0,
+            "status": "OK"
+          }
+        ],
+        "checked_at": "2026-11-19T14:19:28+09:00"
+      },
+      "error": null,
+      "meta": {
+        "source": "Steam Store",
+        "elapsed_ms": 382,
+        "requested": {
+          "steam_appids": [
+            548430,
+            730
+          ]
+        },
+        "actual": {
+          "steam_appids": [
+            548430,
+            730
+          ]
+        },
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "get_game_details_invalid": {
+      "ok": false,
+      "data": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "입력값이 올바르지 않습니다. steam_appids: List should have at least 1 item after validation, not 0",
+        "retryable": true,
+        "details": null
+      },
+      "meta": {
+        "source": "Steam Store",
+        "elapsed_ms": 0,
+        "requested": {
+          "steam_appids": []
+        },
+        "actual": {},
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "get_deal_info_ok": {
+      "ok": true,
+      "data": {
+        "items": [
+          {
+            "steam_appid": 548430,
+            "title": "Deep Rock Galactic",
+            "cheapest_now_usd": 28.49,
+            "retail_usd": 29.99,
+            "savings_pct": 5,
+            "cheapest_store": "Gamesplanet",
+            "deal_url": "https://www.cheapshark.com/redirect?dealID=1ebDdVANcs6Ne6ooruCGqReGBfPQBv4dhFZPXx5A65Y%3D",
+            "cheapest_ever_usd": 8.1,
+            "cheapest_ever_date": "2026-10-02",
+            "deals_count": 7,
+            "status": "OK"
+          }
+        ]
+      },
+      "error": null,
+      "meta": {
+        "source": "CheapShark",
+        "elapsed_ms": 1234,
+        "requested": {
+          "steam_appids": [
+            548430
+          ]
+        },
+        "actual": {
+          "steam_appids": [
+            548430
+          ]
+        },
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": [
+          "가격은 USD 기준 참고 정보이며 예산 판단에는 쓰지 않습니다."
+        ]
+      }
+    },
+    "get_deal_info_invalid": {
+      "ok": false,
+      "data": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "입력값이 올바르지 않습니다. steam_appids: Value error, Steam AppID는 양의 정수여야 합니다",
+        "retryable": true,
+        "details": null
+      },
+      "meta": {
+        "source": "CheapShark",
+        "elapsed_ms": 0,
+        "requested": {
+          "steam_appids": [
+            0
+          ]
+        },
+        "actual": {},
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "get_deal_info_generic_ua": {
+      "ok": false,
+      "data": null,
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "CheapShark가 요청을 거절했습니다 (HTTP 400).",
+        "retryable": false,
+        "details": {
+          "http_status": 400
+        }
+      },
+      "meta": {
+        "source": "CheapShark",
+        "elapsed_ms": 165,
+        "requested": {
+          "steam_appids": [
+            548430
+          ]
+        },
+        "actual": {
+          "steam_appids": [
+            548430
+          ]
+        },
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "chain_details": {
+      "ok": true,
+      "data": {
+        "items": [
+          {
+            "steam_appid": 1174180,
+            "name": "Red Dead Redemption 2",
+            "genres": [
+              "액션",
+              "어드벤처"
+            ],
+            "required_age": 0,
+            "has_online_coop": true,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+            "store_url": "https://store.steampowered.com/app/1174180",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 73000,
+            "final_krw": 73000,
+            "discount_pct": 0,
+            "status": "OK"
+          },
+          {
+            "steam_appid": 1245620,
+            "name": "ELDEN RING",
+            "genres": [
+              "액션",
+              "RPG"
+            ],
+            "required_age": 0,
+            "has_online_coop": true,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+            "store_url": "https://store.steampowered.com/app/1245620",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 64800,
+            "final_krw": 64800,
+            "discount_pct": 0,
+            "status": "OK"
+          },
+          {
+            "steam_appid": 379880,
+            "name": "Borderlands 2",
+            "genres": [
+              "액션",
+              "RPG"
+            ],
+            "required_age": 18,
+            "has_online_coop": false,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/49520/header.jpg?t=1793288352",
+            "store_url": "https://store.steampowered.com/app/379880",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 21000,
+            "final_krw": 21000,
+            "discount_pct": 0,
+            "status": "OK"
+          },
+          {
+            "steam_appid": 1238020,
+            "name": "Mass Effect™ 3 N7 디지털 디럭스 에디션 (2012)",
+            "genres": [
+              "액션",
+              "RPG",
+              "전략"
+            ],
+            "required_age": 0,
+            "has_online_coop": true,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238020/header.jpg?t=1779987586",
+            "store_url": "https://store.steampowered.com/app/1238020",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 33000,
+            "final_krw": 33000,
+            "discount_pct": 0,
+            "status": "OK"
+          },
+          {
+            "steam_appid": 7940,
+            "name": "Call of Duty® 4: Modern Warfare® (2007)",
+            "genres": [
+              "액션"
+            ],
+            "required_age": 0,
+            "has_online_coop": false,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7940/header.jpg?t=1780962383",
+            "store_url": "https://store.steampowered.com/app/7940",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 27900,
+            "final_krw": 13950,
+            "discount_pct": 50,
+            "status": "OK"
+          },
+          {
+            "steam_appid": 413150,
+            "name": "Stardew Valley",
+            "genres": [
+              "인디",
+              "RPG",
+              "시뮬레이션"
+            ],
+            "required_age": 0,
+            "has_online_coop": true,
+            "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+            "store_url": "https://store.steampowered.com/app/413150",
+            "is_free": false,
+            "currency": "KRW",
+            "initial_krw": 16000,
+            "final_krw": 16000,
+            "discount_pct": 0,
+            "status": "OK"
+          }
+        ],
+        "checked_at": "2026-11-19T14:19:30+09:00"
+      },
+      "error": null,
+      "meta": {
+        "source": "Steam Store",
+        "elapsed_ms": 811,
+        "requested": {
+          "steam_appids": [
+            1174180,
+            1245620,
+            379880,
+            1238020,
+            7940,
+            413150
+          ]
+        },
+        "actual": {
+          "steam_appids": [
+            1174180,
+            1245620,
+            379880,
+            1238020,
+            7940,
+            413150
+          ]
+        },
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "details_no_price": {
+      "ok": true,
+      "data": {
+        "items": [
+          {
+            "steam_appid": 1,
+            "status": "NO_PRICE",
+            "status_reason": "Steam에서 찾을 수 없음"
+          }
+        ],
+        "checked_at": "2026-11-19T14:19:31+09:00"
+      },
+      "error": null,
+      "meta": {
+        "source": "Steam Store",
+        "elapsed_ms": 332,
+        "requested": {
+          "steam_appids": [
+            1
+          ]
+        },
+        "actual": {
+          "steam_appids": [
+            1
+          ]
+        },
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": []
+      }
+    },
+    "deal_no_result": {
+      "ok": true,
+      "data": {
+        "items": [
+          {
+            "steam_appid": 999999999,
+            "status": "NO_DEAL",
+            "status_reason": "CheapShark에 등록되지 않은 게임"
+          }
+        ]
+      },
+      "error": null,
+      "meta": {
+        "source": "CheapShark",
+        "elapsed_ms": 428,
+        "requested": {
+          "steam_appids": [
+            999999999
+          ]
+        },
+        "actual": {
+          "steam_appids": [
+            999999999
+          ]
+        },
+        "defaults_applied": [],
+        "estimated": false,
+        "notes": [
+          "가격은 USD 기준 참고 정보이며 예산 판단에는 쓰지 않습니다."
+        ]
+      }
+    }
+  }
+}

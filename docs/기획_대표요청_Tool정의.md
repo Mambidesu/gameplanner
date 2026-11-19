@@ -1,4 +1,4 @@
-# AI 게임 플레이 플래너 — 기획
+# AI 게임 플레이 플래너 — 기획과 Tool 정의서
 
 ---
 
@@ -9,9 +9,9 @@
 
 | 도메인 선택 조건 | 충족 근거 |
 |---|---|
-| ① 서로 다른 정보를 주는 외부 API 3종 이상, 키 발급과 호출 확인 | IGDB(게임 후보, 게임 모드, 최대 협동 인원), Steam Store(한국 원화 가격, 무료 여부, 장르), CheapShark(스토어별 할인가, 역대 최저가, 구매 링크). 세 API 모두 2026-11-19 코드로 호출 성공 → [기획검증_API호출결과.md](기획검증_API호출결과.md) |
+| ① 서로 다른 정보를 주는 외부 API 3종 이상, 키 발급과 호출 확인 | IGDB(게임 후보, 게임 모드, 최대 협동 인원), Steam Store(한국 원화 가격, 무료 여부, 장르), CheapShark(스토어별 할인가, 역대 최저가, 구매 링크). 세 API 모두 2026-11-19 코드로 호출 성공 → [기획검증결과.md](기획검증결과.md) |
 | ② 출처와 이용 조건 기록 | 문서 끝 "외부 API 출처와 이용 조건" 표 (NF3007) |
-| ③ Tool 결과를 제약과 비교해야 답할 수 있는 요청 3개 이상 | R1(인원·예산 한 번에 충족), R2(예산 초과로 재계획), R3(인원 12명으로 상한 도달). 인원은 IGDB 최대 인원과, 예산은 Steam 원화 가격 × 인원과 비교해야 답할 수 있다 (3.4절) |
+| ③ Tool 결과를 제약과 비교해야 답할 수 있는 요청 3개 이상 | R1(인원·예산 한 번에 충족), R2(예산 초과로 재계획 3회 후 무료 게임으로 충족), R3(12명·협동 MOBA 고정으로 상한 도달). 설계 시험에서 실제 데이터로 확인했다. 인원은 IGDB 최대 인원과, 예산은 Steam 원화 가격 × 인원과 비교해야 답할 수 있다 (3.4절) |
 | ③-1 재계획이 의미를 가지는가 | 후보가 예산이나 인원 때문에 모두 탈락하면 다음 페이지 탐색, 게임 유형 완화, 장르 제거로 다른 후보를 찾을 수 있다 (3.5절) |
 | ④ 저장·조회·수정·삭제할 결과물 | 플레이 계획: 게임, 날짜, 시작·종료 시각, 인원, 1인 가격, 총비용 (3.7절) |
 | ⑤ 판단이 위험한 도메인인가 | 아니다. 건강·금융 조언이 아닌 여가 활동 추천이므로 면책 안내는 두지 않는다. 다만 가격은 조회 시점 값이므로 응답과 계획에 조회 시각을 함께 표시한다 |
@@ -67,7 +67,7 @@
 | 기준 조건 | 날짜 | "오늘" → 2026-11-18 | 추천은 진행하고, **저장 시점에 되묻기** |
 | 기준 조건 | 시작 시각 / 플레이 시간 | "저녁 8시", "2시간" → 20:00–22:00 | 추천은 진행하고, **저장 시점에 되묻기** |
 | 선호 조건 | 게임 유형 | "협동 위주" → `coop`, 완화 가능 / "협동만" → `coop`, 완화 불가 | 기본값 `coop`, 완화 가능 |
-| 선호 조건 | 장르 | "슈팅", "생존" | 비워 둠 (장르 필터 없음) |
+| 선호 조건 | 장르 | "슈팅", "생존" → 완화 가능 / "MOBA 게임만" → 완화 불가 | 비워 둠 (장르 필터 없음) |
 | 제약 조건 | 참여 인원 | 아래 인원 해석 규칙 | **Tool 호출 전에 되묻기** (계산의 기준값) |
 | 제약 조건 | 총예산 | "총 4만 원" → 40000 / "1인 1만 원" → 10000 × 인원 | 예산 제약 없이 진행하고 가격만 표시 |
 | 제약 조건 | 플랫폼 | "PC" | 기본값 PC, 콘솔이면 범위 밖 안내 |
@@ -83,46 +83,26 @@
 
 ### 3.4 제약 판단 계산식
 
-| 판단 | 계산식 | 사용하는 Tool 결과 | 값이 없을 때 |
-|---|---|---|---|
-| 인원 적합 | `max_players ≥ 참여 인원`. `max_players`는 게임 유형에 따라 고름: `coop` → `onlinecoopmax`, `multiplayer` → `onlinemax` (`player_basis`에 기록). 플랫폼은 PC(6) 항목을 쓰고, PC 항목이 없으면 플랫폼 미지정 항목을 쓰되 추정으로 표시. 다른 플랫폼(콘솔) 값은 쓰지 않음 | `search_games` | `NO_PLAYER_INFO` → 판단하지 않고 제외, 사유 표시 |
-| 1인 가격 | `price_krw = is_free ? 0 : price_overview.final / 100` | `get_game_details` | `NO_PRICE` → 판단하지 않고 제외, 사유 표시 |
-| 총비용 | `total = price_krw × 참여 인원` (전원 구매 기준) | `get_game_details` | – |
-| 예산 적합 | `total ≤ budget` | 위 계산 | 예산 미지정이면 판단 생략 |
-| 역산 기준 (F3008) | 인원은 맞지만 예산이 초과된 후보 중 `min(total)` → "예산을 ○원으로 올리면 가능" / `budget ÷ 참여 인원` → "1인 ○원 이하 게임이면 가능" / 예산은 맞지만 인원이 부족한 후보 중 `max(max_players)` → "인원 ○명 이하면 가능" | 판단 단계에서 이미 확보한 값 | – |
+[Agent설계.md](Agent설계.md) 7절로 옮겼다. 요약: 최대 인원(PC 기준) ≥ 참여 인원, 총비용 = 1인 원화 가격 × 참여 인원 ≤ 총예산. 플레이 시간은 판단에 쓰지 않고, 확인한 값에서 필요한 예산·1인 가격 상한·가능한 인원을 역산해 제시한다.
 
 ### 3.5 재계획 규칙
 
-| 항목 | 내용 |
-|---|---|
-| 재계획 조건 | 제약을 모두 충족하는 후보가 **0개**일 때만 |
-| 재계획하지 않는 경우 | `MISSING_API_KEY`, `AUTH_FAILED`처럼 다시 해도 같은 결과인 실패 → 바로 안내 / 인원 미지정·`AMBIGUOUS` → 되묻기 |
-| 상한 | **3회**. 회차마다 아래 표의 순서대로 한 가지 변경만 적용 |
-| 결과 재사용 | 이미 본 IGDB 후보는 `exclude_ids`로 제외. 이미 조회한 상세정보(가격)는 AppID 기준 세션 캐시에서 꺼내 쓰고 다시 호출하지 않음 |
-
-**회차별 변경 순서** (적용할 수 없는 단계는 "다음 페이지 탐색"으로 대체하며, 대체해도 재계획 1회로 센다)
-
-| 회차 | 변경 | 적용 조건 | 적용할 수 없을 때 |
-|---|---|---|---|
-| 1차 | 같은 조건으로 다음 페이지 탐색 (`offset += 10`) | 항상 | – |
-| 2차 | 게임 유형 완화 `coop` → `multiplayer` (인원 기준은 `onlinemax`) | 사용자가 "협동만"이라고 하지 않았을 때 | 다음 페이지 탐색 |
-| 3차 | 장르 조건 제거 | 사용자가 장르를 지정했을 때 | 다음 페이지 탐색 |
-| 상한 도달 | 멈추고 3.4절 역산 기준과 함께 조건 조정을 제안 | – | – |
+[Agent설계.md](Agent설계.md) 8절로 옮겼다. 요약: 통과 후보가 0개일 때만, 다음 페이지 → 게임 유형 완화 → 장르 제거 순으로, 상한 3회. 적용할 수 없는 단계는 다음 페이지 탐색으로 대체하고 1회로 센다.
 
 ### 3.6 대표 요청 (4.7 검증 항목 포함)
 
 | ID | 요청 | 추출 조건 | 검증 유형 | Tool 호출 순서 | 기대 동작 | LLM만으로 답하면 틀리는 점 |
 |---|---|---|---|---|---|---|
 | R1 | "나 포함 3명이서 오늘 저녁 8시부터 2시간 PC로 게임하려고 해. 총예산 10만 원 이내, 협동 위주로." | 인원 3 / 2026-11-18 20:00–22:00 / 예산 100000 / coop(완화 가능) | **한 번에 충족** | search_games → get_game_details → (판단) → get_deal_info(상위 3개) | 추천마다 최대 인원, 1인 가격, 총비용, 할인 정보, 제외 사유 표시 | 2인 전용 게임을 추천하거나, 현재 원화 가격과 할인 여부를 모름 |
-| R2 | "4명이서 내일 밤 9시에 협동 게임 할 건데 총 2만 원 안으로." | 인원 4 / 2026-11-19 21:00 / 예산 20000 / coop(완화 가능) | **재계획 발생** | 1회차 후보 전부 예산 초과 → 1차(다음 페이지) → 필요하면 2차(multiplayer 완화) | 재계획 지점이 로그와 화면에 구분되고, 이미 조회한 가격은 다시 부르지 않음 | 지금 할인 중인지, 1인 5천 원 이하인 게임이 무엇인지 알 수 없음 |
-| R3 | "12명이서 PC 협동만, 총 1만 원." | 인원 12 / 예산 10000 / coop(완화 불가) | **상한 도달** | 1차(다음 페이지) → 2차(완화 불가 → 다음 페이지) → 3차(장르 없음 → 다음 페이지) → 상한 3회 도달 | 멈춘 뒤 "인원 ○명 이하면 후보 n개, 예산 ○원이면 가능" 제안 | 12인 협동 게임 존재 여부와 가격을 지어냄 |
-| R4 | (CheapShark 응답이 실패하는 상태에서) R1과 같은 요청 | R1과 같음 | **Tool 하나 실패** | search_games → get_game_details → (판단) → get_deal_info가 `TIMEOUT` 또는 `UPSTREAM_ERROR` | 추천은 그대로 내고, 할인 정보만 "조회 실패"로 표시. 실패 사유가 로그에 남음 | 할인가와 역대 최저가를 지어내거나, 조회 실패를 숨김 |
+| R2 | "4명이서 내일 밤 9시에 협동 게임 할 건데 총 2만 원 안으로." | 인원 4 / 2026-11-19 21:00 / 예산 20000 / coop(완화 가능) | **재계획 발생** | 1회차 후보 전부 예산 초과 → 1차(다음 페이지) → 2차(multiplayer 완화) → 3차(장르 없음 → 다음 페이지). 회차마다 새 후보의 가격만 조회 | 재계획 지점이 로그와 화면에 구분되고, 이미 조회한 가격은 다시 부르지 않음. 설계 시험에서는 3차에 무료 게임(Apex Legends)으로 충족 | 1인 5천 원 이하이거나 무료인 4인 이상 게임이 무엇인지 알 수 없음 |
+| R3 | "12명이서 PC 협동 MOBA 게임만, 총 1만 원." | 인원 12 / 예산 10000 / coop(완화 불가) / MOBA(완화 불가) | **상한 도달** | 0회차 후보 3건 모두 탈락 → 1차(다음 페이지) → 2차(유형 고정 → 다음 페이지) → 3차(장르 고정 → 다음 페이지) → 상한 3회 도달 | 멈춘 뒤 사유와 역산 기준 제시: "예산 270,000원이면 Wild Assault 가능", "1인 833원 이하 게임이면 가능" | 12인 협동 MOBA 게임의 존재 여부와 가격을 지어냄 |
+| R4 | (`.env`의 `CHEAPSHARK_USER_AGENT`를 일반 값 `python-requests`로 바꿔 CheapShark가 거절하는 상태에서) R1과 같은 요청 | R1과 같음 | **Tool 하나 실패** | search_games → get_game_details → (판단) → get_deal_info가 `UPSTREAM_ERROR`(HTTP 400, 2026-11-19 재현 확인) | 추천은 그대로 내고, 할인 정보만 "조회 실패"로 표시. 실패 사유가 로그에 남음 | 할인가와 역대 최저가를 지어내거나, 조회 실패를 숨김 |
 | R5 | "안녕! 이거 어떻게 쓰는 거야?" | – | **Tool 불필요** | 없음 (계획 단계 생략) | 사용법 안내 | 해당 없음. Tool이 필요 없는 요청이므로 LLM 단독 응답이 정답 |
 | R6 | "친구들이랑 싸게 게임하고 싶어." | 인원 없음 | **되묻기** | 없음 | Tool 호출 전에 인원을 되묻기 | 인원을 임의로 가정해 추천함 |
 | R7 | (R1 직후) "같은 조건에서 예산만 6만 원으로." | 예산만 60000으로 갱신 | **Memory** | 가격 캐시 재사용, 판단만 다시 수행 (예산 초과로 후보가 0개면 재계획 규칙 적용) | 나머지 조건 유지, 추가 호출 최소화 | 이전 추천의 가격을 기억에 의존해 다시 계산하므로 실제 가격과 다를 수 있음 |
 | R8 | "Deep Rock Galactic 몇 명까지 같이 할 수 있어?" | 게임명 | **사실 조회** | search_games(name) | IGDB 값으로 답하고, 값이 없으면 "확인 불가"라고 답함. 이름이 여러 게임과 맞으면 되묻기 | 인원을 기억에 의존해 틀릴 수 있음 |
 
-> R1의 예산은 실제 가격 확인 결과(Deep Rock Galactic 1인 32,000원, 2026-11-19)에 맞춰 3인 구매가 가능한 10만 원으로 정했다. IGDB 확인 결과 PC 협동 인기작 50개 중 25개는 PC 기준 인원 정보가 없어 제외되므로, 1회차 후보 10개 중 판단 가능한 후보는 절반 정도로 본다. R1에서 3인 이상 후보가 6개(Red Dead Redemption 2, Borderlands 2, Stardew Valley 등) 남는 것을 확인했다. R2·R3의 실제 재계획 횟수는 Tool 구현 후 설계 시험에서 확인하고 값을 맞춘다.
+> 값은 실제 응답으로 맞췄다 (설계 시험 2026-11-19, [기획검증결과.md](기획검증결과.md) 6절). R1의 예산은 대표 게임 가격(1인 21,000~33,000원)으로 3인 구매가 가능한 10만 원으로 정했고, 0회차에 통과 후보 4개를 확인했다. 원래 R3("12명이서 PC 협동만, 총 1만 원")는 Team Fortress 2(무료, 최대 32명)로 한 번에 충족되어, 결과가 적은 장르를 고정한 요청으로 바꿨다. 외부 데이터가 바뀌면 결과가 달라질 수 있으므로 검증 직전에 다시 확인한다.
 
 ### 3.7 저장할 결과물: 플레이 계획
 
@@ -154,210 +134,214 @@
 
 ---
 
-## 4. Tool 정의
+## 4. Tool 정의 (Tool 정의서)
+
+> 구현: `backend/app/tools/`. 이 절의 이름·설명·입출력은 구현과 일치하며, `scripts/check_tools.py`로 확인했다 ([검증결과.md](검증결과.md) 4.1절).
 
 ### 4.1 Tool 목록
 
-| Tool | 구분 | 출처 API | 요구사항 | 언제 쓰는가 (Agent에게 주는 설명) |
+| Tool | 구분 | 출처 API | 요구사항 | 언제 쓰는가 (Agent에게 주는 설명, 구현과 동일) |
 |---|---|---|---|---|
-| `search_games` | 외부 API 툴 (필수) | IGDB | F3002 | 사용자가 할 게임을 정하지 않았고 인원·게임 유형 조건으로 후보를 찾아야 할 때. 또는 사용자가 특정 게임 이름을 대며 최대 인원·게임 모드를 물을 때 |
-| `get_game_details` | 외부 API 툴 (필수) | Steam Store | F3003 | 후보 게임의 현재 원화 가격, 무료 여부, 할인율, 장르, 이용 연령을 확인해 예산과 비교해야 할 때 |
-| `get_deal_info` | 외부 API 툴 (필수) | CheapShark | F3004 | 최종 추천 게임에 다른 스토어 할인가, 역대 최저가, 구매 링크를 함께 보여 줄 때 |
-| `search_documents` | 로컬 서버 API 툴 (심화) | Vector DB | F3022 | 외부 API로 확인할 수 없는 게임 정보(공략, 특징 등)를 물었을 때 |
-| `get_schedule` | 로컬 서버 API 툴 (심화) | 로컬 저장소 → Google Calendar | F3023 | 계획 시간대에 기존 일정이 있는지 판단해야 할 때 |
-| `register_schedule` | 로컬 서버 API 툴 (심화) | 로컬 저장소 → Google Calendar | F3023 | 사용자가 저장된 계획을 캘린더에 등록해 달라고 할 때 |
+| `search_games` | 외부 API 툴 (필수) | IGDB | F3002 | 할 게임이 정해지지 않아 인원·게임 유형·장르 조건으로 후보 게임을 찾아야 할 때(min_players 사용), 또는 사용자가 특정 게임 이름을 대며 최대 인원·게임 모드를 물을 때(name 사용). 다음 Tool에 넘길 Steam AppID를 준다. |
+| `get_game_details` | 외부 API 툴 (필수) | Steam Store | F3003 | 후보 게임의 현재 한국 원화 가격·무료 여부·할인율로 예산과 비교해야 할 때, 또는 사용자가 특정 게임의 가격을 물을 때. search_games가 준 Steam AppID가 필요하다. |
+| `get_deal_info` | 외부 API 툴 (필수) | CheapShark | F3004 | 게임을 추천할 때, 판단을 통과한 최종 추천 후보에 다른 스토어 할인가·역대 최저가·구매 링크를 함께 보여 줘야 할 때. 추천 후보의 Steam AppID가 필요하다. |
+| `search_documents` | 로컬 서버 API 툴 (심화, 미구현) | Vector DB | F3022 | 외부 API로 확인할 수 없는 게임 정보(공략, 특징 등)를 물었을 때 |
+| `get_schedule` | 로컬 서버 API 툴 (심화, 미구현) | 로컬 저장소 → Google Calendar | F3023 | 계획 시간대에 기존 일정이 있는지 판단해야 할 때 |
+| `register_schedule` | 로컬 서버 API 툴 (심화, 미구현) | 로컬 저장소 → Google Calendar | F3023 | 사용자가 저장된 계획을 캘린더에 등록해 달라고 할 때 |
 
 **Tool로 두지 않는 작업** (모델의 판단이 필요 없으므로 실행 흐름이 직접 수행)
-- 계획 저장·수정·삭제, 시간 중복 검사
+- 계획 저장·수정·삭제, 시간 겹침 검사
 - 총비용·예산 적합 계산, 역산 기준 계산
-- 상세정보 캐시 조회
+- 세션 캐시 조회
 
 ### 4.2 Tool 간 데이터 흐름
 
 ```
-search_games ──items[].steam_appid──> get_game_details ──price_krw──┐
-     │                                                              ├──> (판단: 인원·총비용·예산) ──상위 3개 steam_appid──> get_deal_info
-     └──items[].max_players, player_basis──────────────────────────┘
+search_games ──items[status=OK & max_players≥인원].steam_appid──> get_game_details ──final_krw──┐
+     │                                                                                          ├──> (판단: 인원·총비용·예산) ──통과 상위 3개 steam_appid──> get_deal_info
+     └──items[].max_players, player_basis, player_platform──────────────────────────────────────┘
 
 [재계획] search_games(offset / game_mode / genres 변경, exclude_ids) ──새 steam_appid만──> get_game_details ──> (판단)
 ```
 
 | 앞 Tool 출력 | 다음 Tool 입력 |
 |---|---|
-| `search_games.items[].steam_appid` (status가 `OK`인 항목만) | `get_game_details.steam_appids` |
+| `search_games.items[].steam_appid` (`status = OK`이고 `max_players ≥ 참여 인원`인 항목) | `get_game_details.steam_appids` |
+| `search_games.items[].alt_steam_appids` (첫 AppID가 `NO_PRICE`일 때) | `get_game_details.steam_appids` (1회) |
 | `search_games.items[].igdb_id` | 재계획 시 `search_games.exclude_ids` |
-| 판단 결과 상위 후보 `steam_appid` | `get_deal_info.steam_appids` |
+| `search_games.next_offset` | 재계획 "다음 페이지" 시 `search_games.offset` |
+| 판단 통과 상위 후보 `steam_appid` | `get_deal_info.steam_appids` |
 
 ### 4.3 공통 응답 형식
 
-모든 Tool은 예외를 밖으로 던지지 않고 아래 두 형태 중 하나로 반환한다.
+모든 Tool은 예외를 밖으로 던지지 않고 아래 두 형태 중 하나로 반환한다 (`backend/app/tools/base.py`의 `ToolResult`).
 
 ```json
 // 성공
 {
   "ok": true,
   "data": { },
+  "error": null,
   "meta": {
     "source": "IGDB",
     "elapsed_ms": 412,
-    "requested": { },
-    "actual": { },
-    "estimated": false
+    "requested": { "min_players": 3 },
+    "actual": { "min_players": 3, "game_mode": "coop", "platform": "pc", "player_basis": "onlinecoopmax" },
+    "defaults_applied": ["game_mode=coop", "platform=pc"],
+    "estimated": true,
+    "notes": ["PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: Elden Ring"]
   }
 }
 
 // 실패
 {
   "ok": false,
-  "error": {
-    "code": "NO_RESULT",
-    "message": "조건에 맞는 게임이 없습니다.",
-    "retryable": true
-  },
-  "meta": { "source": "IGDB", "elapsed_ms": 230 }
+  "data": null,
+  "error": { "code": "NO_RESULT", "message": "조건에 맞는 게임이 없습니다.", "retryable": true, "details": { "offset": 10 } },
+  "meta": { "source": "IGDB", "elapsed_ms": 230, "requested": { }, "actual": { }, "defaults_applied": [], "estimated": false, "notes": [] }
 }
 ```
 
-- `meta.requested` ≠ `meta.actual`이면 `estimated: true`로 표시한다 (F3002: 요청 기준과 실제 조회 기준이 다르면 밝힘). 예: 재계획으로 `coop`을 `multiplayer`로 완화해 조회한 경우, PC 항목 대신 플랫폼 미지정 항목의 인원 값을 쓴 경우(항목에 `player_platform: "unspecified"`).
-- 여러 항목을 다루는 Tool은 Tool 전체가 성공해도 **항목별 상태**(`items[].status`)를 둔다. 일부 항목에 값이 없다고 Tool 전체를 실패로 만들지 않는다.
+| 필드 | 의미 |
+|---|---|
+| `meta.requested` | 호출자가 지정한 인자 그대로 |
+| `meta.actual` | 실제 조회에 적용한 기준 (기본값과 Tool 내부 규칙 포함) |
+| `meta.defaults_applied` | 호출자가 지정하지 않아 기본값을 쓴 조회 기준 (F3002 기본값) |
+| `meta.estimated` | 요청한 기준과 다른 기준으로 얻은 값이 섞였는지 (F3002). 예: PC 기준을 요청했지만 플랫폼 미지정 인원 값을 쓴 경우, 이름이 정확히 같은 게임이 없어 가장 가까운 게임으로 답한 경우 |
+| `meta.notes` | 추정 이유, 일부 항목 실패, USD 참고 안내 같은 설명 |
+| `error.details` | 코드별 부가 정보 (`missing`, `candidates`, `retry_after_sec`, `http_status`). 키 값과 입력값 자체는 담지 않음 |
+
+- 여러 항목을 다루는 Tool은 Tool 전체가 성공해도 **항목별 상태**(`items[].status`)를 둔다. 일부 항목에 값이 없거나 일시 오류가 나도 Tool 전체를 실패로 만들지 않는다. **모든 항목이 일시 오류**일 때만 Tool 수준 실패로 돌려준다.
 
 ### 4.4 실패 코드
 
 | 코드 | 수준 | 의미 | 발생 예 | `retryable` | 처리 |
 |---|---|---|---|---|---|
-| `MISSING_API_KEY` | Tool | 환경변수에 키가 없음 | `.env`에 `IGDB_CLIENT_ID` 없음 | false | 재계획하지 않고 설정 안내 표시 |
-| `AUTH_FAILED` | Tool | 키나 토큰이 유효하지 않음 | 401/403, IGDB 토큰 만료 | false | IGDB는 토큰을 내부에서 1회 재발급 후에도 실패하면 안내 |
-| `INVALID_INPUT` | Tool | 입력값 형식 오류 | 인원 0, `name`과 `min_players`를 함께 줌 | true | (심화) Worker가 인자 수정 판단 |
-| `NO_RESULT` | Tool | 조회 결과 0건 | 조건에 맞는 게임 없음, 게임명 검색 실패 | true | 재계획 또는 (심화) 인자 수정 재시도 |
-| `AMBIGUOUS` | Tool | 본편 중 이름이 정확히 같은 게임이 없고 비슷한 게임이 여러 개 | "Deep Rock" → Deep Rock Galactic, Rogue Core, Survivor | false | 후보 이름을 보여 주고 사용자에게 되묻기 (LLM에 넘기지 않음) |
-| `RATE_LIMITED` | Tool | 호출 한도 초과 | 429 | true | 규칙으로 1회 대기 후 재시도, 이후 실패 처리 |
-| `TIMEOUT` | Tool | 10초 초과 | 네트워크 지연 | true | 규칙으로 1회 재시도, 이후 실패 처리 |
-| `UPSTREAM_ERROR` | Tool | 외부 서버 오류 | 5xx, 응답 파싱 실패, CheapShark User-Agent 거절(400) | false | 사유를 기록하고 다음 단계 진행 |
-| `NO_PLAYER_INFO` | 항목 | 최대 인원 정보 없음 | `multiplayer_modes`에 PC 항목과 플랫폼 미지정 항목이 모두 없거나 값이 비어 있음 (예: GTA V는 PS3 항목에만 값이 있음) | – | 판단하지 않고 제외, 제외 사유 표시 |
-| `NO_STEAM_ID` | 항목 | Steam에 없는 게임 | `external_games`에 `external_game_source = 1`(Steam) 항목 없음 (예: Dark Souls) | – | 가격 확인 불가 → 제외, 사유 표시 |
-| `NO_PRICE` | 항목 | 한국 Steam 가격 없음 | `appdetails`가 `success: false`, 또는 `is_free: false`인데 `price_overview` 없음 | – | 판단하지 않고 제외, 사유 표시 |
+| `MISSING_API_KEY` | Tool | 환경변수에 키가 없음 | `.env`에 `IGDB_CLIENT_ID` 없음. API를 호출하지 않고 바로 반환 | false | 재계획하지 않고 키 이름으로 설정 안내 |
+| `AUTH_FAILED` | Tool | 키나 토큰이 유효하지 않음 | Twitch 토큰 발급 400/403, IGDB 401 | false | IGDB는 401이면 토큰을 1회 재발급해 다시 시도하고, 그래도 실패하면 안내 |
+| `INVALID_INPUT` | Tool | 입력값 형식 오류 | 인원 0, `name`과 `min_players`를 함께 줌, 정의하지 않은 인자, AppID 빈 목록 | true | (심화) Worker가 인자 수정 판단. 메시지에는 필드 이름과 이유만 |
+| `NO_RESULT` | Tool | 조회 결과 0건 | 조건 검색 0건(다음 페이지 포함), 이름 검색 0건 | true | 재계획 또는 (심화) 인자 수정 재시도 |
+| `AMBIGUOUS` | Tool | 이름이 정확히 같은 본편이 없고 비슷한 게임이 여러 개 (또는 같은 이름이 여러 개) | "Deep Rock" → Deep Rock Galactic (2020), Rogue Core (2026), Survivor (2025) … | false | `details.candidates`를 보여 주고 사용자에게 되묻기 (LLM에 넘기지 않음) |
+| `RATE_LIMITED` | Tool·항목 | 호출 한도 초과 | 429 | true | `Retry-After`가 2초 이하면 기다렸다 1회 재시도, 길면 바로 실패 (CheapShark 이용 조건) |
+| `TIMEOUT` | Tool·항목 | 10초 안에 응답 없음 | 네트워크 지연 | true | 규칙으로 1회 재시도 후 실패 |
+| `UPSTREAM_ERROR` | Tool·항목 | 외부 서버 오류·거절 | 5xx, 그 밖의 4xx(CheapShark 일반 User-Agent 400), 응답 파싱 실패, 연결 실패 | false | 사유를 기록하고 다음 단계 진행 |
+| `NO_PLAYER_INFO` | 항목 | 최대 인원 정보 없음 | `multiplayer_modes`에 PC 항목과 플랫폼 미지정 항목의 값이 모두 없음 (예: GTA V는 PS3 항목에만 값) | – | 판단하지 않고 제외, 사유 표시 |
+| `NO_STEAM_ID` | 항목 | Steam에 없는 게임 | `external_games`에 `external_game_source = 1` 항목 없음 (예: Dark Souls) | – | 가격 확인 불가 → 제외, 사유 표시 |
+| `NO_PRICE` | 항목 | 한국 Steam 가격 없음 | `success: false`(Steam에 없음), 유료인데 `price_overview` 없음(판매 안 함·출시 예정), 통화가 KRW가 아님 | – | 판단하지 않고 제외, `status_reason`으로 사유 표시 |
 | `NO_DEAL` | 항목 | CheapShark에 등록되지 않은 게임 | `games?steamAppID=` 결과가 `[]` | – | 보조 정보만 생략 (추천은 유지) |
 | `NO_INDEX` | Tool | Vector DB 색인 없음 (심화) | 컬렉션 없음 | false | "아직 자료를 모으지 못했다"고 안내 |
 
-> 세 API의 실패 코드 근거는 2026-11-19 실제 응답으로 확인했다 ([기획검증_API호출결과.md](기획검증_API호출결과.md)).
+> 실패 코드의 근거 응답은 2026-11-19 실제 호출로 확인했다 ([기획검증결과.md](기획검증결과.md) 2절). 각 코드의 동작은 단위 테스트(`backend/tests/`)로 확인한다.
 
 ### 4.5 Tool별 입출력 스키마
 
 #### ① `search_games` (IGDB, F3002)
 
-조건 검색과 이름 검색 두 방식 중 하나로 호출한다. 둘을 함께 주면 `INVALID_INPUT`.
+조건 검색(`min_players`)과 이름 검색(`name`) 중 하나로 호출한다. 둘 다 주거나 둘 다 없으면 `INVALID_INPUT`. 정의하지 않은 인자도 `INVALID_INPUT`.
 
 | 입력 | 타입 | 필수 | 기본값 | 설명 |
 |---|---|---|---|---|
-| `min_players` | int | 조건 검색 시 O | – | 참여 인원 (`max_players ≥ min_players`로 필터) |
-| `name` | string | 이름 검색 시 O | – | 게임명 (사실 조회 R8) |
-| `game_mode` | `"coop"` \| `"multiplayer"` | – | `"coop"` | IGDB game_modes (3: Co-operative / 2: Multiplayer). 인원 기준도 이에 따라 `onlinecoopmax` / `onlinemax` |
+| `min_players` | int (1~1000) | 조건 검색 시 O | – | 참여 인원(본인 포함). 서버에서 `multiplayer_modes.{기준} >= min_players`로 거름 |
+| `name` | string (1~100자) | 이름 검색 시 O | – | 게임 이름(공식 영어 제목). 따옴표·역슬래시는 지움 |
+| `game_mode` | `"coop"` \| `"multiplayer"` | – | `"coop"` | IGDB game_modes 3 / 2. 인원 기준도 `onlinecoopmax` / `onlinemax` |
 | `platform` | `"pc"` | – | `"pc"` | IGDB platform 6 |
-| `genres` | string[] | – | `[]` | 장르 필터 |
-| `exclude_ids` | int[] | – | `[]` | 이미 본 후보 제외 (재계획 시 사용) |
-| `limit` | int | – | 10 | 최대 20 |
-| `offset` | int | – | 0 | 재계획 "다음 페이지 탐색" 시 +10 |
+| `genres` | 장르 키[] (최대 5) | – | `[]` | [Agent설계.md](Agent설계.md) 4.2절 장르 키. 하나라도 맞으면 통과 |
+| `exclude_ids` | int[] (최대 300) | – | `[]` | 이미 본 후보의 `igdb_id` (재계획 시) |
+| `limit` | int (1~20) | – | 10 | 받을 후보 수 |
+| `offset` | int (0~500) | – | 0 | 재계획 "다음 페이지 탐색" 시 증가 |
 
-**조회 기준의 기본값 (F3002)**: 이 도메인에서 후보 조회의 기준은 게임 유형과 플랫폼이다. 지정하지 않으면 `game_mode="coop"`, `platform="pc"`를 적용하고 `meta.actual`에 적용한 값을 남긴다.
+**조회 기준의 기본값 (F3002)**: 이 도메인에서 후보 조회의 기준은 게임 유형과 플랫폼이다. 지정하지 않으면 `coop`, `pc`를 적용하고 `meta.defaults_applied`에 남긴다.
 
-출력 `data`
+출력 `data` (실제 응답 예, 2026-11-19)
 ```json
 {
   "items": [
     {
-      "igdb_id": 26164,
-      "name": "Deep Rock Galactic",
-      "genres": ["Shooter", "Adventure"],
-      "game_modes": ["Single player", "Multiplayer", "Co-operative"],
-      "max_players": 4,
-      "player_basis": "onlinecoopmax",
-      "steam_appid": 548430,
-      "rating": 87.5,
+      "igdb_id": 27134, "name": "Deep Rock Galactic",
+      "genres": ["Shooter", "Adventure", "Indie"], "game_modes": ["Single player", "Multiplayer", "Co-operative"],
+      "max_players": 4, "player_basis": "onlinecoopmax", "player_platform": "pc",
+      "max_coop_players": 4, "max_online_players": 4,
+      "steam_appid": 548430, "alt_steam_appids": [],
+      "release_year": 2020, "rating": 81.3, "rating_count": 275,
       "status": "OK"
     },
-    {
-      "igdb_id": 1234,
-      "name": "Example Game",
-      "max_players": null,
-      "player_basis": "onlinecoopmax",
-      "steam_appid": 111111,
-      "status": "NO_PLAYER_INFO"
-    }
+    { "igdb_id": 1020, "name": "Grand Theft Auto V", "max_players": null, "player_platform": null, "steam_appid": 271590, "status": "NO_PLAYER_INFO" }
   ],
   "next_offset": 10
 }
 ```
-> 위 값은 형식을 보여 주는 예시다. 정렬 기준은 평점 수(`total_rating_count`) 내림차순으로 인기 게임을 우선한다.
 
-**실제 응답 확인으로 정한 내부 처리** (2026-11-19)
-- **인원 필터는 서버와 코드에서 두 번 건다.** IGDB의 `multiplayer_modes.onlinecoopmax >= N` 조건은 어느 플랫폼 항목이든 맞으면 통과시킨다. 실제로 상위 10개 중 GTA V, Far Cry 3은 콘솔 항목 값으로 통과했다. 그래서 받은 뒤 3.4절 규칙으로 PC 기준 값을 다시 계산한다. 이렇게 걸러지는 항목이 있으므로 `limit`보다 넉넉히(20개) 받아 거른다.
-- **본편만 찾는다.** `game_type = (0, 8, 9, 10)` (본편, 리메이크, 리마스터, 확장판)으로 거른다. 필터가 없으면 이름 검색에서 DLC·시즌 패스가 섞인다.
-- **이름 검색**은 `game_type = 0`으로 거른 뒤 대소문자를 무시하고 이름이 정확히 같은 게임이 하나면 그 항목만 반환한다. 정확히 같은 게임이 없고 후보가 여러 개면 `AMBIGUOUS`로 후보 이름을 `error.message`에 담는다.
-- **Steam AppID**는 `external_games`에서 `external_game_source = 1`인 항목의 `uid`를 쓴다. 구버전 필드 `category`는 응답에 없다. Steam 항목이 여러 개(예: Borderlands 2의 일반판과 GOTY판)면 첫 번째를 쓰고, 가격 조회가 `NO_PRICE`면 다음 AppID로 한 번 더 조회한다.
+| 출력 필드 | 설명 |
+|---|---|
+| `max_players`, `player_basis` | 요청한 게임 유형 기준의 최대 인원과 그 기준 필드 |
+| `player_platform` | 인원 값을 얻은 항목: `pc`, `unspecified`(추정), 없으면 null |
+| `max_coop_players`, `max_online_players` | 같은 규칙으로 구한 협동·온라인 최대 인원 (사실 조회 답변용) |
+| `steam_appid`, `alt_steam_appids` | Steam AppID. 여러 개면 첫 번째와 나머지 |
+| `rating`, `rating_count` | IGDB 종합 평점과 평점 수 (정렬 기준: 평점 수 내림차순) |
+| `next_offset` | 다음 페이지 탐색에 쓸 `offset` (이름 검색은 null) |
+
+**실제 응답 확인으로 정한 내부 처리**
+- **인원 필터는 서버와 코드에서 두 번 건다.** IGDB의 `multiplayer_modes.onlinecoopmax >= N`은 어느 플랫폼 항목이든 맞으면 통과시킨다(GTA V, Far Cry 3은 콘솔 값으로 통과). 받은 뒤 PC 기준 값을 다시 계산해 `max_players`에 담는다. 받은 항목은 모두 항목 상태와 함께 돌려주고, 인원 적합 여부는 Agent의 판단 단계가 정한다.
+- **PC 항목 우선, 없으면 플랫폼 미지정 항목**을 쓰고 추정으로 표시한다. 콘솔 값은 쓰지 않는다. 값 0은 값이 없는 것으로 본다.
+- **본편만 찾는다.** 조건 검색은 `game_type = (0,8,9,10)`(본편, 리메이크, 리마스터, 확장판), 이름 검색은 `game_type = 0`.
+- **이름 검색**: 대소문자와 기호를 무시하고 이름이 정확히 같은 게임이 하나면 그 게임만, 정확히 같은 게임이 없고 결과가 하나면 그 게임을 추정으로, 그 밖에는 `AMBIGUOUS`(후보 이름과 출시 연도).
+- **Steam AppID**는 `external_games`에서 `external_game_source = 1`인 항목의 `uid`.
+- **토큰**: Twitch App Access Token을 만료 1분 전까지 재사용한다. 비밀 값은 URL이 아닌 요청 본문으로 보낸다.
 
 #### ② `get_game_details` (Steam Store, F3003)
 
 | 입력 | 타입 | 필수 | 설명 |
 |---|---|---|---|
-| `steam_appids` | int[] | O | 최대 10개. `cc=kr`, `l=korean`으로 조회 |
+| `steam_appids` | int[] (1~10개, 양수, 중복 제거) | O | `cc=kr`, `l=korean`으로 AppID마다 단건 조회, 동시 4건 |
 
-> 실제 확인 결과, 여러 AppID를 묶어 조회하려면 `filters=price_overview`가 필요하고 이때 무료 게임은 `data: []`로 와서 미판매와 구분하기 어렵다. 그래서 **AppID마다 단건 상세 조회**를 하고, 실행 흐름의 캐시로 중복 호출을 막는다. 단건 응답에는 `is_free`, `price_overview`, `genres`, `required_age`, `categories`가 모두 들어 있다.
+> 여러 AppID를 묶어 조회하려면 `filters=price_overview`가 필요하고, 이때 무료 게임이 `data: []`로 와서 판매하지 않는 게임과 구분할 수 없다(실측). 그래서 단건 조회를 병렬로 보내고, Agent의 세션 캐시로 중복 호출을 막는다.
 
-출력 `data`
+출력 `data` (실제 응답 예)
 ```json
 {
   "items": [
     {
-      "steam_appid": 548430,
-      "name": "Deep Rock Galactic",
-      "is_free": false,
-      "currency": "KRW",
-      "initial_krw": 32000,
-      "final_krw": 32000,
-      "discount_pct": 0,
-      "genres": ["액션"],
-      "required_age": 0,
-      "has_online_coop": true,
+      "steam_appid": 548430, "name": "Deep Rock Galactic",
+      "is_free": false, "currency": "KRW", "initial_krw": 32000, "final_krw": 32000, "discount_pct": 0,
+      "genres": ["액션"], "required_age": 0, "has_online_coop": true,
+      "header_image": "https://shared.akamai.steamstatic.com/…/header.jpg",
       "store_url": "https://store.steampowered.com/app/548430",
       "status": "OK"
     },
     { "steam_appid": 730, "name": "Counter-Strike 2", "is_free": true, "final_krw": 0, "status": "OK" },
-    { "steam_appid": 1, "status": "NO_PRICE" }
+    { "steam_appid": 1, "status": "NO_PRICE", "status_reason": "Steam에서 찾을 수 없음" }
   ],
   "checked_at": "2026-11-19T12:30:50+09:00"
 }
 ```
-> `has_online_coop`은 Steam 카테고리 38(온라인 협동) 포함 여부다. 인원 판단에는 쓰지 않고 IGDB 값과 함께 참고 표시만 한다. `genres`는 응답의 한국어 장르명을 그대로 쓴다.
+> 판단에 쓰는 값은 `is_free`, `final_krw`다. `genres`(한국어), `required_age`(0이면 정보 없음), `header_image`, `store_url`은 사용자에게 보여 줄 값이다(F3003). `has_online_coop`은 Steam 카테고리 38(온라인 협동) 포함 여부로, 인원 판단에는 쓰지 않고 참고 표시만 한다. 가격을 확인할 수 없으면 가격 필드를 채우지 않는다.
 
 #### ③ `get_deal_info` (CheapShark, F3004)
 
 | 입력 | 타입 | 필수 | 설명 |
 |---|---|---|---|
-| `steam_appids` | int[] | O | 최종 추천 후보 (최대 3개) |
+| `steam_appids` | int[] (1~5개, 양수, 중복 제거) | O | 판단을 통과한 추천 후보 (Agent는 상위 3개를 넘김) |
 
-> 내부 호출 순서: `games?steamAppID=`로 CheapShark `gameID`를 찾고, `games?ids=`로 여러 게임의 할인 목록과 역대 최저가를 한 번에 받는다. 스토어 이름은 `stores` 응답을 서버 시작 시 한 번 받아 둔다. 모든 요청에 서비스 이름을 담은 User-Agent를 보낸다 (일반 User-Agent는 400 거절).
+> 내부 호출: ① `games?steamAppID=`로 CheapShark `gameID`를 찾고(동시 3건), ② `games?ids=`로 할인 목록과 역대 최저가를 한 번에 받는다(최대 25개). 스토어 이름은 `stores` 응답을 하루 한 번 받아 둔다. 모든 요청에 `CHEAPSHARK_USER_AGENT`를 보낸다. Steam AppID로만 연결하므로 다른 게임과 임의로 묶지 않는다.
 
-출력 `data`
+출력 `data` (실제 응답 예)
 ```json
 {
   "items": [
     {
-      "steam_appid": 548430,
-      "title": "Deep Rock Galactic",
-      "cheapest_now_usd": 28.49,
-      "cheapest_store": "Gamesplanet",
-      "cheapest_ever_usd": 8.10,
-      "cheapest_ever_date": "2026-10-02",
-      "deal_url": "https://www.cheapshark.com/redirect?dealID=...",
+      "steam_appid": 548430, "title": "Deep Rock Galactic",
+      "cheapest_now_usd": 28.49, "retail_usd": 29.99, "savings_pct": 5, "cheapest_store": "Gamesplanet",
+      "deal_url": "https://www.cheapshark.com/redirect?dealID=…",
+      "cheapest_ever_usd": 8.1, "cheapest_ever_date": "2026-10-02", "deals_count": 7,
       "status": "OK"
     },
-    { "steam_appid": 111111, "status": "NO_DEAL" }
+    { "steam_appid": 999999999, "status": "NO_DEAL", "status_reason": "CheapShark에 등록되지 않은 게임" }
   ]
 }
 ```
-> USD 값은 "참고: 역대 최저가 $8.10"처럼 표시만 하고 예산 판단에는 쓰지 않는다. `deal_url`은 사용자가 확인할 링크다 (F3004). 스토어 이름은 `stores` 응답으로 변환한다.
+> **결과가 없을 때의 형식**: Tool은 성공(`ok: true`)으로 답하고 해당 항목만 `status: "NO_DEAL"`로 둔다. 추천은 유지하고 할인 정보만 생략한다. USD 값은 "참고: 역대 최저가 $8.10"처럼 표시만 하고 예산 판단에는 쓰지 않는다. `deal_url`은 이용 조건에 따라 CheapShark 리다이렉트 링크를 쓴다.
 
-#### ④ `search_documents` (로컬 서버 API, 심화 F3022)
+#### ④ `search_documents` (로컬 서버 API, 심화 F3022, 미구현)
 
 | 입력 | 타입 | 필수 | 설명 |
 |---|---|---|---|
@@ -366,27 +350,36 @@ search_games ──items[].steam_appid──> get_game_details ──price_krw�
 
 출력 `data`: `{ "chunks": [{ "text", "source_title", "source_url", "score" }] }` / 색인이 없으면 `NO_INDEX`
 
-> Vector DB가 게임 도메인이 아니면 게임 문서를 새로 색인해야 한다. 심화 기능 선택 시 확인한다.
-
-#### ⑤ `get_schedule` / ⑥ `register_schedule` (로컬 서버 API, 심화 F3023)
+#### ⑤ `get_schedule` / ⑥ `register_schedule` (로컬 서버 API, 심화 F3023, 미구현)
 
 | Tool | 입력 | 출력 `data` |
 |---|---|---|
 | `get_schedule` | `date` (date) | `{ "events": [{ "title", "start", "end" }] }` |
 | `register_schedule` | `plan_id` (int)만 받음. 제목과 시각은 서버가 저장소에서 읽음 | `{ "event_id", "calendar": "local" \| "google" }` |
 
+### 4.6 Tool 등록과 확장 방법
+
+| 항목 | 내용 |
+|---|---|
+| 등록 | `build_default_registry()`가 세 Tool을 `ToolRegistry`에 이름으로 등록한다 (`backend/app/tools/registry.py`). 같은 이름은 등록할 수 없다 |
+| Agent에 넘기는 형식 | `agent_specs()`는 이름·설명·입력 JSON 스키마만 담는다. `langchain_tools()`는 LangChain `StructuredTool`로 바꿔 `bind_tools`에 그대로 쓸 수 있다 (LLM이 알맞은 Tool과 인자를 고르는 것을 확인함) |
+| 실행 | `registry.run(name, args)`. 등록되지 않은 이름도 예외 없이 `INVALID_INPUT`으로 답한다 |
+| 설정 확인 | `missing_config()`가 Tool별로 비어 있는 환경변수 이름을 돌려준다 (`GET /api/health`의 키 누락 안내) |
+| 새 Tool 추가 | ① `Tool`을 상속해 `name`, `description`(언제 쓰는지), `category`, `source`, `requirement`, `input_model`(Pydantic), `_execute()`를 정의한다 ② Tool 수준 실패는 `ToolFailure(code, message)`로 알린다 (그 밖의 예외는 `Tool.run`이 실패 응답으로 바꿈) ③ 외부 호출은 `http.request_json()`을 써서 재시도·실패 코드 규칙을 공유한다 ④ `build_default_registry()`에 등록한다. 계획 수립 단계의 Tool 명세 목록에 자동으로 포함된다 |
+| 로컬 서버 API 툴 | `category = "local_server"`로 같은 방식으로 등록한다 (심화 F3022·F3023 구현 시) |
+
 ---
 
 ## 외부 API 출처와 이용 조건 (NF3007)
 
-| API | 범위 | 인증 | 호출 한도 | 약관상 주의 | 문서 |
-|---|---|---|---|---|---|
-| IGDB | 필수 | Twitch Client ID + App Access Token (2단계 인증을 켠 Twitch 계정 필요) | 초당 4회 | 비상업적 이용 무료, Twitch 개발자 약관 준수 | https://api-docs.igdb.com |
-| Steam Store (appdetails) | 필수 | 없음 | 약 5분당 200회 (비공식) | 공식 문서가 없는 비공식 엔드포인트 | https://store.steampowered.com/api/appdetails |
-| CheapShark | 필수 | 없음. 단, 서비스를 식별하는 User-Agent 필수 | 명시된 한도 없음, 과다 호출 시 429 | 출처 표기 권장, 과도한 호출 자제 | https://apidocs.cheapshark.com |
-| Steam Web API | 확장 | API 키 (5달러 이상 결제 이력이 있는 계정) | 하루 100,000회 | Steam Web API 이용약관, 비공개 프로필은 조회 불가 | https://steamcommunity.com/dev |
+공식 문서는 2026-11-19에 다시 확인했다 ([기획검증결과.md](기획검증결과.md) 4절).
 
-> 호출 한도는 각 공식 문서에서 다시 확인해 갱신한다. CheapShark User-Agent 요구는 2026-11-19 실제 호출에서 확인했다.
+| API | 범위 | 인증 | 호출 한도 | 이용 조건과 지키는 방법 | 문서 |
+|---|---|---|---|---|---|
+| IGDB | 필수 | Twitch Client ID + App Access Token (2단계 인증을 켠 Twitch 계정) | 초당 4회, 넘으면 429 | 비상업적 이용 무료 (Twitch Developer Service Agreement). 요청당 IGDB 호출은 회차마다 1회 | https://api-docs.igdb.com |
+| Steam Store (appdetails) | 필수 | 없음 | 공식 한도 없음 (비공식 엔드포인트) | 공식 문서가 없다. 동시 4건까지, 인원이 맞는 후보만 조회, 세션 캐시 30분 | https://store.steampowered.com/api/appdetails |
+| CheapShark | 필수 | 없음. 식별 가능한 User-Agent 필수 | 공개 수치 없음. 과다 호출 시 429와 `Retry-After` 동안 차단 | 사용자 요청에 대한 호출만 하고 자동 수집하지 않음. 할인 링크는 CheapShark 리다이렉트 링크 사용. 가격은 USD | https://apidocs.cheapshark.com |
+| Steam Web API | 확장 | API 키 (5달러 이상 결제 이력이 있는 계정) | 하루 100,000회 | 키 비공개 유지. 사용자 데이터는 그 사용자가 요청할 때만 조회 | https://steamcommunity.com/dev/apiterms |
 
 ---
 

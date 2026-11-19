@@ -22,7 +22,7 @@ SAMPLES = ROOT / "docs" / "api_samples"
 KST = timezone(timedelta(hours=9))
 TIMEOUT = 10
 
-load_dotenv(ROOT / ".env")
+load_dotenv(ROOT / ".env", override=True)
 
 # CheapShark는 일반 User-Agent를 400으로 거절한다(2026-11-19 확인).
 UA = os.getenv("CHEAPSHARK_USER_AGENT") or "GamePlayPlanner/0.1 (student project; python-requests)"
