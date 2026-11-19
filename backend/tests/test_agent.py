@@ -137,6 +137,39 @@ def test_followup_changes_only_budget_and_uses_cache(tmp_path):
     assert "tool_cache_hit" in types(second)
 
 
+def test_followup_other_games_excludes_previous(tmp_path):
+    other = "같은 조건에서 다른 게임으로 추천해 줘."
+    analyses = {R1: R1_SPEC, other: {"intent": "plan_create", "is_followup": True, "exclude_previous": True,
+                                     "exclude_text": "다른 게임으로"}}
+    search = FakeSearch({("coop", 0, ()): PAGE0, ("coop", 5, ()): [item(6, "Cheap Coop", 5, 202)]})
+    c, _, details, _, _ = make(tmp_path, search=search, analyses=analyses)
+    first = c.runner.run(None, R1)
+    second = c.runner.run(first["session_id"], other)
+    assert [x["name"] for x in second["reply"]["recommendations"]] == ["Cheap Coop"]
+    reasons = {e["name"]: e["reason_code"] for e in second["reply"]["excluded"]}
+    assert reasons["Big Coop"] == "ALREADY_RECOMMENDED"
+    assert second["replans"][0]["change"] == "다음 페이지 탐색"          # 남은 후보가 없어 다음 페이지에서 찾음
+    assert details.calls == [[101, 104], [202]]                            # 이미 조회한 가격은 캐시 사용
+    assert any("직전에 추천한 게임 1개" in n for n in second["reply"]["notices"])
+    cond = next(t for t in second["trace"] if t["type"] == "conditions_extracted")["payload"]
+    assert cond["changed_fields"] == ["exclude_igdb_ids"] and cond["conditions"]["party_size"] == 3
+    third = c.runner.run(first["session_id"], other)                       # 한 번 더: 앞의 두 추천을 모두 뺌
+    assert {e["name"] for e in third["reply"]["excluded"] if e["reason_code"] == "ALREADY_RECOMMENDED"} == {"Big Coop", "Cheap Coop"}
+
+
+def test_exclude_previous_needs_evidence_and_history():
+    msg = "같은 조건에서 다른 게임으로 추천해 줘."
+    memory = {"conditions": {"party_size": 3, "game_mode": "coop"}, "last_recommendations": [{"rank": 1, "name": "A", "igdb_id": 7}]}
+    ok = apply_rules(msg, analysis(is_followup=True, exclude_previous=True, exclude_text="다른 게임으로"), memory)
+    assert ok["conditions"]["exclude_igdb_ids"] == [7] and ok["conditions"]["party_size"] == 3
+    by_rule = apply_rules("이거 말고 또 다른 거 있어?", analysis(is_followup=False), memory)   # LLM이 표시하지 않아도 규칙으로 인식
+    assert by_rule["conditions"]["exclude_igdb_ids"] == [7] and by_rule["conditions"]["party_size"] == 3
+    no_evidence = apply_rules("새로운 걸로 추천해 줘", analysis(is_followup=True, exclude_previous=True, exclude_text="새로운 걸로"), memory)
+    assert "exclude_igdb_ids" not in no_evidence["conditions"]
+    no_history = apply_rules(msg, analysis(is_followup=True, exclude_previous=True, exclude_text="다른 게임으로"), {})
+    assert "exclude_igdb_ids" not in no_history["conditions"]
+
+
 def test_plan_confirm_saves_and_reports_overlap(tmp_path):
     confirm = "1번으로 저장해 줘"
     analyses = {R1: R1_SPEC, confirm: {"intent": "plan_confirm", "selection_rank": 1, "selection_text": "1번"}}

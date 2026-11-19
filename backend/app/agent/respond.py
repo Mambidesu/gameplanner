@@ -91,7 +91,8 @@ def _criteria(cond: dict, rp: dict, analysis: dict) -> dict[str, Any]:
             "genres": cond.get("genres") or [], "genres_applied": rp.get("genres", cond.get("genres") or []),
             "genre_strict": cond.get("genre_strict"), "platform": cond.get("platform", "pc"),
             "play_date": cond.get("play_date"), "start_time": cond.get("start_time"), "end_time": cond.get("end_time"),
-            "defaults_applied": analysis.get("defaults_applied", []), "formulas": formulas}
+            "defaults_applied": analysis.get("defaults_applied", []), "formulas": formulas,
+            "excluded_previous": len(cond.get("exclude_igdb_ids") or [])}
 
 
 def _evidence(records: list[dict], details: dict) -> list[dict[str, Any]]:
@@ -144,6 +145,8 @@ def _recommendation_reply(state: AgentState, ctx: RunContext) -> tuple[str, dict
         if r["player_estimated"]:
             notices.append(f"{r['name']}의 최대 인원은 PC 항목이 없어 플랫폼 미지정 값을 썼어요 (추정).")
     crit = reply["criteria"]
+    if crit["excluded_previous"]:
+        notices.append(f"직전에 추천한 게임 {crit['excluded_previous']}개는 빼고 찾았어요.")
     if crit["game_mode_relaxed"]:
         notices.append("협동 게임에서 찾지 못해 멀티플레이 게임까지 넓혀 찾았어요.")
     if crit["genres"] and not crit["genres_applied"]:
@@ -160,7 +163,8 @@ def _recommendation_reply(state: AgentState, ctx: RunContext) -> tuple[str, dict
         notices.append(f"재계획 {rp.get('count', 0)}회까지 조건을 모두 충족하는 게임을 찾지 못했어요.")
     reply["notices"] = notices
 
-    payload = {"criteria": {k: crit[k] for k in ("party_size", "budget_krw", "game_mode_applied", "game_mode_relaxed", "genres_applied")},
+    payload = {"criteria": {k: crit[k] for k in ("party_size", "budget_krw", "game_mode_applied", "game_mode_relaxed", "genres_applied",
+                                                 "excluded_previous")},
                "recommendations": [{k: r[k] for k in ("rank", "name", "max_players", "price_krw", "total_cost_krw", "is_free", "discount_pct")}
                                    | {"deal": r["deal"]} for r in recs],
                "excluded_count": len(ev["excluded"]), "excluded_by_reason": ev.get("excluded_by_reason", {}),
@@ -286,6 +290,9 @@ def update_memory(state: AgentState, ctx: RunContext, reply: dict) -> None:
     if intent == "plan_create" and cond and not state.get("clarify"):
         m["conditions"] = {k: cond[k] for k in CARRY_FIELDS if k in cond}
     if reply["kind"] == "recommendation":
+        # 다음 "다른 게임으로" 요청에서 뺄 게임: 이번에 제외한 게임 + 이번 추천
+        m["shown_igdb_ids"] = list(dict.fromkeys(list(cond.get("exclude_igdb_ids") or [])
+                                                 + [r["igdb_id"] for r in reply["recommendations"] if r.get("igdb_id")]))
         m["last_recommendations"] = [
             {k: r.get(k) for k in ("rank", "name", "igdb_id", "steam_appid", "max_players", "player_basis", "price_krw",
                                    "total_cost_krw", "price_checked_at", "store_url")} for r in reply["recommendations"]]

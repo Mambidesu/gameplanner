@@ -1,15 +1,15 @@
 {
-  "session_id": "s_db9439cb19a7",
+  "session_id": "s_852a5eed757e",
   "runs": [
     {
-      "run_id": "r_8a547c43a05c",
-      "started_at": "2026-11-19T14:55:38.831+09:00",
+      "run_id": "r_32cad8df369c",
+      "started_at": "2026-11-19T15:42:50.935+09:00",
       "status": "ok",
       "replan_count": 3,
       "events": [
         {
           "seq": 1,
-          "ts": "2026-11-19T14:55:38.831+09:00",
+          "ts": "2026-11-19T15:42:50.935+09:00",
           "type": "run_started",
           "node": null,
           "payload": {
@@ -18,7 +18,7 @@
         },
         {
           "seq": 2,
-          "ts": "2026-11-19T14:55:38.836+09:00",
+          "ts": "2026-11-19T15:42:50.940+09:00",
           "type": "node_entered",
           "node": "analyze",
           "payload": {
@@ -27,22 +27,22 @@
         },
         {
           "seq": 3,
-          "ts": "2026-11-19T14:55:41.421+09:00",
+          "ts": "2026-11-19T15:42:54.552+09:00",
           "type": "llm_decision",
           "node": "analyze",
           "payload": {
             "kind": "intent",
             "decision": "plan_create",
-            "reason": "사용자가 4명이서 내일 밤 9시에 협동 게임을 총 2만 원 예산으로 하려는 계획을 요청했기 때문",
+            "reason": "사용자가 4명이서 내일 밤 9시에 협동 게임을 총 2만 원 안으로 하려고 계획을 요청했기 때문에.",
             "is_followup": false,
             "model": "gpt-4.1-mini",
-            "elapsed_ms": 2581,
+            "elapsed_ms": 3608,
             "fallback": false
           }
         },
         {
           "seq": 4,
-          "ts": "2026-11-19T14:55:41.428+09:00",
+          "ts": "2026-11-19T15:42:54.557+09:00",
           "type": "conditions_extracted",
           "node": "analyze",
           "payload": {
@@ -68,21 +68,22 @@
         },
         {
           "seq": 5,
-          "ts": "2026-11-19T14:55:41.431+09:00",
+          "ts": "2026-11-19T15:42:54.562+09:00",
           "type": "node_exited",
           "node": "analyze",
           "payload": {
             "round": 0,
-            "elapsed_ms": 2592,
+            "elapsed_ms": 3619,
             "summary": {
               "intent": "plan_create",
+              "intent_reason": "사용자가 4명이서 내일 밤 9시에 협동 게임을 총 2만 원 안으로 하려고 계획을 요청했기 때문에.",
               "route": "plan"
             }
           }
         },
         {
           "seq": 6,
-          "ts": "2026-11-19T14:55:41.434+09:00",
+          "ts": "2026-11-19T15:42:54.567+09:00",
           "type": "node_entered",
           "node": "plan",
           "payload": {
@@ -91,7 +92,7 @@
         },
         {
           "seq": 7,
-          "ts": "2026-11-19T14:55:43.180+09:00",
+          "ts": "2026-11-19T15:42:56.050+09:00",
           "type": "llm_decision",
           "node": "plan",
           "payload": {
@@ -100,15 +101,15 @@
               "search_games",
               "get_game_details"
             ],
-            "reason": "search_games: 4명이서 협동 게임을 할 수 있는 PC 게임 후보를 찾기 위해 min_players=4, game_mode=coop, platform=pc 조건으로 게임을 검색한다.; get_game_details: 검색된 후보 게임들의 현재 한국 원화 가격과 할인율 정보를 얻어 총 예산 2만 원 이내로 구매 가능한지 판단하기 위해 Steam AppID를 이용해 게임 상세 정보를 조회한다.",
+            "reason": "search_games: 4명이서 협동 게임을 할 수 있는 PC 게임 후보를 찾기 위해 min_players=4, game_mode='coop', platform='pc' 조건으로 검색한다.; get_game_details: 검색된 후보 게임들의 현재 가격과 할인 정보를 확인하여 총 예산 2만 원 이내에 가능한지 판단하기 위해 Steam AppID를 이용해 게임 상세 정보를 조회한다.",
             "model": "gpt-4.1-mini",
-            "elapsed_ms": 1741,
+            "elapsed_ms": 1480,
             "fallback": false
           }
         },
         {
           "seq": 8,
-          "ts": "2026-11-19T14:55:43.188+09:00",
+          "ts": "2026-11-19T15:42:56.054+09:00",
           "type": "plan_created",
           "node": "plan",
           "payload": {
@@ -135,7 +136,7 @@
                   "platform"
                 ],
                 "input_from": null,
-                "reason": "4명이서 협동 게임을 할 수 있는 PC 게임 후보를 찾기 위해 min_players=4, game_mode=coop, platform=pc 조건으로 게임을 검색한다."
+                "reason": "4명이서 협동 게임을 할 수 있는 PC 게임 후보를 찾기 위해 min_players=4, game_mode='coop', platform='pc' 조건으로 검색한다."
               },
               {
                 "step_id": "s2",
@@ -144,7 +145,7 @@
                 "args": {},
                 "fixed_args": [],
                 "input_from": "s1.items[status=OK & max_players>=party_size].steam_appid",
-                "reason": "검색된 후보 게임들의 현재 한국 원화 가격과 할인율 정보를 얻어 총 예산 2만 원 이내로 구매 가능한지 판단하기 위해 Steam AppID를 이용해 게임 상세 정보를 조회한다."
+                "reason": "검색된 후보 게임들의 현재 가격과 할인 정보를 확인하여 총 예산 2만 원 이내에 가능한지 판단하기 위해 Steam AppID를 이용해 게임 상세 정보를 조회한다."
               },
               {
                 "step_id": "s3",
@@ -160,12 +161,12 @@
         },
         {
           "seq": 9,
-          "ts": "2026-11-19T14:55:43.188+09:00",
+          "ts": "2026-11-19T15:42:56.058+09:00",
           "type": "node_exited",
           "node": "plan",
           "payload": {
             "round": 0,
-            "elapsed_ms": 1753,
+            "elapsed_ms": 1488,
             "summary": {
               "round": 0,
               "source": "llm+rule",
@@ -179,7 +180,7 @@
         },
         {
           "seq": 10,
-          "ts": "2026-11-19T14:55:43.188+09:00",
+          "ts": "2026-11-19T15:42:56.063+09:00",
           "type": "node_entered",
           "node": "execute",
           "payload": {
@@ -188,7 +189,7 @@
         },
         {
           "seq": 11,
-          "ts": "2026-11-19T14:55:43.199+09:00",
+          "ts": "2026-11-19T15:42:56.066+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -208,7 +209,7 @@
         },
         {
           "seq": 12,
-          "ts": "2026-11-19T14:55:43.935+09:00",
+          "ts": "2026-11-19T15:42:56.610+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -222,14 +223,14 @@
               "NO_STEAM_ID": 1
             },
             "estimated": false,
-            "elapsed_ms": 733,
+            "elapsed_ms": 541,
             "notes": [],
             "defaults_applied": []
           }
         },
         {
           "seq": 13,
-          "ts": "2026-11-19T14:55:43.937+09:00",
+          "ts": "2026-11-19T15:42:56.618+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -252,7 +253,7 @@
         },
         {
           "seq": 14,
-          "ts": "2026-11-19T14:55:44.877+09:00",
+          "ts": "2026-11-19T15:42:57.607+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -264,19 +265,19 @@
               "OK": 7
             },
             "estimated": false,
-            "elapsed_ms": 929,
+            "elapsed_ms": 984,
             "notes": [],
             "defaults_applied": []
           }
         },
         {
           "seq": 15,
-          "ts": "2026-11-19T14:55:44.883+09:00",
+          "ts": "2026-11-19T15:42:57.614+09:00",
           "type": "node_exited",
           "node": "execute",
           "payload": {
             "round": 0,
-            "elapsed_ms": 1684,
+            "elapsed_ms": 1547,
             "summary": {
               "candidates": 10,
               "details": 7,
@@ -287,7 +288,7 @@
         },
         {
           "seq": 16,
-          "ts": "2026-11-19T14:55:44.887+09:00",
+          "ts": "2026-11-19T15:42:57.620+09:00",
           "type": "node_entered",
           "node": "judge",
           "payload": {
@@ -296,7 +297,7 @@
         },
         {
           "seq": 17,
-          "ts": "2026-11-19T14:55:44.887+09:00",
+          "ts": "2026-11-19T15:42:57.625+09:00",
           "type": "judgement_made",
           "node": "judge",
           "payload": {
@@ -317,7 +318,7 @@
         },
         {
           "seq": 18,
-          "ts": "2026-11-19T14:55:44.887+09:00",
+          "ts": "2026-11-19T15:42:57.629+09:00",
           "type": "replan_started",
           "node": "judge",
           "payload": {
@@ -329,12 +330,12 @@
         },
         {
           "seq": 19,
-          "ts": "2026-11-19T14:55:44.887+09:00",
+          "ts": "2026-11-19T15:42:57.634+09:00",
           "type": "node_exited",
           "node": "judge",
           "payload": {
             "round": 0,
-            "elapsed_ms": 6,
+            "elapsed_ms": 9,
             "summary": {
               "decision": "replan",
               "passed": 0
@@ -343,7 +344,7 @@
         },
         {
           "seq": 20,
-          "ts": "2026-11-19T14:55:44.901+09:00",
+          "ts": "2026-11-19T15:42:57.639+09:00",
           "type": "node_entered",
           "node": "plan",
           "payload": {
@@ -352,7 +353,7 @@
         },
         {
           "seq": 21,
-          "ts": "2026-11-19T14:55:44.903+09:00",
+          "ts": "2026-11-19T15:42:57.643+09:00",
           "type": "plan_created",
           "node": "plan",
           "payload": {
@@ -402,12 +403,12 @@
         },
         {
           "seq": 22,
-          "ts": "2026-11-19T14:55:44.903+09:00",
+          "ts": "2026-11-19T15:42:57.647+09:00",
           "type": "node_exited",
           "node": "plan",
           "payload": {
             "round": 1,
-            "elapsed_ms": 3,
+            "elapsed_ms": 4,
             "summary": {
               "round": 1,
               "source": "replan_rule",
@@ -421,7 +422,7 @@
         },
         {
           "seq": 23,
-          "ts": "2026-11-19T14:55:44.903+09:00",
+          "ts": "2026-11-19T15:42:57.651+09:00",
           "type": "node_entered",
           "node": "execute",
           "payload": {
@@ -430,7 +431,7 @@
         },
         {
           "seq": 24,
-          "ts": "2026-11-19T14:55:44.903+09:00",
+          "ts": "2026-11-19T15:42:57.656+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -450,7 +451,7 @@
         },
         {
           "seq": 25,
-          "ts": "2026-11-19T14:55:45.588+09:00",
+          "ts": "2026-11-19T15:42:58.358+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -464,7 +465,7 @@
               "NO_STEAM_ID": 2
             },
             "estimated": true,
-            "elapsed_ms": 671,
+            "elapsed_ms": 698,
             "notes": [
               "PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: Rocket League, Dragon Age: Inquisition"
             ],
@@ -473,7 +474,7 @@
         },
         {
           "seq": 26,
-          "ts": "2026-11-19T14:55:45.588+09:00",
+          "ts": "2026-11-19T15:42:58.365+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -496,7 +497,7 @@
         },
         {
           "seq": 27,
-          "ts": "2026-11-19T14:55:46.405+09:00",
+          "ts": "2026-11-19T15:42:59.301+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -509,19 +510,19 @@
               "NO_PRICE": 1
             },
             "estimated": false,
-            "elapsed_ms": 798,
+            "elapsed_ms": 933,
             "notes": [],
             "defaults_applied": []
           }
         },
         {
           "seq": 28,
-          "ts": "2026-11-19T14:55:46.406+09:00",
+          "ts": "2026-11-19T15:42:59.307+09:00",
           "type": "node_exited",
           "node": "execute",
           "payload": {
             "round": 1,
-            "elapsed_ms": 1496,
+            "elapsed_ms": 1652,
             "summary": {
               "candidates": 20,
               "details": 14,
@@ -532,7 +533,7 @@
         },
         {
           "seq": 29,
-          "ts": "2026-11-19T14:55:46.406+09:00",
+          "ts": "2026-11-19T15:42:59.313+09:00",
           "type": "node_entered",
           "node": "judge",
           "payload": {
@@ -541,7 +542,7 @@
         },
         {
           "seq": 30,
-          "ts": "2026-11-19T14:55:46.406+09:00",
+          "ts": "2026-11-19T15:42:59.318+09:00",
           "type": "judgement_made",
           "node": "judge",
           "payload": {
@@ -563,7 +564,7 @@
         },
         {
           "seq": 31,
-          "ts": "2026-11-19T14:55:46.421+09:00",
+          "ts": "2026-11-19T15:42:59.324+09:00",
           "type": "replan_started",
           "node": "judge",
           "payload": {
@@ -575,12 +576,12 @@
         },
         {
           "seq": 32,
-          "ts": "2026-11-19T14:55:46.424+09:00",
+          "ts": "2026-11-19T15:42:59.329+09:00",
           "type": "node_exited",
           "node": "judge",
           "payload": {
             "round": 1,
-            "elapsed_ms": 7,
+            "elapsed_ms": 10,
             "summary": {
               "decision": "replan",
               "passed": 0
@@ -589,7 +590,7 @@
         },
         {
           "seq": 33,
-          "ts": "2026-11-19T14:55:46.428+09:00",
+          "ts": "2026-11-19T15:42:59.335+09:00",
           "type": "node_entered",
           "node": "plan",
           "payload": {
@@ -598,7 +599,7 @@
         },
         {
           "seq": 34,
-          "ts": "2026-11-19T14:55:46.431+09:00",
+          "ts": "2026-11-19T15:42:59.339+09:00",
           "type": "plan_created",
           "node": "plan",
           "payload": {
@@ -670,12 +671,12 @@
         },
         {
           "seq": 35,
-          "ts": "2026-11-19T14:55:46.434+09:00",
+          "ts": "2026-11-19T15:42:59.343+09:00",
           "type": "node_exited",
           "node": "plan",
           "payload": {
             "round": 2,
-            "elapsed_ms": 3,
+            "elapsed_ms": 4,
             "summary": {
               "round": 2,
               "source": "replan_rule",
@@ -689,7 +690,7 @@
         },
         {
           "seq": 36,
-          "ts": "2026-11-19T14:55:46.438+09:00",
+          "ts": "2026-11-19T15:42:59.349+09:00",
           "type": "node_entered",
           "node": "execute",
           "payload": {
@@ -698,7 +699,7 @@
         },
         {
           "seq": 37,
-          "ts": "2026-11-19T14:55:46.441+09:00",
+          "ts": "2026-11-19T15:42:59.354+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -740,7 +741,7 @@
         },
         {
           "seq": 38,
-          "ts": "2026-11-19T14:55:46.888+09:00",
+          "ts": "2026-11-19T15:43:00.072+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -754,7 +755,7 @@
               "NO_STEAM_ID": 2
             },
             "estimated": true,
-            "elapsed_ms": 444,
+            "elapsed_ms": 713,
             "notes": [
               "PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: Tomb Raider"
             ],
@@ -763,7 +764,7 @@
         },
         {
           "seq": 39,
-          "ts": "2026-11-19T14:55:46.896+09:00",
+          "ts": "2026-11-19T15:43:00.078+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -783,7 +784,7 @@
         },
         {
           "seq": 40,
-          "ts": "2026-11-19T14:55:47.328+09:00",
+          "ts": "2026-11-19T15:43:00.736+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -796,14 +797,14 @@
               "NO_PRICE": 1
             },
             "estimated": false,
-            "elapsed_ms": 428,
+            "elapsed_ms": 653,
             "notes": [],
             "defaults_applied": []
           }
         },
         {
           "seq": 41,
-          "ts": "2026-11-19T14:55:47.334+09:00",
+          "ts": "2026-11-19T15:43:00.740+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -821,7 +822,7 @@
         },
         {
           "seq": 42,
-          "ts": "2026-11-19T14:55:47.705+09:00",
+          "ts": "2026-11-19T15:43:01.137+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -833,19 +834,19 @@
               "OK": 1
             },
             "estimated": false,
-            "elapsed_ms": 367,
+            "elapsed_ms": 392,
             "notes": [],
             "defaults_applied": []
           }
         },
         {
           "seq": 43,
-          "ts": "2026-11-19T14:55:47.715+09:00",
+          "ts": "2026-11-19T15:43:01.142+09:00",
           "type": "node_exited",
           "node": "execute",
           "payload": {
             "round": 2,
-            "elapsed_ms": 1274,
+            "elapsed_ms": 1788,
             "summary": {
               "candidates": 30,
               "details": 19,
@@ -856,7 +857,7 @@
         },
         {
           "seq": 44,
-          "ts": "2026-11-19T14:55:47.722+09:00",
+          "ts": "2026-11-19T15:43:01.148+09:00",
           "type": "node_entered",
           "node": "judge",
           "payload": {
@@ -865,7 +866,7 @@
         },
         {
           "seq": 45,
-          "ts": "2026-11-19T14:55:47.726+09:00",
+          "ts": "2026-11-19T15:43:01.155+09:00",
           "type": "judgement_made",
           "node": "judge",
           "payload": {
@@ -887,7 +888,7 @@
         },
         {
           "seq": 46,
-          "ts": "2026-11-19T14:55:47.730+09:00",
+          "ts": "2026-11-19T15:43:01.160+09:00",
           "type": "replan_started",
           "node": "judge",
           "payload": {
@@ -899,12 +900,12 @@
         },
         {
           "seq": 47,
-          "ts": "2026-11-19T14:55:47.733+09:00",
+          "ts": "2026-11-19T15:43:01.164+09:00",
           "type": "node_exited",
           "node": "judge",
           "payload": {
             "round": 2,
-            "elapsed_ms": 7,
+            "elapsed_ms": 12,
             "summary": {
               "decision": "replan",
               "passed": 0
@@ -913,7 +914,7 @@
         },
         {
           "seq": 48,
-          "ts": "2026-11-19T14:55:47.736+09:00",
+          "ts": "2026-11-19T15:43:01.174+09:00",
           "type": "node_entered",
           "node": "plan",
           "payload": {
@@ -922,7 +923,7 @@
         },
         {
           "seq": 49,
-          "ts": "2026-11-19T14:55:47.736+09:00",
+          "ts": "2026-11-19T15:43:01.178+09:00",
           "type": "plan_created",
           "node": "plan",
           "payload": {
@@ -994,12 +995,12 @@
         },
         {
           "seq": 50,
-          "ts": "2026-11-19T14:55:47.736+09:00",
+          "ts": "2026-11-19T15:43:01.184+09:00",
           "type": "node_exited",
           "node": "plan",
           "payload": {
             "round": 3,
-            "elapsed_ms": 3,
+            "elapsed_ms": 6,
             "summary": {
               "round": 3,
               "source": "replan_rule",
@@ -1013,7 +1014,7 @@
         },
         {
           "seq": 51,
-          "ts": "2026-11-19T14:55:47.736+09:00",
+          "ts": "2026-11-19T15:43:01.190+09:00",
           "type": "node_entered",
           "node": "execute",
           "payload": {
@@ -1022,7 +1023,7 @@
         },
         {
           "seq": 52,
-          "ts": "2026-11-19T14:55:47.736+09:00",
+          "ts": "2026-11-19T15:43:01.195+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -1064,7 +1065,7 @@
         },
         {
           "seq": 53,
-          "ts": "2026-11-19T14:55:48.234+09:00",
+          "ts": "2026-11-19T15:43:01.848+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -1078,7 +1079,7 @@
               "NO_PLAYER_INFO": 4
             },
             "estimated": true,
-            "elapsed_ms": 479,
+            "elapsed_ms": 645,
             "notes": [
               "PC 항목이 없어 플랫폼 미지정 인원 값을 쓴 게임: BioShock 2, Dead Space 2, Battlefield 1"
             ],
@@ -1087,7 +1088,7 @@
         },
         {
           "seq": 54,
-          "ts": "2026-11-19T14:55:48.241+09:00",
+          "ts": "2026-11-19T15:43:01.855+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -1107,7 +1108,7 @@
         },
         {
           "seq": 55,
-          "ts": "2026-11-19T14:55:48.688+09:00",
+          "ts": "2026-11-19T15:43:02.388+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -1119,19 +1120,19 @@
               "OK": 4
             },
             "estimated": false,
-            "elapsed_ms": 443,
+            "elapsed_ms": 528,
             "notes": [],
             "defaults_applied": []
           }
         },
         {
           "seq": 56,
-          "ts": "2026-11-19T14:55:48.689+09:00",
+          "ts": "2026-11-19T15:43:02.393+09:00",
           "type": "node_exited",
           "node": "execute",
           "payload": {
             "round": 3,
-            "elapsed_ms": 941,
+            "elapsed_ms": 1198,
             "summary": {
               "candidates": 40,
               "details": 23,
@@ -1142,7 +1143,7 @@
         },
         {
           "seq": 57,
-          "ts": "2026-11-19T14:55:48.689+09:00",
+          "ts": "2026-11-19T15:43:02.400+09:00",
           "type": "node_entered",
           "node": "judge",
           "payload": {
@@ -1151,7 +1152,7 @@
         },
         {
           "seq": 58,
-          "ts": "2026-11-19T14:55:48.689+09:00",
+          "ts": "2026-11-19T15:43:02.406+09:00",
           "type": "judgement_made",
           "node": "judge",
           "payload": {
@@ -1172,12 +1173,12 @@
         },
         {
           "seq": 59,
-          "ts": "2026-11-19T14:55:48.689+09:00",
+          "ts": "2026-11-19T15:43:02.410+09:00",
           "type": "node_exited",
           "node": "judge",
           "payload": {
             "round": 3,
-            "elapsed_ms": 3,
+            "elapsed_ms": 4,
             "summary": {
               "decision": "enrich",
               "passed": 1
@@ -1186,7 +1187,7 @@
         },
         {
           "seq": 60,
-          "ts": "2026-11-19T14:55:48.704+09:00",
+          "ts": "2026-11-19T15:43:02.419+09:00",
           "type": "node_entered",
           "node": "execute",
           "payload": {
@@ -1195,7 +1196,7 @@
         },
         {
           "seq": 61,
-          "ts": "2026-11-19T14:55:48.704+09:00",
+          "ts": "2026-11-19T15:43:02.423+09:00",
           "type": "tool_called",
           "node": "execute",
           "payload": {
@@ -1212,7 +1213,7 @@
         },
         {
           "seq": 62,
-          "ts": "2026-11-19T14:55:49.074+09:00",
+          "ts": "2026-11-19T15:43:02.896+09:00",
           "type": "tool_returned",
           "node": "execute",
           "payload": {
@@ -1224,7 +1225,7 @@
               "NO_DEAL": 1
             },
             "estimated": false,
-            "elapsed_ms": 361,
+            "elapsed_ms": 469,
             "notes": [
               "가격은 USD 기준 참고 정보이며 예산 판단에는 쓰지 않습니다."
             ],
@@ -1233,12 +1234,12 @@
         },
         {
           "seq": 63,
-          "ts": "2026-11-19T14:55:49.080+09:00",
+          "ts": "2026-11-19T15:43:02.904+09:00",
           "type": "node_exited",
           "node": "execute",
           "payload": {
             "round": 3,
-            "elapsed_ms": 370,
+            "elapsed_ms": 481,
             "summary": {
               "candidates": 40,
               "details": 23,
@@ -1249,7 +1250,7 @@
         },
         {
           "seq": 64,
-          "ts": "2026-11-19T14:55:49.085+09:00",
+          "ts": "2026-11-19T15:43:02.909+09:00",
           "type": "node_entered",
           "node": "judge",
           "payload": {
@@ -1258,7 +1259,7 @@
         },
         {
           "seq": 65,
-          "ts": "2026-11-19T14:55:49.088+09:00",
+          "ts": "2026-11-19T15:43:02.911+09:00",
           "type": "node_exited",
           "node": "judge",
           "payload": {
@@ -1272,7 +1273,7 @@
         },
         {
           "seq": 66,
-          "ts": "2026-11-19T14:55:49.088+09:00",
+          "ts": "2026-11-19T15:43:02.917+09:00",
           "type": "node_entered",
           "node": "respond",
           "payload": {
@@ -1281,7 +1282,7 @@
         },
         {
           "seq": 67,
-          "ts": "2026-11-19T14:55:50.437+09:00",
+          "ts": "2026-11-19T15:43:04.338+09:00",
           "type": "llm_decision",
           "node": "respond",
           "payload": {
@@ -1289,18 +1290,18 @@
             "decision": "llm",
             "reason": "응답 구조로 문장 생성",
             "model": "gpt-4.1-mini",
-            "elapsed_ms": 1354,
+            "elapsed_ms": 1417,
             "fallback": false
           }
         },
         {
           "seq": 68,
-          "ts": "2026-11-19T14:55:50.454+09:00",
+          "ts": "2026-11-19T15:43:04.346+09:00",
           "type": "node_exited",
           "node": "respond",
           "payload": {
             "round": 3,
-            "elapsed_ms": 1362,
+            "elapsed_ms": 1424,
             "summary": {
               "kind": "recommendation",
               "status": "ok"
@@ -1309,13 +1310,13 @@
         },
         {
           "seq": 69,
-          "ts": "2026-11-19T14:55:50.462+09:00",
+          "ts": "2026-11-19T15:43:04.358+09:00",
           "type": "run_finished",
           "node": null,
           "payload": {
             "status": "ok",
             "reply_kind": "recommendation",
-            "elapsed_ms": 11635,
+            "elapsed_ms": 13423,
             "llm_calls": 3,
             "tool_calls": 10,
             "cache_hits": 0,

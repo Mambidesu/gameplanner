@@ -26,14 +26,18 @@ def _rec(c: dict, d: dict, party: int, budget: int | None) -> dict[str, Any]:
     }
 
 
-def evaluate(candidates: list[dict], details: dict[str, dict], party: int, budget: int | None) -> dict[str, Any]:
+def evaluate(candidates: list[dict], details: dict[str, dict], party: int, budget: int | None,
+             exclude_ids: set[int] | None = None) -> dict[str, Any]:
     """후보 하나는 정해진 순서대로 확인하고, 처음 걸린 사유 하나로 제외한다 (Agent설계 7.1)."""
+    exclude_ids = exclude_ids or set()
     passed, excluded = [], []
     for c in candidates:
         basis = BASIS_KR.get(c.get("player_basis"), "")
         code = reason = None
         d = details.get(str(c.get("steam_appid")))
-        if c["status"] == "NO_PLAYER_INFO":
+        if c.get("igdb_id") in exclude_ids:
+            code, reason = "ALREADY_RECOMMENDED", "직전에 추천한 게임이라 이번에는 뺐어요"
+        elif c["status"] == "NO_PLAYER_INFO":
             code, reason = "NO_PLAYER_INFO", f"PC 기준 {basis} 인원 정보가 없어 판단하지 않았어요"
         elif c["status"] == "NO_STEAM_ID":
             code, reason = "NO_STEAM_ID", "Steam에서 파는 게임이 아니라 가격을 확인할 수 없어요"
@@ -53,7 +57,8 @@ def evaluate(candidates: list[dict], details: dict[str, dict], party: int, budge
             excluded.append({"name": c.get("name"), "steam_appid": c.get("steam_appid"), "reason_code": code, "reason": reason})
     return {"passed": passed, "excluded": excluded,
             "excluded_by_reason": dict(Counter(e["reason_code"] for e in excluded)),
-            "reverse_criteria": reverse_criteria(candidates, details, party, budget, bool(passed))}
+            "reverse_criteria": reverse_criteria([c for c in candidates if c.get("igdb_id") not in exclude_ids],
+                                                 details, party, budget, bool(passed))}
 
 
 def reverse_criteria(candidates: list[dict], details: dict[str, dict], party: int, budget: int | None,
@@ -121,7 +126,8 @@ def judge(state: AgentState, ctx: RunContext) -> dict[str, Any]:
     cond = state["conditions"]
     rp = dict(state["replan"])
     party, budget = cond["party_size"], cond.get("budget_krw")
-    ev = evaluate(state.get("candidates") or [], state.get("details") or {}, party, budget)
+    ev = evaluate(state.get("candidates") or [], state.get("details") or {}, party, budget,
+                  set(cond.get("exclude_igdb_ids") or []))
     has_enrich = any(s["phase"] == "enrich" for s in state["plan"]["steps"])
     limit_reached = False
     if ev["passed"]:
