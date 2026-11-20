@@ -66,4 +66,5 @@ class RunContext:
     plans: PlanService
     settings: Settings
     now: datetime
+    last_inspection: dict[str, Any] | None = None    # 심화 F3020: 같은 세션 직전 실행의 이상 징후 판정
     stats: dict[str, int] = field(default_factory=lambda: {"llm_calls": 0, "tool_calls": 0, "cache_hits": 0})

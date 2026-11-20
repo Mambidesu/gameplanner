@@ -387,6 +387,7 @@ flowchart LR
 | `plan_saved` | respond | `plan_id`, `overlaps` |
 | `run_finished` | API | `status`, `reply_kind`, `elapsed_ms`, `llm_calls`, `tool_calls`, `replan_count` |
 | `error` | 어디서나 | `where`, `code`, `message`(정제된 문구) |
+| `inspection_referenced` | plan | `run_id`(직전 실행), `verdict`, `warning_codes`, `action` (심화 F3020, 16.4절) |
 
 - 의도 분석 단계의 `llm_decision`에는 분류한 의도와 그 이유를 함께 싣는다 (F3012).
 - 이벤트에는 API 키, HTTP 헤더, 원본 응답을 넣지 않는다 (NF3001, NF3002).
@@ -404,6 +405,7 @@ flowchart LR
 | 분리 확인 | `LOGGING_AGENT_ENABLED=false`로 실행해도 메인 Agent가 정상 응답해야 한다 |
 | 조회·삭제 | 세션 목록, 세션 상세(실행 순서), 세션 삭제만 제공한다. 수정 기능은 두지 않는다 |
 | 화면 추적 | 대화 응답의 `trace`는 API 계층이 요청마다 붙이는 별도 구독자(추적 수집기)가 모은다. 로깅 Agent가 꺼져 있어도 화면 추적은 보인다 |
+| 이상 징후 판단 (심화) | `run_finished`를 받으면 그 실행의 로그를 규칙으로 판정하고, 이상일 때만 LLM으로 진단한다 (16절) |
 
 ---
 
@@ -439,6 +441,8 @@ flowchart LR
 | `DATA_DIR` | `backend/data` | SQLite 파일 위치 |
 | `CORS_ORIGINS` | `http://localhost:5500,http://127.0.0.1:5500` | 프론트엔드 주소 |
 | `PLANNER_ENV_FILE` | 저장소 루트의 `.env` | 다른 설정 파일 지정 (키 누락 상태를 재현하는 검증에 사용) |
+| `ANOMALY_REPLAN_THRESHOLD` | `REPLAN_LIMIT` 값 | 과도한 재계획으로 판정할 재계획 횟수 (심화 F3020) |
+| `DIAGNOSIS_ASYNC` | true | 이상 실행의 LLM 진단을 백그라운드에서 처리 (심화 F3020) |
 
 - 셸에 같은 이름의 환경변수가 있어도 `.env` 값을 우선한다 (`load_dotenv(override=True)`). 실제로 셸의 다른 `OPENAI_API_KEY` 때문에 API 키가 무시된 사례를 확인했다 (2026-11-19).
 
@@ -448,7 +452,65 @@ flowchart LR
 
 | 심화 | 이 설계에서 미리 준비한 것 |
 |---|---|
-| F3020 이상 징후 판단 | `plan_created.steps`와 `tool_called.step_id`를 대조하면 계획에 없던 호출을, `tool_called.args`를 비교하면 같은 입력 반복 호출을, `replan_started` 수로 과도한 재계획을 셀 수 있다. 근거 이벤트가 없으면 "판정 불가" |
+| F3020 이상 징후 판단 | **구현함 (16절).** `plan_created.steps`와 `tool_called.step_id` 대조, `tool_called.args` 비교, `replan_started` 수로 판정한다 |
 | F3021 Planner·Worker | 계획 단계 구조(`fixed_args`, `input_from`)를 Planner→Worker 작업 목록으로 그대로 쓴다. Worker의 LLM 판단 대상 실패 코드는 `NO_RESULT`, `INVALID_INPUT` |
 | F3022 RAG | 로컬 서버 API 툴 `search_documents`를 레지스트리에 추가하면 계획 단계의 Tool 선택에 자동으로 포함된다 |
 | F3023 캘린더 | `register_schedule(plan_id)`는 저장소에서 제목·시각을 읽는다. `get_schedule` 결과는 7.1절 판단에 "기존 일정과 겹침" 단계로 추가한다 |
+
+---
+
+## 16. 이상 징후 판단 (심화 F3020)
+
+로깅 Agent가 실행 로그를 근거로 이상 징후를 판정하고, 이상으로 판정한 실행에만 LLM으로 원인을 진단한다.
+코드: `backend/app/logging_agent/inspector.py`(판정), `diagnosis.py`(진단), `agent.py`(흐름), `data/inspections_repo.py`(저장).
+
+### 16.1 흐름
+
+```
+메인 Agent ──run_finished──> 이벤트 버스 ──> 로깅 Agent
+                                              ├─ 1) 이벤트 저장 (log_events)
+                                              ├─ 2) 그 실행의 로그를 읽어 규칙 판정 → run_inspections   (LLM 없음, 응답 전에 끝남)
+                                              └─ 3) 판정이 anomaly일 때만 LLM 진단 → run_diagnoses        (백그라운드 스레드)
+다음 요청 ──> 메인 Agent(계획 수립)가 같은 세션의 직전 판정을 읽어 참조 ──> inspection_referenced 이벤트
+```
+
+### 16.2 판정 규칙 (LLM 없이 이벤트 대조와 횟수 세기)
+
+| 규칙 | 경고 조건 | 근거 이벤트 | 판정 불가 조건 |
+|---|---|---|---|
+| `REPEATED_CALL` 같은 입력 반복 호출 | 같은 Tool이 같은 인자(정렬한 JSON)로 2회 이상 `tool_called` | `tool_called` | 실행 시작·종료(`run_started`, `run_finished`) 이벤트가 없어 호출 전체를 확인할 수 없을 때 |
+| `EXCESSIVE_REPLAN` 과도한 재계획 | `replan_started`가 기준 횟수(`ANOMALY_REPLAN_THRESHOLD`, 기본값은 재계획 상한 3) 이상 | `replan_started` | 계획 단계에 들어갔는데 `plan_created`나 판단 단계 이벤트가 없을 때. 계획 단계가 없는 실행(인사, 되묻기)은 해당 없음(정상) |
+| `UNPLANNED_TOOL` 계획에 없던 Tool 호출 | `tool_called`의 (단계 id, Tool)이 그 실행의 `plan_created.steps`에 없음 | `tool_called`, `plan_created` | Tool 호출은 있는데 `plan_created`가 없을 때 |
+
+- 규칙마다 `ok` / `warning` / `indeterminate`와 설명, 근거 이벤트 번호(`evidence`)를 남긴다.
+- 실행 판정: 경고가 하나라도 있으면 `anomaly`, 경고 없이 판정 불가가 있으면 `indeterminate`, 모두 `ok`면 `normal`. 근거가 없을 때 '이상 없음'으로 처리하지 않는다.
+- 재계획 상한까지 간 실행(R2, R3)은 설계대로 멈췄더라도 `EXCESSIVE_REPLAN`으로 표시해 원인을 진단받는다. 조건이 데이터상 충족하기 어려운지, 재계획 규칙을 바꿔야 하는지 확인하기 위함이다.
+
+### 16.3 원인 진단 (LLM)
+
+| 항목 | 내용 |
+|---|---|
+| 호출 조건 | 판정이 `anomaly`인 실행만. `normal`, `indeterminate`에는 LLM을 부르지 않는다 |
+| 입력 | 판정의 경고(규칙, 설명, 근거 이벤트 번호)와 실행 로그 요약(이벤트 한 줄 설명) |
+| 출력 | 3문장 이내: ① 어느 쪽 문제인지(메인 Agent의 의도 분석·계획·Tool 호출·판단, Tool·외부 API, 사용자 조건) ② 근거 ③ 무엇을 고치면 되는지. 넘치면 3문장으로 자른다 |
+| 저장 | `run_diagnoses`에 판정과 따로 저장한다. 진단은 판정과 경고 수를 바꾸지 않는다 |
+| 실패 | LLM이 없거나 호출이 실패하면 `status = failed`와 사유를 남긴다. 판정과 실행 로그는 그대로 남는다 |
+| 응답 지연 | 진단은 백그라운드 스레드(`DIAGNOSIS_ASYNC=true`)에서 처리해 대화 응답을 늦추지 않는다. 화면에서는 "진단 중"으로 보이다가 새로고침하면 나타난다 |
+
+### 16.4 메인 Agent의 판정 참조
+
+- 판정 결과는 `run_inspections`에 실행 단위로 저장되고, 메인 Agent는 `latest_for_session(session_id)`로 같은 세션의 직전 판정(판정, 경고 코드)을 읽는다.
+- 계획 수립 단계는 직전 판정이 `normal`이 아니면 `inspection_referenced` 이벤트로 참조 사실을 남긴다.
+- 직전 실행에 `REPEATED_CALL`이나 `UNPLANNED_TOOL` 경고가 있었다면, 이번 첫 계획은 LLM 대신 규칙 기본 계획으로 만든다 (`source = template(inspection)`). 실행이 계획과 어긋났던 세션에서 같은 일이 반복되지 않게 하기 위함이다.
+- 대화 API 응답의 `inspection`에도 이번 실행의 판정을 담아 화면에 표시한다.
+
+### 16.5 Agent별 LLM 호출 조건
+
+| Agent | LLM을 호출하는 경우 | 호출하지 않는 경우 |
+|---|---|---|
+| 메인 Agent | 의도 분석, 첫 계획(직전 판정에 계획 불일치·반복 호출이 없을 때), 응답 문장 | 재계획 회차, 되묻기·범위 밖·계획 저장 문장, 판정 참조로 규칙 계획을 쓸 때 |
+| 로깅 Agent | 이상으로 판정한 실행의 원인 진단 | 이벤트 수집·저장, 규칙 판정, 정상·판정 불가 실행 |
+
+### 16.6 이 기능이 찾아낸 결함
+
+대표 시나리오 R3를 판정하다가 과도한 재계획과 함께 같은 입력 반복 호출 경고가 나왔다. 확인해 보니 다음 페이지 탐색이 결과 0건으로 끝나면 다음 오프셋이 갱신되지 않아, 2·3차 재계획이 같은 입력으로 IGDB를 다시 부르고 있었다. 결과가 없어도 다음 오프셋을 한 페이지만큼 넘기도록 고쳤고(`execute.py`), 같은 입력을 다시 부르지 않는지 확인하는 테스트를 추가했다.

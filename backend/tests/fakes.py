@@ -89,8 +89,10 @@ class FakeLLM:
     model = "fake-llm"
 
     def __init__(self, analyses: dict[str, dict], plan_tools: list[str] | None = None, text: str | Callable = "답변입니다.",
-                 fail_plan: bool = False):
+                 fail_plan: bool = False, diagnosis: str = "메인 Agent의 Tool 호출 문제입니다. 근거는 경고 이벤트입니다. 호출 규칙을 고치세요.",
+                 fail_diagnosis: bool = False):
         self.analyses, self.plan_tools, self.text_value, self.fail_plan = analyses, plan_tools, text, fail_plan
+        self.diagnosis_value, self.fail_diagnosis = diagnosis, fail_diagnosis
         self.calls: list[str] = []
 
     def structured(self, schema, system: str, user: str):
@@ -104,6 +106,11 @@ class FakeLLM:
         return schema(steps=[{"tool": t, "reason": f"{t} 필요"} for t in tools])
 
     def text(self, system: str, user: str) -> str:
+        if "로깅 Agent" in system:
+            self.calls.append("diagnosis")
+            if self.fail_diagnosis:
+                raise RuntimeError("diagnosis llm down")
+            return self.diagnosis_value
         self.calls.append("text")
         return self.text_value(user) if callable(self.text_value) else self.text_value
 

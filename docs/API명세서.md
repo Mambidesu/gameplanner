@@ -114,6 +114,7 @@
 | `reply` | [Agent설계.md](Agent설계.md) 9.1절 응답 구조 |
 | `replans` | `[{round, change, reason}]` 재계획 이력. 화면에서 재계획 지점을 구분해 표시 (F3019) |
 | `trace` | 이번 실행의 이벤트를 발생 순서대로: `seq`, `ts`, `type`, `node`, `round`, `summary`(서버가 만든 한 줄 설명), `payload`(이벤트 원본) |
+| `inspection` | 이번 실행의 이상 징후 판정 (심화 F3020): `verdict`(`normal`, `anomaly`, `indeterminate`), `warning_count`, 규칙별 `rules[{code, label, status, detail, evidence}]`. 로깅 Agent가 꺼져 있으면 null |
 | `elapsed_ms` | 요청 처리 시간 |
 | `reply.fact` | 사실 조회 결과: 게임명, 출시 연도, 협동·온라인 최대 인원, 인원 값을 얻은 플랫폼, 가격(가격 질문일 때) |
 | `reply.candidates` | 이름이 여러 게임과 맞을 때(`AMBIGUOUS`) 되묻기용 후보 이름 |
@@ -190,8 +191,8 @@
 | 메서드 | 경로 | 응답 | 설명 |
 |---|---|---|---|
 | GET | `/api/logs` | `{ "items": [LogSession] }` | 세션 목록, 최근 순 |
-| GET | `/api/logs/{session_id}` | `LogDetail` | 실행(run)별로 묶은 이벤트를 발생 순서대로. 쿼리 `run_id`로 한 실행만 조회 |
-| DELETE | `/api/logs/{session_id}` | `204` | 세션의 실행 로그 삭제 |
+| GET | `/api/logs/{session_id}` | `LogDetail` | 실행(run)별로 묶은 이벤트를 발생 순서대로. 쿼리 `run_id`로 한 실행만 조회. 실행마다 `inspection`(판정)과 `diagnosis`(LLM 진단, 이상일 때만)를 붙인다 |
+| DELETE | `/api/logs/{session_id}` | `204` | 세션의 실행 로그와 그 판정·진단 삭제 |
 
 수정 경로(PUT, PATCH)는 두지 않는다. 기록을 고칠 수 있으면 관찰의 의미가 사라지기 때문이다.
 
@@ -205,7 +206,10 @@
   "runs": [
     {
       "run_id": "r_91ab07", "started_at": "…", "status": "ok", "replan_count": 0,
-      "events": [ { "seq": 1, "ts": "…", "type": "run_started", "node": null, "payload": { "user_message": "…" } } ]
+      "events": [ { "seq": 1, "ts": "…", "type": "run_started", "node": null, "payload": { "user_message": "…" } } ],
+      "inspection": { "run_id": "r_91ab07", "session_id": "s_6f1c2a", "verdict": "anomaly", "warning_count": 1, "checked_at": "…",
+                      "rules": [ { "code": "EXCESSIVE_REPLAN", "label": "과도한 재계획", "status": "warning", "detail": "재계획 3회 (기준 3회 이상): …", "evidence": [18, 30, 42] } ] },
+      "diagnosis": { "status": "done", "text": "문제는 메인 Agent의 계획 수립 및 재계획 과정에 있습니다. …", "reason": null, "model": "gpt-4.1-mini", "created_at": "…" }
     }
   ]
 }
@@ -290,6 +294,14 @@ CREATE INDEX idx_log_events_session ON log_events(session_id, run_id, seq);
 ```
 
 - 실행 로그는 덧붙이기(INSERT)와 세션 단위 삭제(DELETE)만 한다. UPDATE 문은 쓰지 않는다.
+- 심화 F3020의 판정(`run_inspections`)과 진단(`run_diagnoses`)은 같은 `logs.db`의 다른 테이블에 둔다. 진단은 판정을 고치지 않는다.
+
+```sql
+CREATE TABLE run_inspections (run_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, verdict TEXT NOT NULL,
+                              warning_count INTEGER NOT NULL, rules TEXT NOT NULL, checked_at TEXT NOT NULL);
+CREATE TABLE run_diagnoses   (run_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, status TEXT NOT NULL,
+                              text TEXT, reason TEXT, model TEXT, created_at TEXT NOT NULL);
+```
 - 세션 목록은 `log_events`를 `session_id`로 묶어 계산한다. 제목은 그 세션 첫 `run_started`의 `user_message`다.
 
 ---
@@ -309,7 +321,7 @@ Vue 3(CDN 빌드 `vue@3.5.13`, 별도 빌드 도구 없음) 단일 페이지에 
 |---|---|---|
 | 대화 | 왼쪽: 대화 목록과 입력창, 추천 카드(이미지, 최대 인원, 1인 가격, 총비용, 할인 정보, 상점·할인 링크, 저장 버튼), 제외 후보 접기 목록, 판단 기준과 역산 기준. 오른쪽: 실행 과정 패널(단계 진입·종료, Tool 호출과 소요 시간, LLM 판단과 이유를 순서대로 표시, 재계획 지점은 구분선과 색으로 강조, 실패는 빨간 표시) | `POST /api/chat`, `POST /api/plans`, `GET /api/health` |
 | 계획 관리 | 날짜순 목록(날짜, 시간, 게임, 인원, 총비용, 겹침 표시), 상세·수정 양식, 삭제 버튼. 수정·삭제 후 목록을 바로 다시 불러옴 | `GET/PATCH/DELETE /api/plans`, `GET /api/plans/{id}` |
-| 실행 로그 | 세션 목록 → 실행별 이벤트 표(순서, 시각, 종류, 노드, 내용), 세션 삭제 버튼. 수정 기능 없음 | `GET /api/logs`, `GET /api/logs/{id}`, `DELETE /api/logs/{id}` |
+| 실행 로그 | 세션 목록 → 실행별 이벤트 표(순서, 시각, 종류, 노드, 내용), 실행별 이상 징후 판정(규칙별 결과, 근거 이벤트 번호)과 LLM 원인 진단, 세션 삭제 버튼. 수정 기능 없음 | `GET /api/logs`, `GET /api/logs/{id}`, `DELETE /api/logs/{id}` |
 
 | 상태 표시 (F3019) | 방법 |
 |---|---|

@@ -23,7 +23,7 @@ def make(tmp_path, search=None, details=None, deals=None, analyses=None, logging
     deals = deals or FakeDeals()
     llm = FakeLLM(analyses or {R1: R1_SPEC}, **llm_kw)
     c = build_container(data_dir=tmp_path, registry=registry(search, details, deals), llm_factory=lambda s: llm,
-                        logging_enabled=logging)
+                        logging_enabled=logging, diagnosis_async=False)
     return c, search, details, deals, llm
 
 
@@ -74,11 +74,13 @@ def test_replan_limit_reached_with_reverse_criteria(tmp_path):
     c, search, _, _, _ = make(tmp_path, analyses={R1: spec})
     r = c.runner.run(None, R1)
     assert r["status"] == "limit_reached" and len(r["replans"]) == 3
-    assert [h["change"].split(":")[0] for h in r["replans"]] == ["다음 페이지 탐색", "게임 유형 완화", "다음 페이지 탐색 (장르 제거 대신)"]
+    assert [h["change"].split(":")[0] for h in r["replans"]] == ["다음 페이지 탐색", "게임 유형 완화", "다음 페이지 탐색 (장르 제거 적용 불가로 대체)"]
     kinds = {x["kind"] for x in r["reply"]["reverse_criteria"]}
     assert {"budget", "per_person"} <= kinds
     assert "replan_limit_reached" in types(r)
     assert [cl["game_mode"] for cl in search.calls] == ["coop", "coop", "multiplayer", "multiplayer"]
+    keys = [(cl["game_mode"], cl["offset"], tuple(cl["exclude_ids"])) for cl in search.calls]
+    assert len(set(keys)) == len(keys)                     # 결과 없는 페이지 뒤에도 같은 입력으로 다시 부르지 않음
 
 
 def test_strict_mode_is_not_relaxed(tmp_path):
@@ -86,8 +88,10 @@ def test_strict_mode_is_not_relaxed(tmp_path):
     msg = R1.replace("협동 위주로", "협동 위주로, 협동만")
     c, search, _, _, _ = make(tmp_path, analyses={msg: spec})
     r = c.runner.run(None, msg)
-    assert "게임 유형 완화 대신" in r["replans"][1]["change"]
+    assert "게임 유형 완화 적용 불가로 대체" in r["replans"][1]["change"]
     assert {cl["game_mode"] for cl in search.calls} == {"coop"}
+    offsets = [cl["offset"] for cl in search.calls]
+    assert len(set(offsets)) == len(offsets)               # 결과 없는 페이지 뒤에도 같은 오프셋으로 다시 부르지 않음 (F3020이 찾은 결함)
 
 
 def test_chitchat_skips_plan(tmp_path):
@@ -313,3 +317,97 @@ def test_next_change_sequence():
     assert rp["game_mode"] == "multiplayer" and rp["offset"] == 0 and rp["exclude_ids"] == [1, 2]
     rp = next_change(rp, cond)
     assert rp["genres"] == [] and rp["count"] == 3
+
+
+# --------------------------------------------------------------------------- 심화 F3020: 이상 징후 판단
+import app.agent.execute as execute_mod  # noqa: E402
+
+
+def _wrap_call_tool(monkeypatch, extra):
+    orig = execute_mod.call_tool
+
+    def wrapped(ctx, step, args, records, round_, purpose=None):
+        res = orig(ctx, step, args, records, round_, purpose)
+        extra(orig, ctx, step, args, records, round_)
+        return res
+    monkeypatch.setattr(execute_mod, "call_tool", wrapped)
+
+
+def test_normal_run_has_no_diagnosis(tmp_path):
+    c, _, _, _, llm = make(tmp_path)
+    r = c.runner.run(None, R1)
+    ins = c.inspections.get_inspection(r["run_id"])
+    assert ins["verdict"] == "normal" and ins["warning_count"] == 0
+    assert c.inspections.get_diagnosis(r["run_id"]) is None
+    assert c.logging_agent.diagnosis_calls == 0 and "diagnosis" not in llm.calls      # 정상 실행에는 LLM을 부르지 않음
+
+
+def test_repeated_call_is_flagged_and_diagnosed(tmp_path, monkeypatch):
+    def twice(orig, ctx, step, args, records, round_):
+        if step["tool"] == "search_games":
+            orig(ctx, step, args, records, round_)
+    _wrap_call_tool(monkeypatch, twice)
+    c, _, _, _, llm = make(tmp_path)
+    r = c.runner.run(None, R1)
+    ins = c.inspections.get_inspection(r["run_id"])
+    assert ins["verdict"] == "anomaly" and [x["code"] for x in ins["rules"] if x["status"] == "warning"] == ["REPEATED_CALL"]
+    dia = c.inspections.get_diagnosis(r["run_id"])
+    assert dia["status"] == "done" and dia["text"].count(".") <= 3
+    assert c.inspections.get_inspection(r["run_id"])["warning_count"] == 1             # 진단이 경고 수에 섞이지 않음
+    assert llm.calls.count("diagnosis") == 1
+
+
+def test_unplanned_tool_is_flagged_and_next_plan_references_it(tmp_path, monkeypatch):
+    def unplanned(orig, ctx, step, args, records, round_):
+        if step["tool"] == "search_games":
+            orig(ctx, {"step_id": "x9", "tool": "get_deal_info", "phase": "collect"}, {"steam_appids": [102]}, records, round_)
+    _wrap_call_tool(monkeypatch, unplanned)
+    c, _, _, _, llm = make(tmp_path)
+    first = c.runner.run(None, R1)
+    ins = c.inspections.get_inspection(first["run_id"])
+    assert [x["code"] for x in ins["rules"] if x["status"] == "warning"] == ["UNPLANNED_TOOL"]
+    monkeypatch.undo()
+    plan_calls_before = llm.calls.count("PlanDraft")
+    second = c.runner.run(first["session_id"], R1)
+    ref = next(t for t in second["trace"] if t["type"] == "inspection_referenced")
+    assert ref["payload"]["verdict"] == "anomaly" and ref["payload"]["warning_codes"] == ["UNPLANNED_TOOL"]
+    plan_ev = next(t for t in second["trace"] if t["type"] == "plan_created")
+    assert plan_ev["payload"]["source"] == "template(inspection)"
+    assert llm.calls.count("PlanDraft") == plan_calls_before                             # LLM 계획을 부르지 않음
+    assert c.inspections.get_inspection(second["run_id"])["verdict"] == "normal"
+
+
+def test_excessive_replan_is_flagged(tmp_path):
+    c, *_ = make(tmp_path, analyses={R1: {**R1_SPEC, "budget_krw": 1000}})
+    r = c.runner.run(None, R1)
+    ins = c.inspections.get_inspection(r["run_id"])
+    assert ins["verdict"] == "anomaly" and [x["code"] for x in ins["rules"] if x["status"] == "warning"] == ["EXCESSIVE_REPLAN"]
+
+
+def test_missing_events_give_indeterminate(tmp_path, monkeypatch):
+    c, _, _, _, llm = make(tmp_path)
+    orig = c.logs_repo.append
+    monkeypatch.setattr(c.logs_repo, "append", lambda e: None if e.type == "plan_created" else orig(e))
+    r = c.runner.run(None, R1)
+    ins = c.inspections.get_inspection(r["run_id"])
+    assert ins["verdict"] == "indeterminate"                                               # '이상 없음'이 아니라 '판정 불가'
+    assert c.inspections.get_diagnosis(r["run_id"]) is None and "diagnosis" not in llm.calls
+
+
+def test_diagnosis_failure_keeps_inspection_and_logs(tmp_path):
+    c, *_ = make(tmp_path, analyses={R1: {**R1_SPEC, "budget_krw": 1000}}, fail_diagnosis=True)
+    r = c.runner.run(None, R1)
+    assert c.inspections.get_inspection(r["run_id"])["verdict"] == "anomaly"
+    dia = c.inspections.get_diagnosis(r["run_id"])
+    assert dia["status"] == "failed" and "RuntimeError" in dia["reason"]
+    assert c.logs_repo.get_session(r["session_id"])["runs"][0]["events"]
+
+
+def test_async_diagnosis_does_not_block(tmp_path):
+    llm = FakeLLM({R1: {**R1_SPEC, "budget_krw": 1000}})
+    c = build_container(data_dir=tmp_path, registry=registry(FakeSearch({("coop", 0, ()): PAGE0}), FakeDetails(PRICES), FakeDeals()),
+                        llm_factory=lambda s: llm, diagnosis_async=True)
+    r = c.runner.run(None, R1)
+    assert c.inspections.get_inspection(r["run_id"])["verdict"] == "anomaly"            # 판정은 응답 전에 끝남
+    c.logging_agent.flush()
+    assert c.inspections.get_diagnosis(r["run_id"])["status"] == "done"

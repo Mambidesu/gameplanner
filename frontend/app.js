@@ -216,12 +216,19 @@ createApp({
 
     // ---------------------------------------------------------------- 표시 도우미
     const won = n => (n === 0 ? "무료" : (n === null || n === undefined) ? "-" : n.toLocaleString("ko-KR") + "원");
-    const usd = x => (x === null || x === undefined) ? "-" : "$" + Number(x).toFixed(2);
+    // 서버가 KST ISO 문자열("2026-11-18T19:31:10+09:00")로 주므로 시간대 변환 없이 분까지 자른다
+    const dateTime = s => s ? s.slice(0, 16).replace("T", " ") : "-";
+    const usd = x =>(x === null || x === undefined) ? "-" : "$" + Number(x).toFixed(2);
     const basisLabel = b => ({ onlinecoopmax: "온라인 협동", onlinemax: "온라인 멀티" }[b] || b);
     const statusLabel = s => ({ ok: "완료", clarify: "되묻기", limit_reached: "상한 도달", error: "오류" }[s] || s || "-");
     const dealStatusLabel = s => ({ NO_DEAL: "다른 스토어 할인 정보 없음", FAILED: "할인 정보 조회 실패",
       TIMEOUT: "할인 정보 조회 실패", UPSTREAM_ERROR: "할인 정보 조회 실패", RATE_LIMITED: "할인 정보 조회 실패" }[s] || "할인 정보 없음");
+    const verdictClass = v => ({ normal: "ok", anomaly: "error", indeterminate: "limit_reached" }[v] || "");
+    const verdictLabel = ins => ins.verdict === "anomaly" ? "이상 징후 " + ins.warning_count + "건"
+      : ins.verdict === "indeterminate" ? "판정 불가" : "이상 없음";
+    const ruleStatusLabel = s => ({ ok: "정상", warning: "경고", indeterminate: "판정 불가" }[s] || s);
     function traceClass(t) {
+      if (t.type === "inspection_referenced") return "t-inspect";
       if (t.type === "replan_started" || t.type === "replan_limit_reached") return "t-replan";
       if (t.type === "error" || (t.type === "tool_returned" && !t.payload.ok)) return "t-error";
       if (t.type === "llm_decision") return "t-llm";
@@ -247,6 +254,6 @@ createApp({
       selected, messagesEl, examples, send, newChat, saveForm, toggleSave, savePlan,
       plans, planDate, editing, planMsg, planErr, loadPlans, openPlans, startEdit, saveEdit, removePlan,
       sessions, logDetail, logErr, loadLogs, openLogs, openLog, removeLog,
-      won, usd, basisLabel, statusLabel, dealStatusLabel, traceClass, payloadSummary };
+      won, usd, dateTime, basisLabel, statusLabel, dealStatusLabel, traceClass, payloadSummary, verdictClass, verdictLabel, ruleStatusLabel };
   },
 }).mount("#app");

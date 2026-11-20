@@ -130,3 +130,16 @@ details ul { margin: 4px 0; padding-left: 18px; }
   .logs-layout { grid-template-columns: 1fr; }
   .table { display: block; overflow-x: auto; }
 }
+
+/* 이상 징후 판정 (심화 F3020) */
+.inspection { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; margin: 6px 0 10px; background: #fafbfc; font-size: 12.5px; }
+.inspection ul { margin: 4px 0; padding-left: 0; list-style: none; }
+.inspection li { padding: 2px 0; }
+.insp-head { display: flex; gap: 8px; align-items: center; }
+.rule-status { display: inline-block; min-width: 52px; font-weight: 600; }
+.rule-ok .rule-status { color: var(--ok); }
+.rule-warning { color: var(--danger); }
+.rule-indeterminate { color: var(--warn); }
+.diagnosis { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--primary-weak); }
+.diagnosis p { margin: 4px 0 0; }
+.trace .t-inspect { border-left-color: var(--llm); background: #f3efff; }
