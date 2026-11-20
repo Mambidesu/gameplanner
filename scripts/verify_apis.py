@@ -4,7 +4,7 @@
 키는 .env에서만 읽고 출력하지 않는다(NF3001, NF3002).
 
 실행: python -X utf8 scripts/verify_apis.py
-결과: 콘솔 요약 + docs/api_samples/*.json (응답 샘플, 필요한 필드만 남김)
+결과: 콘솔 요약 + docs/기획검증자료/api_samples/*.json (응답 샘플, 필요한 필드만 남김)
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import requests
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLES = ROOT / "docs" / "api_samples"
+SAMPLES = ROOT / "docs" / "기획검증자료" / "api_samples"
 KST = timezone(timedelta(hours=9))
 TIMEOUT = 10
 

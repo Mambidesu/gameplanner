@@ -1,4 +1,4 @@
-"""get_deal_info: CheapShark 보조 정보 검색 Tool (F3004, Tool 정의서 4.5 ③).
+"""get_deal_info: CheapShark 보조 정보 검색 Tool (F3004, Tool 정의서 5절 ③).
 
 Steam AppID로만 CheapShark 게임을 찾으므로 다른 게임과 임의로 묶지 않는다.
 1) games?steamAppID= 로 gameID를 찾고  2) games?ids= 로 할인 목록과 역대 최저가를 한 번에 받는다.

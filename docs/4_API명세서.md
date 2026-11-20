@@ -1,6 +1,6 @@
 # API 명세서
 
-> 실행 이벤트와 로깅 Agent는 [Agent설계.md](Agent설계.md) 11·12절, 계획 필드의 의미는 [기획_대표요청_Tool정의.md](기획_대표요청_Tool정의.md) 3.7절을 따른다.
+> 실행 이벤트와 로깅 Agent는 [2_Agent설계.md](2_Agent설계.md) 11·12절, 계획 필드의 의미는 [1-1_도메인과_대표요청.md](1-1_도메인과_대표요청.md) 3.7절을 따른다.
 
 ---
 
@@ -111,7 +111,7 @@
 | 필드 | 설명 |
 |---|---|
 | `status` | `ok`, `clarify`(되묻기), `limit_reached`(재계획 상한 도달), `error`(분석 실패 등) |
-| `reply` | [Agent설계.md](Agent설계.md) 9.1절 응답 구조 |
+| `reply` | [2_Agent설계.md](2_Agent설계.md) 9.1절 응답 구조 |
 | `replans` | `[{round, change, reason}]` 재계획 이력. 화면에서 재계획 지점을 구분해 표시 (F3019) |
 | `trace` | 이번 실행의 이벤트를 발생 순서대로: `seq`, `ts`, `type`, `node`, `round`, `summary`(서버가 만든 한 줄 설명), `payload`(이벤트 원본) |
 | `inspection` | 이번 실행의 이상 징후 판정 (심화 F3020): `verdict`(`normal`, `anomaly`, `indeterminate`), `warning_count`, 규칙별 `rules[{code, label, status, detail, evidence}]`. 로깅 Agent가 꺼져 있으면 null |

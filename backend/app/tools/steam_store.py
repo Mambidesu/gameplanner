@@ -1,4 +1,4 @@
-"""get_game_details: Steam Store 상세정보 조회 Tool (F3003, Tool 정의서 4.5 ②).
+"""get_game_details: Steam Store 상세정보 조회 Tool (F3003, Tool 정의서 5절 ②).
 
 AppID마다 단건 상세(appdetails, cc=kr, l=korean)를 조회한다.
 실측(2026-11-19): 여러 AppID 묶음 조회는 filters=price_overview일 때만 되고, 그때 무료 게임이 data=[]로 와서

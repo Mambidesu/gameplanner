@@ -8,7 +8,7 @@
 운영 코드에는 시험용 장치를 넣지 않고, 이 스크립트 안에서만 함수를 감싼다.
 
 실행: .venv/Scripts/python -X utf8 scripts/run_anomaly_checks.py
-결과: docs/anomaly/result.json
+결과: docs/검증자료/anomaly/result.json
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import app.agent.execute as execute_mod  # noqa: E402
 from app.container import build_container  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-OUT = ROOT / "docs" / "anomaly"
+OUT = ROOT / "docs" / "검증자료" / "anomaly"
 DATA = ROOT / "backend" / "data" / "anomaly"
 R1 = "나 포함 3명이서 오늘 저녁 8시부터 2시간 PC로 게임하려고 해. 총예산 10만 원 이내, 협동 위주로."
 R3 = "12명이서 PC 협동 MOBA 게임만, 총 1만 원."

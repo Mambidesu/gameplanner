@@ -1,4 +1,4 @@
-"""외부 API 호출 공통 처리 (Tool 정의서 4.4절 실패 코드 규칙).
+"""외부 API 호출 공통 처리 (Tool 정의서 4절 실패 코드 규칙).
 
 - TIMEOUT: 규칙으로 1회 재시도 후 실패
 - RATE_LIMITED(429): Retry-After가 2초 이하면 기다렸다가 1회 재시도, 길면 바로 실패 (CheapShark 이용 조건)

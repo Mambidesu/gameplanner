@@ -1,7 +1,7 @@
 """Tool 확인 (F3001~F3004): 실제 API로 Tool 정의서와 일치하는지 점검한다.
 
 실행: .venv/Scripts/python -X utf8 scripts/check_tools.py
-결과: 콘솔 표 + docs/tool_check/result.json
+결과: 콘솔 표 + docs/검증자료/tool_check/result.json
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ from app.config import get_settings  # noqa: E402  (.env 로딩)
 from app.tools import build_default_registry  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-OUT = ROOT / "docs" / "tool_check"
-EXPECTED = {   # Tool 정의서 4.5절
+OUT = ROOT / "docs" / "검증자료" / "tool_check"
+EXPECTED = {   # Tool 정의서 5절
     "search_games": {"category": "external_api", "source": "IGDB", "requirement": "F3002",
                      "fields": {"min_players", "name", "game_mode", "platform", "genres", "exclude_ids", "limit", "offset"}},
     "get_game_details": {"category": "external_api", "source": "Steam Store", "requirement": "F3003",
