@@ -208,7 +208,7 @@
     <p class="err" v-if="planErr">{{ planErr }}</p>
     <p class="muted" v-if="!plans.length">저장한 계획이 없어요. 대화 화면에서 추천을 받은 뒤 "계획으로 저장"을 눌러 주세요.</p>
     <table class="table" v-if="plans.length">
-      <thead><tr><th>날짜</th><th>시간</th><th>게임</th><th>인원</th><th>1인 / 총비용</th><th>메모</th><th></th></tr></thead>
+      <thead><tr><th>날짜</th><th>시간</th><th>게임</th><th>인원</th><th>1인 / 총비용</th><th>메모</th><th>생성 일시</th><th></th></tr></thead>
       <tbody>
         <template v-for="p in plans" :key="p.plan_id">
           <tr :class="{overlap: p.overlap_ids && p.overlap_ids.length}">
@@ -218,13 +218,14 @@
             <td>{{ p.participant_count }}명</td>
             <td>{{ won(p.price_per_person_krw) }} / {{ won(p.total_cost_krw) }}</td>
             <td>{{ p.memo || '' }}</td>
+            <td class="muted" :title="p.updated_at !== p.created_at ? '수정 ' + dateTime(p.updated_at) : ''">{{ dateTime(p.created_at) }}</td>
             <td class="actions">
               <button class="ghost small" @click="startEdit(p)">수정</button>
               <button class="danger small" @click="removePlan(p)">삭제</button>
             </td>
           </tr>
           <tr v-if="editing && editing.plan_id === p.plan_id" class="edit-row">
-            <td colspan="7">
+            <td colspan="8">
               <form class="save-form" @submit.prevent="saveEdit">
                 <label>날짜 <input type="date" v-model="editing.play_date" required></label>
                 <label>시작 <input type="time" v-model="editing.start_time" required></label>
