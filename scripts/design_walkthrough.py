@@ -9,7 +9,7 @@
 
 정식 Tool 구현(backend/app/tools)이 아니라 설계를 검증하기 위한 최소 구현이다.
 실행: .venv/Scripts/python -X utf8 scripts/design_walkthrough.py
-결과: 콘솔 + docs/design_test/result.json
+결과: 콘솔 + docs/기획검증자료/design_test/result.json
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ KST = timezone(timedelta(hours=9))
 NOW = datetime.now(KST)
 MODEL = os.getenv("LLM_MODEL", "gpt-4.1-mini")
 UA = os.getenv("CHEAPSHARK_USER_AGENT") or "GamePlayPlanner/0.1 (student project)"
-OUT = ROOT / "docs" / "design_test"
+OUT = ROOT / "docs" / "기획검증자료" / "design_test"
 
 REQUESTS = {
     "R1": "나 포함 3명이서 오늘 저녁 8시부터 2시간 PC로 게임하려고 해. 총예산 10만 원 이내, 협동 위주로.",

@@ -1,4 +1,4 @@
-"""Tool 공통 응답 형식과 실패 코드 (Tool 정의서 4.3·4.4절, F3001).
+"""Tool 공통 응답 형식과 실패 코드 (Tool 정의서 3·4절, F3001).
 
 모든 Tool은 예외를 밖으로 던지지 않는다. 성공이면 ok=True와 data, 실패면 ok=False와 error(code, message, retryable)를
 돌려준다. 여러 항목을 다루는 Tool은 Tool 전체가 성공해도 항목마다 status를 둔다.

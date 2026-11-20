@@ -1,7 +1,7 @@
 """대표 시나리오 검증: 실제 LLM·외부 API로 대표 요청을 API를 거쳐 실행하고 결과를 기록한다.
 
 실행: .venv/Scripts/python -X utf8 scripts/run_scenarios.py
-결과: docs/scenarios/result.json (요청별 요약), docs/scenarios/log_<id>.json (전체 실행 로그 샘플)
+결과: docs/실행로그샘플/result.json (요청별 요약), docs/실행로그샘플/log_<id>.json (전체 실행 로그 샘플)
 데이터: backend/data/scenarios/ (매번 새로 만든다)
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from app.api.main import create_app  # noqa: E402
 from app.container import build_container  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-OUT = ROOT / "docs" / "scenarios"
+OUT = ROOT / "docs" / "실행로그샘플"
 DATA = ROOT / "backend" / "data" / "scenarios"
 
 # (id, 세션 묶음, 요청, 검증 유형, 환경변수 덮어쓰기)

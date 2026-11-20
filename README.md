@@ -17,7 +17,7 @@ backend/app/     config.py, container.py, agent/, tools/, events/, logging_agent
 backend/tests/   Tool·Agent·API 테스트
 frontend/        index.html, app.js, style.css, config.js (Vue 3 CDN)
 scripts/         API 호출 확인, 설계 시험, Tool 점검, 대표 시나리오 실행
-docs/            요구사항 정의서, 기획·Tool 정의서, Agent 설계, API 명세서, 기획 검증 결과, 검증 결과
+docs/            문서 1~5 (아래 「문서」 표), 실행 로그 샘플, 화면 캡처, 검증 자료
 ```
 
 ## 실행 방법 (Windows 기준)
@@ -71,11 +71,17 @@ docs/            요구사항 정의서, 기획·Tool 정의서, Agent 설계, A
 
 ## 문서
 
-| 문서 | 내용 |
-|---|---|
-| [요구사항 정의서](docs/요구사항정의서.md) | 기능·비기능 요구사항 표, 구현 범위 |
-| [기획과 Tool 정의서](docs/기획_대표요청_Tool정의.md) | 도메인 확정, 대표 요청, 저장 결과물, Tool 입출력·실패 코드·등록 방법 |
-| [Agent 설계](docs/Agent설계.md) | 실행 단계와 상태, 제약 판단, 재계획, Memory, 실행 이벤트, 로깅 Agent |
-| [API 명세서](docs/API명세서.md) | 경로와 요청·응답 형식, 저장 구조, 화면 구성 |
-| [기획 검증 결과](docs/기획검증결과.md) | API 호출 확인, 출력 구조 대조, 설계 시험과 설계 변경 |
-| [검증 결과](docs/검증결과.md) | 항목별 결과, 대표 시나리오, 화면 캡처 |
+| # | 문서 | 파일 | 내용 |
+|---|---|---|---|
+| 1 | 요구사항 정의서 | [docs/1_요구사항정의서.md](docs/1_요구사항정의서.md) | 기능별 요구사항 표(F3001~F3023), 비기능 요구사항, 구현 범위 |
+|   | ├ 도메인과 대표 요청 | [docs/1-1_도메인과_대표요청.md](docs/1-1_도메인과_대표요청.md) | 도메인 선택 조건 충족 근거(외부 API 목록, 제약이 있는 요청 예시, 저장할 결과물), 조건 분류, 외부 API 출처와 이용 조건 |
+|   | └ 기획 검증 결과 | [docs/1-2_기획검증결과.md](docs/1-2_기획검증결과.md) | 외부 API 호출 확인, Tool 출력 구조 대조, 설계 시험과 설계 변경 (자료: [docs/기획검증자료/](docs/기획검증자료/)) |
+| 2 | Agent 설계 문서 | [docs/2_Agent설계.md](docs/2_Agent설계.md) | 실행 단계와 단계별 입출력, 계획·재계획 판단 조건, 메인 Agent와 로깅 Agent의 이벤트 흐름, Memory, 심화 F3020 |
+| 3 | Tool 정의서 | [docs/3_Tool정의서.md](docs/3_Tool정의서.md) | Tool별 이름·설명·입력 파라미터·출력 구조, 실패 케이스와 처리 방식, 등록과 확장 방법 |
+| 4 | API 명세서 | [docs/4_API명세서.md](docs/4_API명세서.md) | 대화·계획·실행 로그 API의 경로와 요청·응답 형식, 저장 구조, 화면 구성 |
+| 5 | 검증 결과 | [docs/5_검증결과.md](docs/5_검증결과.md) | 확인 항목별 결과, 대표 시나리오 검증 기록, 최종 점검 목록 |
+|   | ├ 실행 로그 샘플 | [docs/실행로그샘플/](docs/실행로그샘플/) | 대표 요청 R1 전체 실행 로그(`log_R1.json`), 재계획 사례 R2(`log_R2.json`), 상한 도달 R3(`log_R3.json`), 요청별 요약(`result.json`) |
+|   | ├ 화면 캡처 | [docs/screenshots/](docs/screenshots/) | 확인 항목별 실행 결과 화면 13장 |
+|   | └ 검증 자료 | [docs/검증자료/](docs/검증자료/) | Tool 실제 호출 점검(`tool_check/`), 심화 F3020 검증(`anomaly/`) |
+| 6 | 구현 소스코드 | [backend/](backend/), [frontend/](frontend/) | FastAPI 백엔드(Agent, Tool, 이벤트, 로깅 Agent, 심화 F3020), Vue 3 프론트엔드, 테스트 |
+| 7 | README.md | 이 문서 | 개요, 실행 방법, 기능, API 키 설정, 외부 API 출처와 이용 조건 |

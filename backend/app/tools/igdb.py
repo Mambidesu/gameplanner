@@ -1,4 +1,4 @@
-"""search_games: IGDB 후보 조회 Tool (F3002, Tool 정의서 4.5 ①).
+"""search_games: IGDB 후보 조회 Tool (F3002, Tool 정의서 5절 ①).
 
 조건 검색: PC + 게임 유형 + 인원(+장르)으로 후보 게임과 Steam AppID를 확보한다.
 이름 검색: 게임 이름으로 한 게임의 최대 인원·게임 모드를 확인한다 (사실 조회).
