@@ -53,6 +53,25 @@ CREATE TABLE IF NOT EXISTS log_events (
   payload     TEXT    NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_log_events_session ON log_events(session_id, run_id, seq);
+-- 심화 F3020: 규칙 판정과 LLM 진단을 다른 테이블에 둔다 (진단이 경고 수에 섞이지 않게)
+CREATE TABLE IF NOT EXISTS run_inspections (
+  run_id         TEXT PRIMARY KEY,
+  session_id     TEXT    NOT NULL,
+  verdict        TEXT    NOT NULL,          -- normal | anomaly | indeterminate
+  warning_count  INTEGER NOT NULL,
+  rules          TEXT    NOT NULL,          -- JSON
+  checked_at     TEXT    NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_run_inspections_session ON run_inspections(session_id, checked_at);
+CREATE TABLE IF NOT EXISTS run_diagnoses (
+  run_id      TEXT PRIMARY KEY,
+  session_id  TEXT NOT NULL,
+  status      TEXT NOT NULL,                -- done | failed
+  text        TEXT,
+  reason      TEXT,
+  model       TEXT,
+  created_at  TEXT NOT NULL
+);
 """
 
 

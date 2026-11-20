@@ -97,10 +97,12 @@ class AgentRunner:
 
     def __init__(self, registry: ToolRegistry, bus: EventBus, memory_repo: SessionMemoryRepository,
                  plan_service: PlanService, cache: SessionCache, settings_fn: Callable[[], Settings] = get_settings,
-                 llm_factory: Callable[[Settings], LLMClient] | None = None):
+                 llm_factory: Callable[[Settings], LLMClient] | None = None,
+                 inspection_reader: Callable[[str], dict | None] | None = None):
         self.registry, self.bus, self.memory_repo = registry, bus, memory_repo
         self.plans, self.cache, self.settings_fn = plan_service, cache, settings_fn
         self.llm_factory = llm_factory or OpenAILLM
+        self.inspection_reader = inspection_reader
         self.graph = build_graph()
         self._llm: tuple[tuple, LLMClient] | None = None
 
@@ -114,6 +116,19 @@ class AgentRunner:
             return None, str(e)
         self._llm = (key, llm)
         return llm, None
+
+    def llm_client(self) -> LLMClient | None:
+        """로깅 Agent의 진단도 같은 LLM 설정을 쓴다."""
+        return self._get_llm(self.settings_fn())[0]
+
+    def _last_inspection(self, session_id: str) -> dict | None:
+        if not self.inspection_reader:
+            return None
+        try:
+            return self.inspection_reader(session_id)
+        except Exception:  # noqa: BLE001 - 판정을 읽지 못해도 대화는 진행한다
+            logger.exception("inspection read failed")
+            return None
 
     def run(self, session_id: str | None, message: str) -> dict[str, Any]:
         s = self.settings_fn()
@@ -131,7 +146,7 @@ class AgentRunner:
             llm, llm_error = self._get_llm(s)
             ctx = RunContext(session_id=session_id, run_id=run_id, pub=pub, registry=self.registry, llm=llm,
                              llm_error=llm_error, cache=self.cache, memory=memory, plans=self.plans, settings=s,
-                             now=datetime.now(KST))
+                             now=datetime.now(KST), last_inspection=self._last_inspection(session_id))
             try:
                 final = self.graph.invoke({"session_id": session_id, "run_id": run_id, "user_message": message},
                                           context=ctx, config={"recursion_limit": 50})

@@ -48,6 +48,8 @@ class Settings:
     cache_ttl_sec: int
     logging_agent_enabled: bool
     data_dir: Path
+    anomaly_replan_threshold: int
+    diagnosis_async: bool
 
 
 def get_settings() -> Settings:
@@ -67,4 +69,6 @@ def get_settings() -> Settings:
         cache_ttl_sec=_int("CACHE_TTL_SEC", 1800),
         logging_agent_enabled=(os.getenv("LOGGING_AGENT_ENABLED", "true").lower() != "false"),
         data_dir=data_dir,
+        anomaly_replan_threshold=_int("ANOMALY_REPLAN_THRESHOLD", _int("REPLAN_LIMIT", 3)),
+        diagnosis_async=(os.getenv("DIAGNOSIS_ASYNC", "true").lower() != "false"),
     )

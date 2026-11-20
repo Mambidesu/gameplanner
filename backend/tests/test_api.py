@@ -15,7 +15,7 @@ def client(tmp_path):
     search = FakeSearch({("coop", 0, ()): [item(1, "Big Coop", 4, 101), item(2, "Mid Coop", 4, 102)]})
     llm = FakeLLM({R1: R1_SPEC})
     c = build_container(data_dir=tmp_path, registry=registry(search, FakeDetails({101: 21000, 102: 15000}), FakeDeals()),
-                        llm_factory=lambda s: llm)
+                        llm_factory=lambda s: llm, diagnosis_async=False)
     return TestClient(create_app(c))
 
 
@@ -89,3 +89,14 @@ def test_logs_list_detail_delete_and_no_update(client):
     assert client.patch(f"/api/logs/{sid}", json={}).status_code == 405
     assert client.delete(f"/api/logs/{sid}").status_code == 204
     assert client.get(f"/api/logs/{sid}").json()["error"]["code"] == "SESSION_NOT_FOUND"
+
+
+def test_inspection_in_chat_and_logs(client):
+    body = client.post("/api/chat", json={"message": R1}).json()
+    assert body["inspection"]["verdict"] == "normal" and len(body["inspection"]["rules"]) == 3
+    detail = client.get(f"/api/logs/{body['session_id']}").json()
+    run = detail["runs"][0]
+    assert run["inspection"]["run_id"] == body["run_id"] and run["diagnosis"] is None
+    assert client.delete(f"/api/logs/{body['session_id']}").status_code == 204
+    again = client.post("/api/chat", json={"message": R1, "session_id": body["session_id"]}).json()
+    assert not [t for t in again["trace"] if t["type"] == "inspection_referenced"]   # 삭제한 판정은 참조하지 않음

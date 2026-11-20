@@ -109,7 +109,7 @@ def next_change(rp: dict[str, Any], cond: dict[str, Any]) -> dict[str, Any]:
         rp.update(genres=[], offset=0, exclude_ids=list(rp.get("seen_ids") or []))
     else:
         planned = {2: "게임 유형 완화", 3: "장르 제거"}.get(n)
-        change = "다음 페이지 탐색" + (f" ({planned} 대신)" if planned else "")
+        change = "다음 페이지 탐색" + (f" ({planned} 적용 불가로 대체)" if planned else "")
         rp["offset"] = rp.get("next_offset") if rp.get("next_offset") is not None else rp["offset"] + 10
     rp["count"] = n
     rp["history"] = list(rp.get("history") or []) + [{"round": n, "change": change, "reason": "조건을 모두 충족하는 후보가 0개"}]

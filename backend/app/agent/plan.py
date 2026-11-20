@@ -20,6 +20,7 @@ ALLOWED = {"plan_create": set(DEP_ORDER), "fact_query": {"search_games", "get_ga
 REQUIRED = {"plan_create": list(DEP_ORDER), "fact_query": ["search_games"]}
 TEMPLATE = {"plan_create": list(DEP_ORDER), "fact_query": ["search_games"]}
 PAGE_SIZE = 10
+GUARDED_CODES = {"REPEATED_CALL", "UNPLANNED_TOOL"}   # 직전 실행에서 이 경고가 나오면 이번 계획은 규칙으로 만든다
 DEFAULT_REASON = {
     "search_games": "조건에 맞는 후보 게임과 Steam AppID 확보",
     "get_game_details": "예산 비교에 필요한 원화 가격 확인",
@@ -93,7 +94,15 @@ def plan(state: AgentState, ctx: RunContext) -> dict[str, Any]:
     rp = dict(state.get("replan") or init_replan(cond, ctx.settings.replan_limit))
     repairs: list[str] = []
     reasons: dict[str, str] = {}
-    if rp["count"] == 0:
+    li = ctx.last_inspection if rp["count"] == 0 else None
+    use_rule_plan = bool(li and li.get("verdict") == "anomaly" and set(li.get("warning_codes") or []) & GUARDED_CODES)
+    if li and li.get("verdict") != "normal":   # 심화 F3020: 로깅 Agent의 판정을 메인 Agent가 참조
+        ctx.pub.emit("inspection_referenced", node="plan", run_id=li.get("run_id"), verdict=li.get("verdict"),
+                     warning_codes=li.get("warning_codes") or [],
+                     action="LLM 계획 대신 규칙 기본 계획 사용" if use_rule_plan else "참고 (계획 방식 유지)")
+    if rp["count"] == 0 and use_rule_plan:
+        final, source = list(TEMPLATE[intent]), "template(inspection)"
+    elif rp["count"] == 0:
         tools, source = None, "llm"
         names = ctx.registry.names()
         started = time.perf_counter()

@@ -45,6 +45,7 @@
             <div class="status-line">
               <span :class="['status', m.data.status]">{{ statusLabel(m.data.status) }}</span>
               <span class="muted">{{ (m.data.elapsed_ms / 1000).toFixed(1) }}초 · 재계획 {{ m.data.replans.length }}회</span>
+              <span v-if="m.data.inspection" :class="['status', verdictClass(m.data.inspection.verdict)]" title="로깅 Agent의 이상 징후 판정">{{ verdictLabel(m.data.inspection) }}</span>
             </div>
             <p class="reply-text">{{ m.data.reply.text }}</p>
 
@@ -170,6 +171,18 @@
           <span :class="['status', selected.data.status]">{{ statusLabel(selected.data.status) }}</span>
           <span class="muted">run {{ selected.data.run_id }}</span>
         </div>
+        <div class="inspection" v-if="selected.data.inspection">
+          <div class="insp-head">
+            <strong>이상 징후 판정</strong>
+            <span :class="['status', verdictClass(selected.data.inspection.verdict)]">{{ verdictLabel(selected.data.inspection) }}</span>
+          </div>
+          <ul>
+            <li v-for="r in selected.data.inspection.rules" :key="r.code" :class="'rule-' + r.status">
+              <span class="rule-status">{{ ruleStatusLabel(r.status) }}</span> {{ r.label }}: {{ r.detail }}
+            </li>
+          </ul>
+          <p class="muted small-text" v-if="selected.data.inspection.verdict === 'anomaly'">LLM 원인 진단은 실행 로그 화면에서 볼 수 있어요.</p>
+        </div>
         <ol class="trace">
           <li v-for="t in selected.data.trace" :key="t.seq" :class="traceClass(t)">
             <div class="replan-divider" v-if="t.type === 'replan_started'">재계획 {{ t.payload.round }}회차</div>
@@ -255,6 +268,21 @@
           <strong>{{ run.run_id }}</strong>
           <span :class="['status', run.status]">{{ statusLabel(run.status) }}</span>
           <span class="muted">재계획 {{ run.replan_count }}회 · 이벤트 {{ run.events.length }}개</span>
+          <span v-if="run.inspection" :class="['status', verdictClass(run.inspection.verdict)]">{{ verdictLabel(run.inspection) }}</span>
+        </div>
+        <div class="inspection" v-if="run.inspection">
+          <ul>
+            <li v-for="r in run.inspection.rules" :key="r.code" :class="'rule-' + r.status">
+              <span class="rule-status">{{ ruleStatusLabel(r.status) }}</span> {{ r.label }}: {{ r.detail }}
+              <span class="muted" v-if="r.evidence.length"> (근거 이벤트 #{{ r.evidence.join(', #') }})</span>
+            </li>
+          </ul>
+          <div class="diagnosis" v-if="run.inspection.verdict === 'anomaly'">
+            <strong>LLM 원인 진단</strong>
+            <p v-if="run.diagnosis && run.diagnosis.status === 'done'">{{ run.diagnosis.text }}</p>
+            <p class="err" v-else-if="run.diagnosis">진단 실패: {{ run.diagnosis.reason }} (판정과 로그는 그대로 남아요)</p>
+            <p class="muted" v-else>진단 중… 잠시 후 새로고침해 주세요.</p>
+          </div>
         </div>
         <table class="table compact">
           <thead><tr><th>#</th><th>시각</th><th>종류</th><th>노드</th><th>내용</th></tr></thead>

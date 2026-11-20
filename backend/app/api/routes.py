@@ -26,7 +26,10 @@ def _c(request: Request) -> Container:
 # ------------------------------------------------------------------ 대화
 @chat_router.post("", response_model=ChatResponse, summary="대화 요청 처리 (메인 Agent 실행)")
 def chat(body: ChatRequest, request: Request) -> dict:
-    return _c(request).runner.run(body.session_id, body.message)
+    c = _c(request)
+    result = c.runner.run(body.session_id, body.message)
+    result["inspection"] = c.inspections.get_inspection(result["run_id"])   # run_finished 때 규칙 판정이 끝나 있다
+    return result
 
 
 # ------------------------------------------------------------------ 계획
@@ -94,16 +97,22 @@ def list_logs(request: Request) -> dict:
 
 @logs_router.get("/{session_id}", response_model=LogDetail, summary="세션 실행 로그 상세 (실행 순서대로)")
 def get_log(session_id: str, request: Request, run_id: str | None = None) -> dict:
-    detail = _c(request).logs_repo.get_session(session_id, run_id)
+    c = _c(request)
+    detail = c.logs_repo.get_session(session_id, run_id)
     if detail is None:
         raise ApiError(404, "SESSION_NOT_FOUND", "실행 로그를 찾을 수 없습니다.")
+    found = c.inspections.for_session(session_id)
+    for run in detail["runs"]:
+        run.update(found.get(run["run_id"], {}))
     return detail
 
 
 @logs_router.delete("/{session_id}", status_code=204, summary="세션 실행 로그 삭제")
 def delete_log(session_id: str, request: Request) -> Response:
-    if not _c(request).logs_repo.delete_session(session_id):
+    c = _c(request)
+    if not c.logs_repo.delete_session(session_id):
         raise ApiError(404, "SESSION_NOT_FOUND", "실행 로그를 찾을 수 없습니다.")
+    c.inspections.delete_session(session_id)
     return Response(status_code=204)
 
 

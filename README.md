@@ -8,7 +8,7 @@
 | 구분 | 기능 |
 |---|---|
 | 필수 (F3001~F3019) | 외부 API 툴 3개, LangGraph 메인 Agent(의도 분석 → 계획 수립 → Tool 호출 → 결과 통합·판단·재계획 → 최종 응답), 대화 맥락(Memory), 실행 이벤트 발행과 로깅 서브 Agent, 계획 저장·조회·수정·삭제(시간 겹침 알림), 실행 로그 조회·삭제, FastAPI 백엔드, Vue 3 화면(대화·계획 관리·실행 로그, 실행 과정 표시) |
-| 심화 | F3020 이상 징후 판단 (구현 예정) |
+| 심화 | F3020 이상 징후 판단: 로깅 Agent가 실행이 끝날 때마다 같은 입력 반복 호출, 과도한 재계획, 계획에 없던 Tool 호출을 규칙으로 판정하고(근거가 없으면 판정 불가), 이상인 실행에만 LLM으로 원인을 진단합니다. 메인 Agent는 다음 요청에서 직전 판정을 참조합니다. 결과는 대화 화면과 실행 로그 화면에 표시됩니다 |
 
 ## 폴더 구조
 
@@ -49,6 +49,7 @@ docs/            요구사항 정의서, 기획·Tool 정의서, Agent 설계, A
    .venv\Scripts\python -m pytest                          # 단위·통합 테스트 (외부 API를 부르지 않음)
    .venv\Scripts\python -X utf8 scripts\check_tools.py     # Tool 실제 호출 점검
    .venv\Scripts\python -X utf8 scripts\run_scenarios.py   # 대표 시나리오 실행
+   .venv\Scripts\python -X utf8 scripts\run_anomaly_checks.py   # 심화 F3020 이상 징후 판단 검증
    ```
 
 ## API 키 발급과 설정

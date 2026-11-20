@@ -151,6 +151,33 @@ class TraceItem(BaseModel):
     payload: dict[str, Any] = {}
 
 
+class InspectionRule(BaseModel):
+    code: Literal["REPEATED_CALL", "EXCESSIVE_REPLAN", "UNPLANNED_TOOL"]
+    label: str
+    status: Literal["ok", "warning", "indeterminate"]
+    detail: str
+    evidence: list[int] = []
+
+
+class Inspection(BaseModel):
+    """심화 F3020: 로깅 Agent의 규칙 판정 (LLM 없음)."""
+    run_id: str
+    session_id: str
+    verdict: Literal["normal", "anomaly", "indeterminate"]
+    warning_count: int
+    rules: list[InspectionRule]
+    checked_at: str
+
+
+class Diagnosis(BaseModel):
+    """심화 F3020: 이상으로 판정한 실행에만 붙는 LLM 진단. 판정과 따로 저장한다."""
+    status: Literal["done", "failed"]
+    text: str | None = None
+    reason: str | None = None
+    model: str | None = None
+    created_at: str
+
+
 class ChatResponse(BaseModel):
     session_id: str
     run_id: str
@@ -159,6 +186,7 @@ class ChatResponse(BaseModel):
     replans: list[ReplanItem] = []
     trace: list[TraceItem] = []
     elapsed_ms: int
+    inspection: Inspection | None = Field(None, description="이번 실행의 이상 징후 판정 (로깅 Agent가 꺼져 있으면 null)")
 
 
 # ------------------------------------------------------------------ 계획
@@ -221,6 +249,8 @@ class LogRun(BaseModel):
     status: str | None = None
     replan_count: int = 0
     events: list[LogEvent]
+    inspection: Inspection | None = None
+    diagnosis: Diagnosis | None = Field(None, description="anomaly인데 null이면 진단 중")
 
 
 class LogDetail(BaseModel):

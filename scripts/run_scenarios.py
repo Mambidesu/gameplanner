@@ -60,6 +60,10 @@ def summarize(body: dict) -> dict:
         "notices": reply["notices"], "fact": reply.get("fact"),
         "saved_plan": ({k: reply["saved_plan"][k] for k in ("plan_id", "game_name", "play_date", "start_time", "end_time",
                                                             "participant_count", "total_cost_krw")} if reply.get("saved_plan") else None),
+        "run_id": body["run_id"],
+        "inspection": ({"verdict": body["inspection"]["verdict"],
+                        "warnings": [r["code"] for r in body["inspection"]["rules"] if r["status"] == "warning"]}
+                       if body.get("inspection") else None),
     }
 
 
@@ -73,7 +77,8 @@ def _count(excluded: list[dict]) -> dict:
 def main():
     if DATA.exists():
         shutil.rmtree(DATA)
-    client = TestClient(create_app(build_container(data_dir=DATA)))
+    container = build_container(data_dir=DATA)
+    client = TestClient(create_app(container))
     sessions: dict[str, str] = {}
     results = []
     for rid, group, message, kind, env in SCENARIOS:
@@ -94,12 +99,20 @@ def main():
         print(f"[{rid}] {kind} → {s['status']}/{s['kind']} {s['elapsed_ms']}ms LLM {s['llm_calls']} Tool {s['tool_calls']} "
               f"캐시 {s['cache_hits']} 재계획 {len(s['replans'])}")
         print(f"     {s['text'][:160]}")
+        if s["inspection"]:
+            print(f"     이상 징후 판정: {s['inspection']['verdict']} {s['inspection']['warnings']}")
         for r in s["recommendations"]:
             print(f"     · {r}")
         if s["replans"]:
             print(f"     재계획: {s['replans']}")
         if s["reverse_criteria"] and not s["recommendations"]:
             print(f"     역산: {s['reverse_criteria']}")
+    container.logging_agent.flush()          # 이상 판정 실행의 LLM 진단이 끝날 때까지 기다린다
+    for s in results:
+        dia = container.inspections.get_diagnosis(s["run_id"])
+        s["diagnosis"] = {k: dia[k] for k in ("status", "text", "reason")} if dia else None
+        if dia:
+            print(f"[{s['id']}] 진단({dia['status']}): {dia.get('text') or dia.get('reason')}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "result.json").write_text(json.dumps({"checked_at": datetime.now(KST).isoformat(timespec="seconds"),
                                                  "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")

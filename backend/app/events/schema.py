@@ -17,7 +17,7 @@ EVENT_TYPES = (
     "run_started", "node_entered", "node_exited", "llm_decision", "conditions_extracted",
     "clarification_requested", "plan_created", "plan_validation_failed", "tool_called", "tool_returned",
     "tool_cache_hit", "tool_skipped", "judgement_made", "replan_started", "replan_limit_reached",
-    "plan_saved", "run_finished", "error",
+    "plan_saved", "run_finished", "error", "inspection_referenced",
 )
 
 NODE_LABELS = {"analyze": "의도 분석", "plan": "계획 수립", "execute": "Tool 호출", "judge": "결과 통합·판단",
@@ -116,4 +116,7 @@ def summarize_event(e: Event) -> str:
         return f"완료 ({p.get('status')}, {p.get('elapsed_ms', 0)}ms, LLM {p.get('llm_calls', 0)}회, Tool {p.get('tool_calls', 0)}회)"
     if t == "error":
         return f"오류: {p.get('message')}"
+    if t == "inspection_referenced":
+        codes = ", ".join(p.get("warning_codes") or []) or "경고 없음"
+        return f"직전 실행 판정 참조: {p.get('verdict')} ({codes}) → {p.get('action')}"
     return t

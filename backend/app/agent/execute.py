@@ -92,6 +92,9 @@ def execute(state: AgentState, ctx: RunContext) -> dict[str, Any]:
                                  "missing": (res.error.details or {}).get("missing", [])}
                     elif code == "NO_RESULT":
                         search_status, round_items = "no_result", []
+                        # 결과가 없어도 다음 페이지 오프셋을 넘긴다. 넘기지 않으면 다음 재계획이 같은 입력으로 다시 부른다
+                        # (심화 F3020 이상 징후 판단이 R3에서 찾아낸 반복 호출 결함)
+                        rp["next_offset"] = args.get("offset", 0) + args.get("limit", 10)
                     elif code == "AMBIGUOUS":
                         search_status = "ambiguous"
                         ambiguous = (res.error.details or {}).get("candidates", [])
